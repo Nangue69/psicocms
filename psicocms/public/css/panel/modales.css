@@ -1,0 +1,131 @@
+/* ==========================================================================
+   Ventanas modales del panel (sustituyen a alert/confirm/prompt)
+   ========================================================================== */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+}
+
+.modal__fondo {
+    position: absolute;
+    inset: 0;
+    background: var(--panel-velo);
+    opacity: 0;
+    transition: opacity var(--panel-transicion);
+}
+
+.modal__caja {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 52rem;
+    max-height: calc(100vh - 4rem);
+    border-radius: var(--panel-radio-grande);
+    background: var(--panel-superficie);
+    box-shadow: var(--panel-sombra-alta);
+    opacity: 0;
+    transform: translateY(1.2rem) scale(0.98);
+    transition: opacity var(--panel-transicion), transform var(--panel-transicion);
+}
+
+.modal--grande .modal__caja {
+    max-width: 80rem;
+}
+
+.modal--visible .modal__fondo,
+.modal--visible .modal__caja {
+    opacity: 1;
+}
+
+.modal--visible .modal__caja {
+    transform: none;
+}
+
+.modal__cabecera {
+    display: flex;
+    align-items: center;
+    gap: 1.4rem;
+    padding: 2.2rem 2.4rem 0;
+}
+
+.modal__icono {
+    display: grid;
+    place-items: center;
+    width: 4.4rem;
+    height: 4.4rem;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--panel-primario-suave);
+    color: var(--panel-primario);
+    font-size: 1.8rem;
+}
+
+.modal--peligro .modal__icono {
+    background: var(--panel-peligro-suave);
+    color: var(--panel-peligro);
+}
+
+.modal__titulo {
+    flex: 1;
+    font-size: 1.9rem;
+}
+
+.modal__cerrar {
+    display: grid;
+    place-items: center;
+    width: 3.6rem;
+    height: 3.6rem;
+    flex-shrink: 0;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--panel-texto-tenue);
+    font-size: 1.6rem;
+}
+
+.modal__cerrar:hover {
+    background: var(--panel-superficie-hover);
+    color: var(--panel-texto);
+}
+
+.modal__cuerpo {
+    padding: 1.6rem 2.4rem 2.4rem;
+    overflow-y: auto;
+    color: var(--panel-texto-suave);
+}
+
+.modal__pie {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 1.6rem 2.4rem;
+    border-top: 0.1rem solid var(--panel-borde);
+}
+
+body.modal-abierto {
+    overflow: hidden;
+}
+
+@media (max-width: 480px) {
+    .modal {
+        align-items: flex-end;
+        padding: 0;
+    }
+
+    .modal__caja {
+        max-height: 92vh;
+        border-radius: var(--panel-radio-grande) var(--panel-radio-grande) 0 0;
+    }
+
+    .modal__pie .boton {
+        flex: 1;
+    }
+}

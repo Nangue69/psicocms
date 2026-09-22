@@ -1,0 +1,462 @@
+/* ==========================================================================
+   Pantalla de acceso de la psicologa (/acceso-psicologa)
+   Hoja independiente, con la paleta del panel (dashboard-design).
+   ========================================================================== */
+
+:root {
+    --acceso-primario: #3a5a80;
+    --acceso-primario-oscuro: #2c4562;
+    --acceso-primario-suave: #eaf0f7;
+    --acceso-salvia: #6b9080;
+    --acceso-lavanda: #e9e4f5;
+    --acceso-superficie: #ffffff;
+    --acceso-texto: #1f2933;
+    --acceso-texto-suave: #5b6b7c;
+    --acceso-borde: #dde5ee;
+    --acceso-error: #c0392b;
+    --acceso-error-suave: #fdeceb;
+    --acceso-exito: #2e7d5b;
+    --acceso-exito-suave: #e7f5ef;
+    --acceso-aviso: #a8760e;
+    --acceso-aviso-suave: #fdf4e3;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: 62.5%;
+}
+
+body {
+    font-family: "lexend", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 1.5rem;
+    line-height: 1.6;
+    color: var(--acceso-texto);
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* --- Fondo ------------------------------------------------------------- */
+
+.acceso {
+    position: relative;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f4f7fb 0%, var(--acceso-primario-suave) 45%, var(--acceso-lavanda) 100%);
+    overflow-x: hidden;
+}
+
+.acceso::before,
+.acceso::after {
+    content: "";
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(0.2rem);
+    pointer-events: none;
+}
+
+.acceso::before {
+    top: -14rem;
+    right: -12rem;
+    width: 42rem;
+    height: 42rem;
+    background: radial-gradient(circle, rgba(107, 144, 128, 0.22) 0%, transparent 70%);
+}
+
+.acceso::after {
+    bottom: -16rem;
+    left: -14rem;
+    width: 48rem;
+    height: 48rem;
+    background: radial-gradient(circle, rgba(58, 90, 128, 0.18) 0%, transparent 70%);
+}
+
+.acceso__contenedor {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 3rem 1.6rem;
+}
+
+/* --- Tarjeta ------------------------------------------------------------- */
+
+.acceso__tarjeta {
+    width: 100%;
+    max-width: 44rem;
+    padding: 4rem 3.6rem 3rem;
+    border: 0.1rem solid rgba(221, 229, 238, 0.8);
+    border-radius: 2rem;
+    background: var(--acceso-superficie);
+    box-shadow: 0 2rem 5rem rgba(31, 41, 51, 0.1), 0 0.2rem 0.8rem rgba(31, 41, 51, 0.04);
+    animation: aparecer 0.45s ease-out;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(1.2rem);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.acceso__cabecera {
+    text-align: center;
+    margin-bottom: 2.8rem;
+}
+
+.acceso__logo {
+    display: inline-grid;
+    place-items: center;
+    width: 5.6rem;
+    height: 5.6rem;
+    margin-bottom: 1.2rem;
+    border-radius: 1.6rem;
+    background: linear-gradient(145deg, var(--acceso-primario) 0%, var(--acceso-primario-oscuro) 100%);
+    color: #fff;
+    font-size: 2.4rem;
+    box-shadow: 0 0.8rem 2rem rgba(58, 90, 128, 0.3);
+}
+
+.acceso__marca {
+    color: var(--acceso-primario);
+    font-size: 1.3rem;
+    font-weight: 600;
+    letter-spacing: 0.15rem;
+    text-transform: uppercase;
+}
+
+.acceso__titulo {
+    margin-top: 0.6rem;
+    font-size: 2.6rem;
+    font-weight: 600;
+    letter-spacing: -0.03rem;
+}
+
+.acceso__subtitulo {
+    margin-top: 0.4rem;
+    color: var(--acceso-texto-suave);
+    font-size: 1.45rem;
+}
+
+/* --- Avisos ------------------------------------------------------------- */
+
+.acceso__aviso {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    padding: 1.3rem 1.5rem;
+    border-radius: 1rem;
+    font-size: 1.4rem;
+    line-height: 1.5;
+}
+
+.acceso__aviso i {
+    margin-top: 0.2rem;
+    font-size: 1.6rem;
+}
+
+.acceso__aviso--exito {
+    background: var(--acceso-exito-suave);
+    color: var(--acceso-exito);
+}
+
+.acceso__aviso--error {
+    background: var(--acceso-error-suave);
+    color: var(--acceso-error);
+}
+
+.acceso__aviso--atencion {
+    background: var(--acceso-aviso-suave);
+    color: var(--acceso-aviso);
+}
+
+/* --- Formulario ---------------------------------------------------------- */
+
+.acceso__formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 1.8rem;
+}
+
+.acceso__campo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.acceso__etiqueta {
+    font-size: 1.4rem;
+    font-weight: 500;
+}
+
+.acceso__control-envoltura {
+    position: relative;
+}
+
+.acceso__icono {
+    position: absolute;
+    top: 50%;
+    left: 1.5rem;
+    transform: translateY(-50%);
+    color: var(--acceso-texto-suave);
+    font-size: 1.5rem;
+    pointer-events: none;
+    transition: color 0.15s;
+}
+
+.acceso__control {
+    width: 100%;
+    padding: 1.3rem 1.4rem 1.3rem 4.4rem;
+    border: 0.1rem solid var(--acceso-borde);
+    border-radius: 1rem;
+    background: #fbfcfe;
+    color: inherit;
+    font-family: inherit;
+    font-size: 1.5rem;
+    transition: border-color 0.15s, box-shadow 0.15s, background-color 0.15s;
+}
+
+.acceso__control::placeholder {
+    color: #a3afbd;
+}
+
+.acceso__control:focus {
+    outline: none;
+    border-color: var(--acceso-primario);
+    background: #fff;
+    box-shadow: 0 0 0 0.35rem var(--acceso-primario-suave);
+}
+
+.acceso__control-envoltura:focus-within .acceso__icono {
+    color: var(--acceso-primario);
+}
+
+.acceso__control--con-boton {
+    padding-right: 5rem;
+}
+
+.acceso__control--error {
+    border-color: var(--acceso-error);
+}
+
+.acceso__ver {
+    position: absolute;
+    top: 50%;
+    right: 0.6rem;
+    transform: translateY(-50%);
+    display: grid;
+    place-items: center;
+    width: 3.8rem;
+    height: 3.8rem;
+    border: none;
+    border-radius: 0.8rem;
+    background: transparent;
+    color: var(--acceso-texto-suave);
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: background-color 0.15s, color 0.15s;
+}
+
+.acceso__ver:hover,
+.acceso__ver:focus-visible {
+    outline: none;
+    background: var(--acceso-primario-suave);
+    color: var(--acceso-primario);
+}
+
+.acceso__error {
+    color: var(--acceso-error);
+    font-size: 1.3rem;
+    font-weight: 500;
+}
+
+/* --- Interruptor "Mantener la sesion" ------------------------------------ */
+
+.acceso__recordar {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 1.2rem;
+    font-size: 1.4rem;
+    cursor: pointer;
+    user-select: none;
+}
+
+.acceso__recordar input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+
+.acceso__interruptor {
+    position: relative;
+    width: 4.2rem;
+    height: 2.4rem;
+    margin-top: 0.1rem;
+    flex-shrink: 0;
+    border-radius: 1.2rem;
+    background: var(--acceso-borde);
+    transition: background-color 0.2s;
+}
+
+.acceso__interruptor::after {
+    content: "";
+    position: absolute;
+    top: 0.3rem;
+    left: 0.3rem;
+    width: 1.8rem;
+    height: 1.8rem;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0.1rem 0.3rem rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s;
+}
+
+.acceso__recordar input:checked + .acceso__interruptor {
+    background: var(--acceso-salvia);
+}
+
+.acceso__recordar input:checked + .acceso__interruptor::after {
+    transform: translateX(1.8rem);
+}
+
+.acceso__recordar input:focus-visible + .acceso__interruptor {
+    box-shadow: 0 0 0 0.3rem var(--acceso-primario-suave);
+}
+
+.acceso__recordar-ayuda {
+    display: block;
+    color: var(--acceso-texto-suave);
+    font-size: 1.25rem;
+}
+
+/* --- Boton --------------------------------------------------------------- */
+
+.acceso__boton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    width: 100%;
+    margin-top: 0.6rem;
+    padding: 1.4rem 2rem;
+    border: none;
+    border-radius: 1rem;
+    background: var(--acceso-primario);
+    color: #fff;
+    font-family: inherit;
+    font-size: 1.6rem;
+    font-weight: 500;
+    cursor: pointer;
+    box-shadow: 0 0.6rem 1.6rem rgba(58, 90, 128, 0.28);
+    transition: background-color 0.15s, transform 0.1s, box-shadow 0.15s, opacity 0.15s;
+}
+
+.acceso__boton:hover {
+    background: var(--acceso-primario-oscuro);
+    box-shadow: 0 0.8rem 2rem rgba(58, 90, 128, 0.34);
+}
+
+.acceso__boton:active {
+    transform: translateY(0.1rem);
+}
+
+.acceso__boton:focus-visible {
+    outline: 0.3rem solid var(--acceso-primario-suave);
+    outline-offset: 0.2rem;
+}
+
+.acceso__boton:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.girando {
+    animation: girar 0.9s linear infinite;
+}
+
+@keyframes girar {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* --- Pie ---------------------------------------------------------------- */
+
+.acceso__pie {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.4rem;
+    margin-top: 2.6rem;
+    padding-top: 2.2rem;
+    border-top: 0.1rem solid var(--acceso-borde);
+    text-align: center;
+}
+
+.acceso__nota {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    color: var(--acceso-texto-suave);
+    font-size: 1.3rem;
+}
+
+.acceso__nota i {
+    color: var(--acceso-salvia);
+}
+
+.acceso__volver {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    color: var(--acceso-primario);
+    font-size: 1.4rem;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.acceso__volver:hover {
+    text-decoration: underline;
+}
+
+/* --- Responsive ----------------------------------------------------------- */
+
+@media (max-width: 480px) {
+    .acceso__contenedor {
+        align-items: flex-start;
+        padding: 2rem 1.2rem;
+    }
+
+    .acceso__tarjeta {
+        padding: 3rem 2.2rem 2.4rem;
+        border-radius: 1.6rem;
+    }
+
+    .acceso__titulo {
+        font-size: 2.2rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .acceso__tarjeta,
+    .girando {
+        animation: none;
+    }
+}

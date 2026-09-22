@@ -1,0 +1,78 @@
+/* ==========================================================================
+   Tablas del panel
+   ========================================================================== */
+
+.tabla-contenedor {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.tabla {
+    width: 100%;
+    min-width: 64rem;
+    border-collapse: collapse;
+    font-size: 1.45rem;
+}
+
+.tabla thead th {
+    padding: 1.4rem 2rem;
+    border-bottom: 0.1rem solid var(--panel-borde);
+    background: var(--panel-superficie-alterna);
+    color: var(--panel-texto-suave);
+    font-size: 1.2rem;
+    font-weight: 600;
+    letter-spacing: 0.08rem;
+    text-align: left;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.tabla tbody td {
+    padding: 1.6rem 2rem;
+    border-bottom: 0.1rem solid var(--panel-borde);
+    vertical-align: middle;
+}
+
+.tabla tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.tabla tbody tr {
+    transition: background-color var(--panel-transicion);
+}
+
+.tabla tbody tr:hover {
+    background: var(--panel-superficie-alterna);
+}
+
+.tabla__celda-acciones {
+    width: 1%;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.tabla__acciones {
+    display: inline-flex;
+    gap: 0.4rem;
+}
+
+.tabla__secundario {
+    display: block;
+    color: var(--panel-texto-suave);
+    font-size: 1.3rem;
+}
+
+.tabla__persona {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+}
+
+.tabla__persona .avatar {
+    width: 4rem;
+    height: 4rem;
+    background: var(--panel-primario-suave);
+    color: var(--panel-primario);
+    font-size: 1.35rem;
+}

@@ -1,0 +1,304 @@
+/* ==========================================================================
+   Formularios del panel: campo, select, toggle y subida de imagen
+   ========================================================================== */
+
+.formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.formulario__rejilla {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
+}
+
+.formulario__ancho {
+    grid-column: 1 / -1;
+}
+
+.formulario__acciones {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+/* --- Campo ---------------------------------------------------------------- */
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    min-width: 0;
+}
+
+.campo__etiqueta {
+    color: var(--panel-texto);
+    font-size: 1.4rem;
+    font-weight: 500;
+}
+
+.campo__obligatorio {
+    color: var(--panel-peligro);
+}
+
+.campo__envoltura {
+    position: relative;
+}
+
+.campo__icono {
+    position: absolute;
+    top: 50%;
+    left: 1.4rem;
+    color: var(--panel-texto-tenue);
+    font-size: 1.4rem;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.campo__control {
+    width: 100%;
+    min-height: 4.6rem;
+    padding: 1rem 1.4rem;
+    border: 0.1rem solid var(--panel-borde-fuerte);
+    border-radius: var(--panel-radio-pequeno);
+    background: var(--panel-superficie);
+    color: var(--panel-texto);
+    font-size: 1.5rem;
+    transition: border-color var(--panel-transicion), box-shadow var(--panel-transicion);
+}
+
+.campo__control::placeholder {
+    color: var(--panel-texto-tenue);
+}
+
+.campo__control:hover {
+    border-color: var(--panel-texto-tenue);
+}
+
+.campo__control:focus {
+    outline: none;
+    border-color: var(--panel-primario);
+    box-shadow: 0 0 0 0.3rem var(--panel-anillo-foco);
+}
+
+.campo__control:disabled {
+    background: var(--panel-superficie-hover);
+    color: var(--panel-texto-suave);
+    cursor: not-allowed;
+}
+
+.campo__control--con-icono {
+    padding-left: 4rem;
+}
+
+.campo__control--error,
+.campo__control--error:hover {
+    border-color: var(--panel-peligro);
+}
+
+textarea.campo__control {
+    min-height: 12rem;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+select.campo__control {
+    padding-right: 4rem;
+    background-image: linear-gradient(45deg, transparent 50%, var(--panel-texto-suave) 50%),
+        linear-gradient(135deg, var(--panel-texto-suave) 50%, transparent 50%);
+    background-position: calc(100% - 2rem) 50%, calc(100% - 1.5rem) 50%;
+    background-size: 0.5rem 0.5rem;
+    background-repeat: no-repeat;
+    appearance: none;
+    cursor: pointer;
+}
+
+.campo__ayuda {
+    color: var(--panel-texto-suave);
+    font-size: 1.3rem;
+}
+
+.campo__error {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--panel-peligro);
+    font-size: 1.3rem;
+    font-weight: 500;
+}
+
+/* --- Interruptor (toggle) ---------------------------------------------------- */
+
+.interruptor {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 1.4rem;
+    cursor: pointer;
+    user-select: none;
+}
+
+.interruptor__entrada {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.interruptor__pista {
+    position: relative;
+    width: 4.4rem;
+    height: 2.6rem;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+    border-radius: 1.3rem;
+    background: var(--panel-borde-fuerte);
+    transition: background-color var(--panel-transicion);
+}
+
+.interruptor__pista::after {
+    content: "";
+    position: absolute;
+    top: 0.3rem;
+    left: 0.3rem;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: var(--panel-superficie);
+    box-shadow: var(--panel-sombra-perilla);
+    transition: transform var(--panel-transicion);
+}
+
+.interruptor__entrada:checked + .interruptor__pista {
+    background: var(--panel-salvia);
+}
+
+.interruptor__entrada:checked + .interruptor__pista::after {
+    transform: translateX(1.8rem);
+}
+
+.interruptor__entrada:focus-visible + .interruptor__pista {
+    box-shadow: 0 0 0 0.3rem var(--panel-anillo-foco);
+}
+
+.interruptor__entrada:disabled + .interruptor__pista {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.interruptor__textos {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.interruptor__etiqueta {
+    font-size: 1.5rem;
+    font-weight: 500;
+}
+
+.interruptor__descripcion {
+    color: var(--panel-texto-suave);
+    font-size: 1.35rem;
+}
+
+/* --- Subida de imagen ------------------------------------------------------------ */
+
+.subida-imagen {
+    display: flex;
+    align-items: flex-start;
+    gap: 2rem;
+}
+
+.subida-imagen__caja {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 18rem;
+    aspect-ratio: 1;
+    flex-shrink: 0;
+    border: 0.2rem dashed var(--panel-borde-fuerte);
+    border-radius: var(--panel-radio);
+    background: var(--panel-superficie-alterna);
+    color: var(--panel-texto-suave);
+    text-align: center;
+    cursor: pointer;
+    overflow: hidden;
+    transition: border-color var(--panel-transicion), background-color var(--panel-transicion);
+}
+
+.subida-imagen__caja:hover,
+.subida-imagen__caja--activa {
+    border-color: var(--panel-primario);
+    background: var(--panel-primario-suave);
+}
+
+.subida-imagen__caja:focus-within {
+    box-shadow: 0 0 0 0.3rem var(--panel-anillo-foco);
+}
+
+.subida-imagen__marcador {
+    padding: 1.6rem;
+    font-size: 1.35rem;
+}
+
+.subida-imagen__marcador i {
+    display: block;
+    margin-bottom: 0.8rem;
+    font-size: 2.6rem;
+    opacity: 0.6;
+}
+
+.subida-imagen__previa {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.subida-imagen__entrada {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.subida-imagen__lado {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    min-width: 0;
+}
+
+.subida-imagen__archivo {
+    color: var(--panel-texto-suave);
+    font-size: 1.3rem;
+    word-break: break-all;
+}
+
+.subida-imagen__archivo--error {
+    color: var(--panel-peligro);
+}
+
+/* --- Responsive --------------------------------------------------------------------- */
+
+@media (max-width: 767.98px) {
+    .formulario__rejilla {
+        grid-template-columns: 1fr;
+    }
+
+    .formulario__acciones .boton {
+        flex: 1;
+    }
+
+    .subida-imagen {
+        flex-direction: column;
+    }
+
+    .subida-imagen__caja {
+        width: 100%;
+        max-width: 24rem;
+    }
+}

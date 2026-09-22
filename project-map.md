@@ -1,0 +1,367 @@
+# Project Map — PsicoCMS
+
+Fuente de verdad del **estado real** del sistema. Se consulta antes de empezar cualquier tarea y se
+actualiza tras cada cambio relevante. Si hay discrepancia entre el código y este mapa, manda el
+código y el mapa se corrige.
+
+**Última actualización:** 2026-09-22
+**Fases completadas:** FASE 0 (andamiaje) · FASE 1 (asistente de instalación) · FASE 2 (autenticación) · FASE 3 (layout y menú)
+**Siguiente fase:** FASE 4 (inicio, disponibilidad y citas)
+
+---
+
+## Estado general
+
+| Elemento | Estado |
+|---|---|
+| Entorno local | ✅ XAMPP 8.2 (PHP 8.2.12) + Composer 2.10.3 · MySQL 8.0.43 preexistente en el 3306 |
+| Proyecto Laravel | ✅ `psicocms/` — Laravel 12.69.2 |
+| Esquema de base de datos | ✅ 17 migraciones escritas (se aplican al ejecutar el instalador) |
+| Modelos Eloquent | ✅ 17 modelos con relaciones y casts |
+| Seeders | ✅ Ajustes, categorías, especialidades, FAQs, disponibilidad, plantilla RGPD |
+| Assets base | ✅ Font Awesome podado, fuentes WOFF2, imágenes optimizadas, Jodit, FullCalendar |
+| Instalador (FASE 1) | ✅ 5 pasos funcionando en `/instalacion` |
+| Autenticación (FASE 2) | ✅ Login con email + teléfono + contraseña en `/acceso-psicologa`, panel protegido |
+| Panel (FASE 3) | ✅ Layout, menú, barra superior, 18 componentes Blade y 22 secciones enlazadas («En construcción» hasta su fase) |
+| Web pública | ⬜ FASE 16 |
+| Temas | ⚙️ `TemaService` + 5 `theme.json` + previews. Las plantillas Blade llegan en la FASE 12 |
+
+---
+
+## Entorno de desarrollo
+
+- **PHP** `C:\xampp\php\php.exe` (8.2.12). Extensiones activadas a mano en `php.ini`:
+  `gd`, `zip`, `intl`, `exif` (`pdo_mysql` ya venía activa).
+- **Composer** `C:\xampp\php\composer.bat` (wrapper sobre `composer.phar`).
+- Ambos añadidos al PATH de usuario, junto con `C:\xampp\mysql\bin`.
+- **Base de datos**: MySQL 8.0.43 que ya estaba instalado como servicio `MYSQL80` en el puerto 3306.
+  `root` tiene contraseña (la introduce la usuaria en el paso 1 del instalador).
+  El MariaDB que trae XAMPP **no se usa**: el 3306 ya estaba ocupado.
+- **Servidor de desarrollo**: `php artisan serve` → http://127.0.0.1:8000
+
+---
+
+## Estructura del repositorio
+
+```
+Spec-D-D/
+├── CLAUDE.md · apuntes.md
+├── plan-implementacion.md · tareas.md · prompts.md · project-map.md
+├── tema-visual-base/        referencia (NO modificar)
+├── dashboard-design/        referencia (NO modificar)
+└── psicocms/                proyecto Laravel
+    ├── app/
+    │   ├── Http/Controllers/Instalacion/{InstaladorController, InstalacionAlmacen, InstaladorFinalizador}
+    │   ├── Http/Controllers/Auth/AccesoController.php
+    │   ├── Http/Controllers/Panel/{InicioController, SeccionPendienteController, GuiaComponentesController}
+    │   ├── Http/Middleware/{VerificarInstalacion, BloquearSiInstalado, RedirigirSiAutenticada}
+    │   ├── Http/Requests/Instalacion/{BaseDatos, Cuenta, InformacionPublica, Foto, Tema}Request
+    │   ├── Http/Requests/Auth/AccesoRequest.php
+    │   ├── Models/          17 modelos
+    │   ├── Services/{AjustesService, InstalacionService, TemaService}
+    │   ├── Support/{Telefono, MenuPanel}.php
+    │   └── helpers.php      asset_v() · ajuste() · ajuste_activo()
+    ├── database/migrations/ 17 + cache + jobs
+    ├── database/seeders/{DatabaseSeeder, AjustesSeeder, CatalogosSeeder}
+    ├── resources/views/
+    │   ├── instalacion/{layout, paso1..paso5}.blade.php
+    │   ├── acceso/login.blade.php
+    │   ├── components/panel/   18 componentes anónimos (<x-panel.nombre>)
+    │   ├── panel/layouts/app.blade.php
+    │   ├── panel/parciales/{menu-lateral, barra-superior, modal-apariencia, sesion-navegador}.blade.php
+    │   ├── panel/inicio/index.blade.php · panel/pendiente.blade.php · panel/guia-componentes.blade.php
+    │   ├── publico/provisional.blade.php
+    │   └── themes/{serenidad,calma,aurora,natura,lumen}/theme.json
+    ├── public/
+    │   ├── css/{instalacion.css, fuentes.css, acceso.css}
+    │   ├── css/panel/{variables, base, layout, componentes, formularios, tablas, modales, inicio, guia-componentes}.css
+    │   ├── js/instalacion/{paso1,paso2,paso3,paso4,paso5}.js
+    │   ├── js/acceso.js
+    │   ├── js/panel/{preferencias-iniciales, sesion-navegador, sidebar, modales, toasts, confirmar, interfaz, subida-imagen}.js
+    │   ├── fonts/           7 WOFF2 (lexend 300-700, castoro regular+italic)
+    │   ├── img/             34 imágenes de stock optimizadas
+    │   ├── themes/<tema>/preview.jpg
+    │   └── vendor/{fontawesome, jodit, fullcalendar}
+    └── storage/app/privado/historias/   (vacío; se usa en la FASE 8)
+```
+
+---
+
+## Entidades (17 tablas, migraciones escritas)
+
+`psicologas` · `ajustes` · `servicios` · `especialidades` · `planes` · `disponibilidad_config` ·
+`disponibilidad_slots` · `periodos_vacaciones` · `pacientes` · `citas` · `sesiones_historia` ·
+`historia_adjuntos` · `categorias_blog` · `articulos` · `faqs` · `imagenes_web` ·
+`plantillas_documento` (+ `cache`, `jobs` de Laravel).
+
+Coinciden con `plan-implementacion.md` §2. Detalles relevantes implementados:
+- `pacientes.telefono` y `psicologas.telefono` se normalizan con un *mutator* que llama a
+  `App\Support\Telefono::normalizar()` (solo dígitos, sin prefijo `+34`/`0034`).
+- Soft deletes en `pacientes`, `citas` y `sesiones_historia`.
+- Índices en `citas(fecha, hora_inicio)`, `citas(estado)`, `articulos(estado, publicado_en)`,
+  `pacientes(estado)`, `disponibilidad_slots(modalidad, dia_semana)`.
+- `disponibilidad_slots` con UNIQUE `(modalidad, dia_semana, hora_inicio)`.
+
+---
+
+## Rutas implementadas
+
+| Método | URI | Nombre | Middleware |
+|---|---|---|---|
+| GET | `/instalacion` | — | `sin.instalar` |
+| GET | `/instalacion/paso/{paso}` | `instalacion.paso` | `sin.instalar` |
+| POST | `/instalacion/probar-conexion` | `instalacion.probar` | `sin.instalar` |
+| POST | `/instalacion/paso/1..4` | `instalacion.guardar.1..4` | `sin.instalar` |
+| POST | `/instalacion/finalizar` | `instalacion.finalizar` | `sin.instalar` |
+| GET | `/acceso-psicologa` | `acceso.formulario` | `instalado`, `invitada` |
+| POST | `/acceso-psicologa` | `acceso.entrar` | `instalado`, `invitada` |
+| POST | `/salir` | `acceso.salir` | `instalado`, `auth` |
+| GET | `/panel-psicologa` | `panel.inicio` | `instalado`, `auth` |
+| GET | `/panel-psicologa/componentes` | `panel.componentes` | `instalado`, `auth` · **solo si `APP_ENV=local`** |
+| GET | 22 URIs de `MenuPanel::pendientes()` | ver tabla siguiente | `instalado`, `auth` → `SeccionPendienteController` |
+| GET | `/` | `publico.inicio` | `instalado` (vista provisional) |
+
+Alias de middleware registrados en `bootstrap/app.php`: `instalado` → `VerificarInstalacion`,
+`sin.instalar` → `BloquearSiInstalado`, `invitada` → `RedirigirSiAutenticada`.
+`redirectGuestsTo` envía a `acceso.formulario`. Todo lo que se cree bajo el grupo
+`Route::middleware('auth')->prefix('panel-psicologa')->name('panel.')` queda protegido.
+
+### Secciones pendientes (página «En construcción»)
+
+Se registran en bucle desde `App\Support\MenuPanel::pendientes()`. **Cuando una fase construye su
+sección, borra su entrada de `pendientes()` y crea la ruta real con el mismo nombre**; el menú no se toca.
+
+| URI (`/panel-psicologa/…`) | Nombre de ruta | Fase |
+|---|---|---|
+| `citas` · `citas/calendario` | `panel.citas.index` · `panel.citas.calendario` | 4 · 5 |
+| `disponibilidad` | `panel.disponibilidad` | 4 |
+| `blog/articulos` · `blog/categorias` | `panel.blog.articulos` · `panel.blog.categorias` | 6 |
+| `pacientes` | `panel.pacientes.index` | 7 |
+| `historias` | `panel.historias.index` | 8 |
+| `config/documentos` | `panel.config.documentos` | 9 |
+| `preguntas-frecuentes` | `panel.faqs` | 10 |
+| `web/informacion` · `web/servicios` · `web/especialidades` · `web/planes` | `panel.web.*` | 11 |
+| `web/temas` | `panel.web.temas` | 12 |
+| `web/imagenes` | `panel.web.imagenes` | 13 |
+| `config/secciones` | `panel.config.secciones` | 14 |
+| `web/frases` · `web/redes` · `config/email` · `perfil` · `buscar` · `ayuda` | `panel.web.frases` · `panel.web.redes` · `panel.config.email` · `panel.perfil` · `panel.buscar` · `panel.ayuda` | 15 |
+
+---
+
+## Módulos y servicios
+
+| Servicio | Estado | Qué hace |
+|---|---|---|
+| `AjustesService` | ✅ | Key-value cacheado (`Cache::rememberForever`). Tolera que la tabla no exista todavía, necesario durante la instalación |
+| `InstalacionService` | ✅ | Prueba de conexión PDO con errores traducidos al castellano, `CREATE DATABASE`, reescritura del `.env`, candado `instalado.lock`, conexión en caliente |
+| `TemaService` | ✅ base | Descubre temas leyendo `resources/views/themes/*/theme.json`, tema y modo activos, URL de preview. **Pendiente FASE 12**: resolución de vistas por sección |
+| `Telefono` (Support) | ✅ | `normalizar()`, `paraEnlace()`, `paraWhatsapp()`, `formatear()`. Única fuente de verdad del formato de teléfono |
+| `MenuPanel` (Support) | ✅ | `elementos()` (árbol del menú lateral), `pendientes()` (secciones aún no construidas) y `arbol()` (menú con `activo`/`url` calculados para la petición actual) |
+| `DisponibilidadService` | ⬜ | FASE 4 |
+| `ImagenService` · `CorreoService` · `BuscadorService` · `PdfService` | ⬜ | Fases 13, 15, 15 y 9 |
+
+---
+
+## Decisiones técnicas tomadas
+
+| # | Decisión | Motivo |
+|---|---|---|
+| 1 | Laravel 12 + PHP 8.2, sin Breeze/Jetstream/Livewire | La spec exige CSS y JS nativos |
+| 2 | Assets estáticos en `public/`, sin Vite ni npm | Se borraron `vite.config.js`, `package.json` y `resources/{css,js}`. Versionado con `asset_v()` + `filemtime` |
+| 3 | Temas: motor común + 5 skins | Añadir un tema = copiar una carpeta con su `theme.json` |
+| 4 | FullCalendar 6.1.15 | Descargado a `public/vendor/fullcalendar/` + locale `es` desde jsDelivr (cdnjs no publica los locales de la v6) |
+| 5 | Instalador web completo | 5 pasos; crea la BD, escribe el `.env`, migra y siembra |
+| 6 | Tabla `ajustes` key-value cacheada | Las fases 11/14/15 añaden claves sin tocar migraciones |
+| 7 | **Sesión y caché en fichero, no en BD** | *Desviación consciente del plan §F0.1*: el asistente necesita sesión **antes** de que exista la base de datos. Con `SESSION_DRIVER=database` el paso 1 sería imposible |
+| 8 | Guard `web` sobre el provider `psicologas` | Se eliminaron el modelo `User`, su migración, su factory y el broker `users` de `config/auth.php` |
+| 9 | Contraseña de la psicóloga hasheada **en el paso 2**, no al final | No queda en claro en el fichero de sesión. El cast `hashed` de Laravel detecta que ya viene cifrada y no la vuelve a cifrar |
+| 10 | La contraseña de la BD no se guarda en sesión | Tras el paso 1 ya vive en el `.env`; se elimina del estado del asistente |
+| 11 | Disco `privado` en `config/filesystems.php` | Para los adjuntos clínicos de la FASE 8, fuera de `public/` |
+| 12 | Especialidades del asistente sustituyen a las del seeder | Si la usuaria escribe las suyas, se borran las de ejemplo; si no escribe ninguna, se quedan las 8 por defecto |
+| 13 | Recuperación de contraseña fuera de alcance | Usuaria única. Se eliminó la tabla `password_reset_tokens` |
+| 14 | El paso 1 migra con la conexión en memoria y **escribe el `.env` lo último** (y solo si cambia) | `php artisan serve` reinicia el servidor al detectar cambios en el `.env`, y eso cortaba las migraciones a medias dejando tablas huérfanas sin registrar |
+| 15 | Casilla «Vaciar la base de datos» en el paso 1 | Si la base elegida ya tiene tablas, el instalador se niega a continuar salvo consentimiento explícito; entonces usa `migrate:fresh`. Nunca borra nada sin que se marque |
+| 16 | Autenticación manual con `Auth::login()` tras comprobar los 3 datos | `Auth::attempt()` no cubre un tercer campo. Se busca por email, se compara el teléfono normalizado con `hash_equals` y la contraseña con `Hash::check`. Solo si los tres coinciden se inicia sesión y se regenera el ID de sesión |
+| 17 | Hash señuelo cuando el email no existe | La respuesta tarda lo mismo exista o no el email, y el mensaje de error es siempre el mismo: no se puede averiguar qué campo falla |
+| 18 | `SESSION_LIFETIME=120` + `SESSION_EXPIRE_ON_CLOSE=true` | Sin marcar «Mantener la sesión iniciada», la sesión muere al cerrar el navegador. Marcándola, la cookie *remember* de Laravel la mantiene. Antes estaba en 7 días fijos, lo que dejaba la casilla sin efecto |
+| 19 | Límite de 5 intentos con clave **por IP** (corrección 1; *desviación del plan*, que decía email + IP) | Con email + IP, cambiar el email en cada intento reiniciaba el contador. Hay una sola cuenta, así que se cuenta por dispositivo. Los formularios mal rellenados también cuentan (`failedValidation`). Se avisa de los intentos restantes desde el primer fallo. Al 5º fallo se abre una clave aparte `acceso-bloqueo|IP` de **60 s completos** y el botón muestra la cuenta atrás en ese mismo momento |
+| 20 | Error 419 (CSRF caducado) redirige al formulario con aviso | Global en `bootstrap/app.php`. Laravel convierte el `TokenMismatchException` en `HttpException 419` antes de los manejadores, por eso se captura por código de estado |
+| 21 | Cierre de sesión al reabrir el navegador hecho en el cliente (corrección 2) | Diagnóstico: el servidor ya enviaba la cookie de sesión sin caducidad (se borra al cerrar el navegador) y sin `remember_web_*` si no se marca la casilla. Pero Edge (12 procesos sin ventana, «Aumento de inicio»), Chrome y Firefox pueden seguir vivos o restaurar la sesión y conservan esa cookie. Solución: `sesion-navegador.js` marca cada pestaña del panel en `sessionStorage`; una página sin marca pregunta por `BroadcastChannel` si hay otra pestaña del panel abierta y, si nadie contesta en 600 ms, envía `POST /salir` con `motivo=navegador_cerrado`. No actúa si la sesión es recordada (`Auth::viaRemember()` o cookie `remember_web_*`) ni en la primera página tras entrar (flash `sesion_nueva`) |
+| 22 | Componentes Blade **anónimos** en `resources/views/components/panel/` (*desviación del plan*, que decía `panel/componentes/` + clases) | Es la convención de Laravel y se usan igual (`<x-panel.boton>`). Ninguno necesita lógica que justifique una clase PHP |
+| 23 | Menú y secciones pendientes definidos en una sola clase (`MenuPanel`) | Rutas, menú lateral y páginas «En construcción» salen del mismo sitio: no pueden quedar enlaces rotos ni desincronizados |
+| 24 | Estado del menú en `<html>`: `.menu-rail` (iconos) y `.menu-abierto` (desplegado encima) | Un único punto de verdad para el CSS. `preferencias-iniciales.js` (síncrono en el `<head>`) aplica el estado antes de pintar para evitar el salto visual; `sidebar.js` lo mantiene al redimensionar |
+| 25 | Todos los colores del panel solo en `variables.css`, con nombres por función (`--panel-primario`, `--panel-superficie`…) | La FASE 14 (claro/oscuro + 8 colores) solo tendrá que redefinir variables. Auditado: ningún color fuera de ese archivo |
+| 26 | API JS global mínima `window.PsicoCMS` | `PsicoCMS.toast(texto, tipo)` y `PsicoCMS.modales.abrir/cerrar(id)`. Formularios peligrosos: basta `data-confirmar="…"`. Botones de aviso: `data-toast="…"` |
+| 27 | Guía de componentes solo en local | `/panel-psicologa/componentes` sirve para validar visualmente las piezas; la ruta no existe con `APP_ENV` distinto de `local` |
+
+---
+
+## FASE 0 — Andamiaje (completada)
+
+- Proyecto Laravel 12.69.2 creado en `psicocms/`; scaffolding de Vite/npm eliminado.
+- Locale `es`, fallback `es`, faker `es_ES`, timezone `Europe/Madrid`.
+- 17 migraciones + 17 modelos con relaciones, casts y scopes (`activos()`, `activas()`, `publicados()`).
+- Seeders con los valores por defecto de `ajustes` (identidad, contacto, tema, secciones, redes,
+  disponibilidad, email, SEO y 22 frases públicas extraídas de `tema-visual-base`).
+- `composer.json`: `name` cambiado a `victorroblesweb/psicocms`, autoload de `app/helpers.php`,
+  scripts `setup` y `dev` sin npm.
+
+### Optimización de assets conseguida
+
+| Recurso | Antes | Después |
+|---|---|---|
+| Font Awesome 6.1.2 | 17,9 MB | **1,0 MB** (solo `all.min.css` + `webfonts/`) |
+| Fuentes de texto | ~4,7 MB en TTF (27 caras, Montserrat incluida) | **234 KB** en WOFF2 (7 caras; Montserrat descartada por no usarse) |
+| Imágenes de stock | 2,1 MB (35 archivos) | **1,0 MB** (34; `person.jpg` huérfana descartada) |
+| — `psicologa.png` | 986 KB | **174 KB**, transparencia conservada |
+
+Conversión hecha con Python + `fontTools`/`brotli` y Pillow.
+
+---
+
+## FASE 1 — Asistente de instalación (completada)
+
+Flujo en `/instalacion`, con estado en sesión y barra de progreso. No se puede saltar a un paso
+que no se haya alcanzado (`/instalacion/paso/3` sin haber pasado el 1 redirige al 1).
+
+| Paso | Qué hace |
+|---|---|
+| 1. Base de datos | Formulario host/puerto/usuario/contraseña/nombre. Botón **Probar conexión** por AJAX con PDO y mensajes de error traducidos (acceso denegado, servidor apagado, host inexistente, timeout). Al continuar: `CREATE DATABASE IF NOT EXISTS`, reescribe el `.env`, `config:clear`, conexión en caliente, `migrate --force` y `db:seed --force`. Si el `.env` no es escribible, muestra el bloque para pegarlo a mano |
+| 2. Cuenta | Nombre, apellidos, email, teléfono y contraseña con repetición. Medidor de fuerza y aviso de coincidencia en vivo. Teléfono filtrado a dígitos en cliente y normalizado en servidor |
+| 3. Información pública | Eslogan, palabra destacada, nº de colegiada, sobre mí, teléfono/WhatsApp/email de citas, horario, dirección y ciudad. Repetidor de servicios (añadir/quitar filas) y chips de especialidades (Enter o coma). Planes online y presencial con precio y periodo |
+| 4. Foto | Zona de subida con clic o arrastrar y soltar, previsualización inmediata, validación de tipo y peso en cliente y servidor. Texto explicando que conviene PNG con el fondo recortado. Se puede omitir |
+| 5. Tema | Rejilla con los 5 temas (preview real generada con la paleta de cada uno) y selector landing / multipágina. Al finalizar: vuelca todo en una transacción, escribe `instalado.lock`, autentica con «recordarme» y lleva a `/panel-psicologa` |
+
+Al terminar, `/instalacion` devuelve 404 y el resto de la aplicación deja de redirigir al asistente.
+
+### Verificado en este estado
+
+- `php artisan route:list` lista las 10 rutas esperadas.
+- `php -l` sin errores en todo `app/`; `php artisan view:cache` compila todas las vistas Blade.
+- `/instalacion/paso/1` responde 200; `/`, `/panel-psicologa` y `/instalacion/paso/3` redirigen al paso 1.
+- CSS, JS, fuentes, Font Awesome y previews de temas sirven 200.
+
+**Validado por el usuario el 2026-09-21.** Estado real tras la instalación:
+
+- `storage/app/instalado.lock` creado (16:23:25). `/instalacion` → 404; `/` y `/panel-psicologa` → 200.
+- Base `psicocms`: 23 tablas, 19 migraciones registradas.
+- `psicologas`: 1 fila, contraseña bcrypt.
+- Ajustes: tema `serenidad`, modo `multipagina`, eslogan propio.
+- `servicios`: **0** (no se rellenaron) · `especialidades`: 8 (las del seeder) · `planes`: 2 ·
+  `imagenes_web`: 2 (`hero_retrato` y `sobre_mi_foto` apuntan a la foto subida).
+- Implicación para fases siguientes: la web pública y el panel deben mostrar *empty states*
+  cuando no haya servicios.
+
+---
+
+## FASE 2 — Autenticación (completada)
+
+- **`/acceso-psicologa`**: tarjeta centrada sobre degradado suave con la paleta del panel
+  (`#3a5a80` + salvia + lavanda), logo, nombre público de la psicóloga, tres campos con icono,
+  botón para mostrar/ocultar la contraseña, interruptor «Mantener la sesión iniciada» y enlace
+  «Volver a la web». Validación en servidor con mensajes en español (`novalidate` en el form).
+- **`AccesoRequest::autenticar()`** concentra la lógica: normaliza email y teléfono, comprueba el
+  bloqueo, verifica los tres datos, suma intento o limpia el contador.
+- **`AccesoController`**: `entrar()` hace `Auth::login($psicologa, $recordarme)` + `regenerate()` y
+  redirige a `intended()` con saludo; `salir()` hace `logout()` + `invalidate()` + `regenerateToken()`.
+- **Panel protegido**: `/panel-psicologa` sin sesión → 302 a `/acceso-psicologa`. Con sesión,
+  `/acceso-psicologa` → 302 al panel.
+- **Panel provisional**: añadido botón «Cerrar sesión» (POST `/salir` con CSRF).
+
+### Verificado en este estado
+
+- `php -l` limpio y `view:cache` compila.
+- `/acceso-psicologa` → 200 · `/panel-psicologa` sin sesión → 302 al login · `/` → 200.
+- `POST /salir` sin token → 302 de vuelta con aviso (antes daba la página 419).
+- `acceso.css` y `acceso.js` sirven 200.
+
+**Validada por el usuario el 2026-09-22** (tras las Correcciones 1): no se entra con dos de tres datos, el bloqueo de 60 s salta en el 5º fallo, «Mantener la sesión iniciada» funciona en ambos sentidos, cerrar sesión funciona y el panel no es accesible sin sesión.
+
+**Aviso:** la sesión que abrió el instalador se creó con «recordarme», así que la usuaria seguirá
+dentro hasta que pulse «Cerrar sesión».
+
+### Correcciones 1 (2026-09-21)
+
+1. **El bloqueo no aparecía**: el contador iba por email + IP y los fallos de formato no contaban.
+   Ahora va por IP, cuentan todos los fallos y el bloqueo de 60 s con cuenta atrás salta en el 5º.
+   Verificado con peticiones reales: 4, 3, 2, 1 intentos restantes → bloqueo de 60 s en el 5º.
+2. **La sesión sobrevivía al cierre del navegador**: ver decisión 21. Verificado en servidor:
+   `data-recordada` 0/1 según la casilla, `data-nueva` solo en la primera página y
+   `POST /salir` con `motivo=navegador_cerrado` cierra la sesión con su aviso.
+   La parte de `sessionStorage`/`BroadcastChannel` solo se puede validar en un navegador real.
+   - Efecto buscado: sin la casilla, la sesión también termina al cerrar la **última pestaña** del
+     panel y abrir el panel en una pestaña nueva. Seguir navegando por la web pública en la
+     misma pestaña y volver no la cierra.
+
+---
+
+## FASE 3 — Layout y menú del dashboard (completada)
+
+**Layout** (`panel/layouts/app.blade.php`): menú lateral fijo, barra superior pegajosa y zona de
+contenido de hasta 144 rem. En el `<head>`: `preferencias-iniciales.js`, el parcial
+`sesion-navegador` (deuda 1b resuelta), fuentes, Font Awesome, las 7 hojas del panel y
+`@stack('estilos')`. Scripts con `defer` + `@stack('scripts')`. Al final del `<body>`: toasts,
+modal de confirmación, modal de apariencia y `@stack('modales')`. Enlace «Saltar al contenido».
+
+**Menú lateral** (`panel/parciales/menu-lateral.blade.php`, alimentado por `MenuPanel::arbol()`):
+logo + marca, botón «Nueva cita», Inicio · Citas ▾ · Pacientes ▾ · Blog ▾ · Disponibilidad ·
+Preguntas frecuentes · *Tu web* · Gestión web ▾ · Configuración ▾, y «Ver mi web» al pie.
+Los grupos ▾ se abren con animación, recuerdan su estado en `localStorage` y el de la página
+actual siempre se muestra abierto con el enlace marcado.
+
+**Comportamiento responsive** (breakpoints del plan):
+- ≥ 992 px: menú completo; el botón ☰ lo contrae a iconos y se recuerda.
+- 768–991 px: menú en iconos; ☰ lo despliega encima del contenido con velo.
+- < 768 px: menú oculto; ☰ lo abre desde la izquierda; velo, Esc o elegir un enlace lo cierran.
+- < 480 px: el buscador pasa a icono y los desplegables ocupan el ancho de la pantalla.
+
+**Barra superior** (`panel/parciales/barra-superior.blade.php`): ☰, buscador (GET a
+`panel.buscar`, atajo `/`), campana con desplegable y estado vacío, botón de apariencia (abre un
+modal que anuncia la FASE 14), Ayuda (enlace con `title`) y menú de usuario con avatar o
+iniciales: Mi perfil, Ver mi web, Cerrar sesión.
+
+**Componentes** (`resources/views/components/panel/`): `boton`, `cabecera-pagina`, `tarjeta`,
+`tarjeta-estadistica`, `badge`, `estado-vacio`, `aviso` (descartable opcional), `campo`
+(text/email/tel/date/password/textarea, icono, ayuda y error de `$errors`), `select`, `toggle`
+(envía 0/1), `subida-imagen`, `tabla`, `paginacion` (cualquier `LengthAwarePaginator`,
+«Mostrando X–Y de Z»), `filtros` (GET, botón Limpiar), `modal`, `confirmar-borrado`, `toast`.
+
+**Páginas**: inicio provisional (saludo con la fecha, aviso de bienvenida y 6 accesos rápidos,
+sin datos inventados), 22 secciones «En construcción» y la guía de componentes (solo local).
+
+**Eliminado**: `panel/provisional.blade.php` (sustituida por el layout real).
+
+### Verificado en este estado
+
+- `php -l` limpio, `view:cache` compila, `route:list` muestra 24 rutas GET bajo `/panel-psicologa`.
+- Sin sesión, cualquier URL del panel → 302 al login.
+- Con sesión (cuenta temporal creada y borrada después): las 24 páginas → 200, todas con el
+  `<meta name="psicocms-sesion">` en el `<head>`, sin errores en el HTML.
+- El grupo del menú de la página actual se renderiza abierto (Citas en `/citas/calendario`,
+  Gestión web en `/web/temas`) e Inicio marcado en `/panel-psicologa`.
+- Paginación de la guía: `?page=3` → «Mostrando 11–15 de 42 pacientes», página 3 marcada.
+- Los 15 archivos CSS/JS nuevos sirven 200.
+- Auditoría de `CLAUDE.md`: sin `innerHTML`, `var`, `alert/confirm/prompt`, `style=""`,
+  `onclick` ni colores fuera de `variables.css`.
+
+**Validada por el usuario el 2026-09-22:** aspecto y funcionamiento correctos, sin correcciones.
+
+---
+
+## Deuda conocida y avisos para fases siguientes
+
+1. ~~`redirectGuestsTo` pendiente~~ → **resuelto en la FASE 2**.
+1b. ~~Incluir `sesion-navegador` en el layout~~ → **resuelto en la FASE 3**. Toda página nueva
+   del panel debe extender `panel.layouts.app` para conservarlo.
+2. `publico/provisional.blade.php` sigue siendo un marcador temporal hasta la FASE 16
+   (`panel/provisional.blade.php` ya se eliminó en la FASE 3).
+2b. **FASE 4**: el botón «Nueva cita» del menú lateral y del inicio apunta a `panel.citas.index`.
+   Cuando exista `panel.citas.crear`, cambiar ambos enlaces. La página de inicio actual es
+   provisional: la FASE 4 la sustituye por el resumen con estadísticas reales.
+2c. El modal de apariencia (`panel/parciales/modal-apariencia.blade.php`) solo informa; la FASE 14
+   lo convierte en el selector real de claro/oscuro + color.
+3. `resources/views/themes/*/` solo contienen `theme.json`. Las plantillas Blade compartidas
+   (`_compartido/`) y los CSS de cada tema son trabajo de la FASE 12.
+4. Los `preview.jpg` actuales son mockups esquemáticos generados con la paleta de cada tema;
+   conviene regenerarlos con capturas reales cuando los temas existan (FASE 12).
+5. El paso 3 usa `<textarea>` para «sobre mí». Se cambiará por el editor Jodit en la FASE 6/11.

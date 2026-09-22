@@ -1,0 +1,27 @@
+{
+    "nombre": "Aurora",
+    "descripcion": "Lavanda y crema con formas redondeadas y suaves. Un aire amable y muy actual.",
+    "autor": "PsicoCMS",
+    "version": "1.0.0",
+    "orden": 3,
+    "modos": ["landing", "multipagina"],
+    "paleta": {
+        "primario": "#7c6bb0",
+        "secundario": "#4e4177",
+        "fondo": "#f6f4fb",
+        "texto": "#1e1a2b"
+    },
+    "secciones": [
+        "hero",
+        "servicios",
+        "sobre-mi",
+        "especialidades",
+        "planes",
+        "pasos",
+        "blog",
+        "faq",
+        "cta",
+        "contacto"
+    ],
+    "vistas_propias": []
+}

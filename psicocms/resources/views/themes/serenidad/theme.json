@@ -1,0 +1,27 @@
+{
+    "nombre": "Serenidad",
+    "descripcion": "Cálido y acogedor, en tonos terracota sobre fondo crema. Transmite cercanía y confianza.",
+    "autor": "PsicoCMS",
+    "version": "1.0.0",
+    "orden": 1,
+    "modos": ["landing", "multipagina"],
+    "paleta": {
+        "primario": "#976147",
+        "secundario": "#5b4034",
+        "fondo": "#eee8e5",
+        "texto": "#1a1414"
+    },
+    "secciones": [
+        "hero",
+        "servicios",
+        "sobre-mi",
+        "especialidades",
+        "pasos",
+        "planes",
+        "blog",
+        "faq",
+        "cta",
+        "contacto"
+    ],
+    "vistas_propias": []
+}

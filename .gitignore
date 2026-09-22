@@ -1,0 +1,8 @@
+# El proyecto Laravel tiene su propio .gitignore en psicocms/ (excluye .env, vendor/ y storage/)
+
+# Editores y sistema operativo
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,27 @@
+{
+    "nombre": "Natura",
+    "descripcion": "Verdes tierra y texturas orgánicas. Ideal si tu enfoque es el bienestar y el mindfulness.",
+    "autor": "PsicoCMS",
+    "version": "1.0.0",
+    "orden": 4,
+    "modos": ["landing", "multipagina"],
+    "paleta": {
+        "primario": "#6b9080",
+        "secundario": "#3f5b50",
+        "fondo": "#f3f6f2",
+        "texto": "#1b241f"
+    },
+    "secciones": [
+        "hero",
+        "sobre-mi",
+        "especialidades",
+        "servicios",
+        "pasos",
+        "planes",
+        "blog",
+        "faq",
+        "cta",
+        "contacto"
+    ],
+    "vistas_propias": []
+}

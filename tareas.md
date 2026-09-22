@@ -1,0 +1,273 @@
+# Tareas — PsicoCMS
+
+Estado de cada subtarea del `plan-implementacion.md`.
+Leyenda: `[ ]` pendiente · `[~]` en curso · `[x]` completada · `[!]` bloqueada
+
+**Fases completadas: 0, 1, 2 y 3. Siguiente: FASE 4.**
+
+---
+
+## FASE 0 — Andamiaje ✅
+
+- [x] Preparar el entorno: XAMPP 8.2 (PHP 8.2.12) + Composer 2.10.3, extensiones `gd`/`zip`/`intl`/`exif`
+- [x] Crear proyecto Laravel 12 en `psicocms/` y eliminar el scaffolding de Vite/npm
+- [x] Configurar locale `es`, timezone `Europe/Madrid`, sesión y caché **en fichero** (ver decisión 7 del map)
+- [x] Ficheros SDD en la raíz (`plan-implementacion.md`, `tareas.md`, `prompts.md`, `project-map.md`)
+- [x] Migraciones: `psicologas`, `ajustes`
+- [x] Migraciones: `servicios`, `especialidades`, `planes`
+- [x] Migraciones: `disponibilidad_config`, `disponibilidad_slots`, `periodos_vacaciones`
+- [x] Migraciones: `pacientes`, `citas`
+- [x] Migraciones: `sesiones_historia`, `historia_adjuntos`
+- [x] Migraciones: `categorias_blog`, `articulos`, `faqs`
+- [x] Migraciones: `imagenes_web`, `plantillas_documento`
+- [x] Modelos Eloquent con `$fillable`, casts, relaciones y scopes
+- [x] `App\Support\Telefono` como única fuente de verdad del formato de teléfono
+- [x] Guard `web` sobre el provider `psicologas` (eliminado el modelo `User`)
+- [x] Seeders (ajustes por defecto, categorías blog, especialidades, FAQs, `disponibilidad_config`, plantilla RGPD)
+- [x] Podar Font Awesome 6.1.2 a `public/vendor/fontawesome/` (17,9 MB → 1,0 MB)
+- [x] Convertir Lexend y Castoro a WOFF2 en `public/fonts/` (4,7 MB → 234 KB; Montserrat descartada)
+- [x] Copiar y optimizar imágenes de stock a `public/img/` (2,1 MB → 1,0 MB; `psicologa.png` 986 → 174 KB)
+- [x] Descargar Jodit 4.7.6 y FullCalendar 6.1.15 (+ locale es) a `public/vendor/`
+- [x] Helper `asset_v()` con `filemtime`, más `ajuste()` y `ajuste_activo()`
+- [x] `AjustesService` con caché y tolerante a que la tabla no exista aún
+- [x] Disco `privado` en `config/filesystems.php` y carpetas de `storage`
+- [x] Verificación: `php -l` limpio, `view:cache` compila, `route:list` correcto
+
+## FASE 1 — Asistente de instalación ✅
+
+- [x] Middleware `VerificarInstalacion` y `BloquearSiInstalado`
+- [x] Layout Blade del instalador con barra de progreso y lista de pasos
+- [x] CSS propio `public/css/instalacion.css` (base 10px, responsive 992/768/480)
+- [x] `InstalacionService`: prueba PDO, `CREATE DATABASE`, reescritura de `.env`, candado, conexión en caliente
+- [x] `InstalacionAlmacen`: estado entre pasos en sesión, sin perder datos al volver atrás
+- [x] FormRequest de los 5 pasos con mensajes de error en español
+- [x] Paso 1 — base de datos (probar conexión AJAX, crear BD, escribir `.env`, migrar y sembrar)
+- [x] Paso 1 — bloque de configuración manual si el `.env` no es escribible
+- [x] Paso 2 — cuenta de acceso con medidor de fuerza y comprobación de coincidencia
+- [x] Paso 3 — información pública con repetidor de servicios y chips de especialidades
+- [x] Paso 4 — foto con arrastrar y soltar, previsualización y validación doble
+- [x] Paso 5 — selección de tema (5 previews reales) y modo landing/multipágina
+- [x] `TemaService` base + 5 `theme.json` + generación de `preview.jpg`
+- [x] `InstaladorFinalizador`: vuelca todo en una transacción
+- [x] Finalizar: `instalado.lock`, login automático con «recordarme», redirección al panel
+- [x] Corrección: el paso 1 escribe el `.env` al final (el reinicio de `artisan serve` cortaba las migraciones)
+- [x] Corrección: casilla para vaciar una base de datos con tablas de un intento anterior
+- [x] Verificación end-to-end — **validada por el usuario el 2026-09-21**
+
+## FASE 2 — Autenticación ✅
+
+- [x] Vista y CSS de `/acceso-psicologa` (`acceso/login.blade.php` + `public/css/acceso.css`)
+- [x] `AccesoController` (mostrar, entrar, salir) y `AccesoRequest` con validación de los 3 campos
+- [x] Normalización de teléfono compartida (`App\Support\Telefono`, la misma del instalador)
+- [x] "Mantener la sesión iniciada" (remember token) + sesión que caduca al cerrar el navegador si no se marca
+- [x] Rate limiting 5/min por email+IP, aviso de intentos restantes y cuenta atrás en el botón
+- [x] Mensaje de error genérico y hash señuelo para no revelar si un email existe
+- [x] Middleware `RedirigirSiAutenticada` (alias `invitada`) y ruta `POST /salir`
+- [x] `/panel-psicologa` protegido con `auth`; `redirectGuestsTo` hacia el login
+- [x] Formulario caducado (419): vuelve al formulario con aviso en lugar de la página en blanco
+- [x] Botón «Cerrar sesión» en el panel provisional
+- [x] Corrección 1: límite de intentos por dispositivo (IP) y no por email; los formularios mal rellenados también cuentan; aviso de intentos restantes desde el 1er fallo; bloqueo con cuenta atrás de 60 s completos en el mismo 5º fallo
+- [x] Corrección 2: `public/js/panel/sesion-navegador.js` + parcial `panel/parciales/sesion-navegador.blade.php` cierran la sesión no recordada al reabrir el navegador
+- [x] Verificación: 2 de 3 datos no entran, bloqueo, «Mantener la sesión iniciada», cierre de sesión y panel protegido — **validada por el usuario el 2026-09-22**
+
+## FASE 3 — Layout y menú del dashboard ✅
+
+- [x] `variables.css` con roles semánticos (único archivo del panel con colores; preparado para F14)
+- [x] `base.css`, `layout.css`, `componentes.css`, `formularios.css`, `tablas.css`, `modales.css`
+- [x] Layout Blade del panel (`panel/layouts/app.blade.php`: menú lateral + barra superior + contenido)
+- [x] Parcial `sesion-navegador` incluido en el `<head>` del layout (deuda 1b del project-map)
+- [x] `App\Support\MenuPanel`: definición única del menú y de las secciones pendientes
+- [x] Menú lateral con grupos desplegables, estado recordado en `localStorage` y grupo activo abierto
+- [x] Menú responsive: contraíble en escritorio, en iconos en tablet, fuera de pantalla en móvil
+- [x] Barra superior: buscador (atajo `/`), notificaciones, apariencia, ayuda y menú de usuario
+- [x] Botón «Ver mi web» al pie del menú lateral y en el menú de usuario
+- [x] Componentes Blade: cabecera-pagina, tarjeta, tarjeta-estadistica, boton, campo, select, toggle
+- [x] Componentes Blade: tabla, paginacion, filtros, badge, estado-vacio, modal, confirmar-borrado, aviso, toast, subida-imagen
+- [x] JS: `sidebar.js`, `modales.js`, `toasts.js`, `confirmar.js`, `subida-imagen.js`, `interfaz.js`, `preferencias-iniciales.js`
+- [x] Página de inicio provisional con accesos rápidos (las estadísticas reales son de la F4)
+- [x] 22 secciones enlazadas desde el menú con página «En construcción» (se sustituyen en su fase)
+- [x] Guía de componentes en `/panel-psicologa/componentes` (solo entorno local)
+- [x] Auditoría: sin `innerHTML`, `var`, `alert/confirm/prompt`, estilos en línea ni colores fuera de `variables.css`
+- [x] Verificación visual y responsive — **validada por el usuario el 2026-09-22**, sin correcciones
+
+## FASE 4 — Inicio, disponibilidad y citas
+
+### 4.A Inicio
+- [ ] Tarjetas de estadística con datos reales
+- [ ] Panel "Próximas citas de hoy"
+- [ ] Tarjeta "Disponibilidad semanal"
+- [ ] Zona de avisos globales
+
+### 4.B Disponibilidad
+- [ ] `DisponibilidadService` completo
+- [ ] Regla `HuecoDisponible`
+- [ ] Pestañas Online / Presencial
+- [ ] Duración de sesión y descanso entre sesiones
+- [ ] Franja horaria de entrada y salida
+- [ ] Rejilla semanal clicable (JS)
+- [ ] Guardado transaccional de config + slots
+- [ ] Modo vacaciones (toggle)
+- [ ] Periodos de vacaciones (CRUD)
+- [ ] Aviso de reconfiguración pendiente
+
+### 4.C Citas
+- [ ] Listado paginado con filtros en GET
+- [ ] Formulario de cita (partial reutilizable)
+- [ ] Endpoint `api/disponibilidad`
+- [ ] Validación de solapamiento en servidor
+- [ ] Cambio rápido de estado (AJAX)
+- [ ] Borrado con confirmación (soft delete)
+
+## FASE 5 — Calendario
+
+- [ ] Integrar FullCalendar 6 desde `public/vendor/`
+- [ ] Endpoint `api/citas`
+- [ ] Vistas Mes / Semana / Día
+- [ ] Panel "Agenda del día"
+- [ ] Click en hueco libre → nueva cita
+- [ ] Click en cita → modal de detalle
+- [ ] Arrastrar y redimensionar con revalidación
+- [ ] Sombreado de vacaciones y horas no disponibles
+- [ ] `calendario.css` alineado con el panel
+
+## FASE 6 — Blog y editor WYSIWYG
+
+- [ ] Componente `<x-panel.editor>` con Jodit en español
+- [ ] Endpoint de subida de imágenes del editor
+- [ ] Saneado del HTML entrante
+- [ ] CRUD de artículos + listado con filtros y totales
+- [ ] Imagen destacada con previsualización
+- [ ] Slug automático único y campos SEO
+- [ ] CRUD de categorías con orden arrastrable
+
+## FASE 7 — Pacientes
+
+- [ ] Listado con tarjetas, filtros y paginación
+- [ ] Ficha con pestañas
+- [ ] Alta y edición manual con teléfono normalizado
+- [ ] Trait `NormalizaTelefono` compartido
+- [ ] Autocompletado en el formulario de cita
+- [ ] Creación de paciente + cita en la misma transacción
+- [ ] Vinculación retroactiva por teléfono
+- [ ] Borrado con soft delete y advertencia
+
+## FASE 8 — Historias clínicas
+
+- [ ] Línea de tiempo de sesiones
+- [ ] Alta/edición de entrada con Jodit
+- [ ] Subida múltiple de adjuntos a `storage/app/privado/`
+- [ ] Controlador autenticado de descarga de adjuntos
+- [ ] Miniaturas y previsualización en modal
+- [ ] Botón "Anotar sesión" desde una cita completada
+- [ ] Verificación: adjunto inaccesible sin sesión
+
+## FASE 9 — Documentos de protección de datos
+
+- [ ] Instalar `barryvdh/laravel-dompdf`
+- [ ] Pantalla de plantilla con Jodit y lista de placeholders
+- [ ] Seed de la plantilla por defecto
+- [ ] `PdfService` con sustitución de placeholders
+- [ ] Descarga de plantilla vacía
+- [ ] Descarga del documento relleno desde la ficha del paciente
+- [ ] Registro de consentimiento firmado
+
+## FASE 10 — Preguntas frecuentes
+
+- [ ] CRUD con respuesta en Jodit
+- [ ] Orden arrastrable por AJAX
+- [ ] Toggle activa/inactiva
+- [ ] Vista previa en acordeón
+
+## FASE 11 — Información pública
+
+- [ ] Pestaña Identidad
+- [ ] Pestaña Contacto
+- [ ] Pestaña Sobre mí
+- [ ] CRUD de Servicios
+- [ ] CRUD de Especialidades
+- [ ] CRUD de Planes y precios
+- [ ] Pestaña SEO
+- [ ] Invalidación de caché al guardar
+
+## FASE 12 — Sistema de temas
+
+- [ ] `TemaService` con descubrimiento y caché de `theme.json`
+- [ ] Partials compartidos en `themes/_compartido/`
+- [ ] Layouts landing y multipágina
+- [ ] Tema **Serenidad** portado desde `tema-visual-base` con variables semánticas
+- [ ] Tema **Calma**
+- [ ] Tema **Aurora**
+- [ ] Tema **Natura**
+- [ ] Tema **Lumen**
+- [ ] Pantalla de selección con previews
+- [ ] Vista previa en pestaña nueva sin activar
+- [ ] Botón de diseño personalizado
+
+## FASE 13 — Gestión de imágenes
+
+- [ ] Catálogo de claves de imagen por tema
+- [ ] `ImagenService::url()` con prioridad de la subida
+- [ ] Pantalla de gestión con subir / reemplazar / restaurar
+- [ ] Miniaturas con `intervention/image`
+- [ ] Campo `alt` editable
+
+## FASE 14 — Tema del panel y secciones activables
+
+- [ ] Modal claro/oscuro con 8 colores
+- [ ] Paletas derivadas en CSS por color
+- [ ] Persistencia en BD + espejo en `localStorage` sin destello
+- [ ] Auditoría de colores fijos en los CSS ya escritos
+- [ ] Pantalla de secciones activas
+- [ ] Middleware `SeccionActiva`
+- [ ] Ocultado en menú, footer y sitemap
+
+## FASE 15 — Configuración avanzada y utilidades
+
+- [ ] Frases públicas con restaurar original
+- [ ] Redes sociales
+- [ ] Email y notificaciones + tutorial de Gmail + email de prueba
+- [ ] `CorreoService` con configuración dinámica y contraseña cifrada
+- [ ] Mi perfil (datos privados, avatar, cambio de contraseña)
+- [ ] `BuscadorService` y página de resultados agrupados
+- [ ] Página de Ayuda con manual completo
+- [ ] Botón "Ver mi web" en el sidebar
+
+## FASE 16 — Web pública
+
+- [ ] `PublicoController` y ViewComposer global
+- [ ] Modo landing con anclas y scroll suave
+- [ ] Modo multipágina con sus rutas
+- [ ] Botones Pedir cita / Llamar / WhatsApp / Email
+- [ ] Barra flotante de acciones en móvil
+- [ ] SEO: metas, canonical, Open Graph, JSON-LD
+- [ ] `sitemap.xml` dinámico y `robots.txt`
+- [ ] Optimización de carga (CSS crítico, preload, WebP)
+
+## FASE 17 — Reservas públicas
+
+- [ ] Paso 1 — selector de modalidad
+- [ ] Paso 2 — calendario propio en JS nativo
+- [ ] Endpoints públicos de disponibilidad (mes y día)
+- [ ] Paso 3 — datos del paciente con validación
+- [ ] Transacción con bloqueo contra dobles reservas
+- [ ] `firstOrCreate` de paciente por teléfono normalizado
+- [ ] Modal de confirmación
+- [ ] Botón Google Calendar y descarga `.ics`
+- [ ] Email `NuevaCitaReservada` tolerante a fallos
+- [ ] Bloque "¿Dónde estamos?" con mapa
+- [ ] Throttle y honeypot antispam
+
+## FASE 18 — Blog público y redes
+
+- [ ] Listado paginado de artículos
+- [ ] Filtrado por categoría
+- [ ] Detalle del artículo con relacionados y compartir
+- [ ] JSON-LD `BlogPosting` y contador de visitas
+- [ ] Respeto del toggle de blog
+- [ ] Iconos de redes en el footer
+
+---
+
+## Verificación final (tras FASE 18)
+
+- [ ] Recorrido end-to-end completo (14 pasos de la sección 5 del plan)

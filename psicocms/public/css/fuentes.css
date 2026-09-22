@@ -1,0 +1,57 @@
+/* Fuentes locales en WOFF2. Montserrat se descarto: no se usaba en ninguna regla. */
+
+@font-face {
+    font-family: "lexend";
+    src: url("../fonts/lexend-300.woff2") format("woff2");
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "lexend";
+    src: url("../fonts/lexend-400.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "lexend";
+    src: url("../fonts/lexend-500.woff2") format("woff2");
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "lexend";
+    src: url("../fonts/lexend-600.woff2") format("woff2");
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "lexend";
+    src: url("../fonts/lexend-700.woff2") format("woff2");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "castoro";
+    src: url("../fonts/castoro-400.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "castoro";
+    src: url("../fonts/castoro-400-italic.woff2") format("woff2");
+    font-weight: 400;
+    font-style: italic;
+    font-display: swap;
+}

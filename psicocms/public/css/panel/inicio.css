@@ -1,0 +1,104 @@
+/* ==========================================================================
+   Pagina de inicio del panel
+   ========================================================================== */
+
+.inicio__bienvenida {
+    margin-bottom: 3.2rem;
+}
+
+.inicio__bloque + .inicio__bloque {
+    margin-top: 3.2rem;
+}
+
+.inicio__titulo-bloque {
+    margin-bottom: 1.6rem;
+    font-size: 1.9rem;
+}
+
+.accesos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(28rem, 1fr));
+    gap: 1.6rem;
+}
+
+.acceso {
+    display: flex;
+    align-items: center;
+    gap: 1.6rem;
+    height: 100%;
+    padding: 2rem;
+    border: 0.1rem solid var(--panel-borde);
+    border-radius: var(--panel-radio-grande);
+    background: var(--panel-superficie);
+    box-shadow: var(--panel-sombra-suave);
+    color: var(--panel-texto);
+    transition: box-shadow var(--panel-transicion), transform var(--panel-transicion), border-color var(--panel-transicion);
+}
+
+.acceso:hover {
+    border-color: var(--panel-borde-fuerte);
+    box-shadow: var(--panel-sombra);
+    transform: translateY(-0.2rem);
+    text-decoration: none;
+}
+
+.acceso__icono {
+    display: grid;
+    place-items: center;
+    width: 5rem;
+    height: 5rem;
+    flex-shrink: 0;
+    border-radius: 1.4rem;
+    background: var(--panel-primario-suave);
+    color: var(--panel-primario);
+    font-size: 2rem;
+}
+
+.acceso--salvia .acceso__icono {
+    background: var(--panel-salvia-suave);
+    color: var(--panel-salvia);
+}
+
+.acceso--lavanda .acceso__icono {
+    background: var(--panel-lavanda-suave);
+    color: var(--panel-lavanda);
+}
+
+.acceso--aviso .acceso__icono {
+    background: var(--panel-aviso-suave);
+    color: var(--panel-aviso);
+}
+
+.acceso__textos {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.acceso__titulo {
+    font-size: 1.6rem;
+    font-weight: 600;
+}
+
+.acceso__detalle {
+    color: var(--panel-texto-suave);
+    font-size: 1.35rem;
+}
+
+.acceso__flecha {
+    flex-shrink: 0;
+    color: var(--panel-texto-tenue);
+    transition: transform var(--panel-transicion), color var(--panel-transicion);
+}
+
+.acceso:hover .acceso__flecha {
+    color: var(--panel-primario);
+    transform: translateX(0.3rem);
+}
+
+@media (max-width: 480px) {
+    .accesos {
+        grid-template-columns: 1fr;
+    }
+}

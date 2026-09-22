@@ -1,0 +1,896 @@
+/* ==========================================================================
+   Asistente de instalacion de PsicoCMS
+   Hoja independiente: no comparte nada con el panel ni con los temas publicos.
+   ========================================================================== */
+
+:root {
+    --inst-primario: #3a5a80;
+    --inst-primario-oscuro: #2c4562;
+    --inst-primario-suave: #eaf0f7;
+    --inst-acento: #6b9080;
+    --inst-fondo: #f4f7fb;
+    --inst-superficie: #ffffff;
+    --inst-texto: #1f2933;
+    --inst-texto-suave: #5b6b7c;
+    --inst-borde: #dde5ee;
+    --inst-error: #c0392b;
+    --inst-error-suave: #fdeceb;
+    --inst-exito: #2e7d5b;
+    --inst-exito-suave: #e7f5ef;
+    --inst-aviso: #a8760e;
+    --inst-aviso-suave: #fdf4e3;
+    --inst-radio: 1.2rem;
+    --inst-sombra: 0 0.2rem 1.2rem rgba(31, 41, 51, 0.07);
+    --inst-sombra-alta: 0 1rem 3rem rgba(31, 41, 51, 0.12);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: 62.5%;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--inst-fondo);
+    color: var(--inst-texto);
+    font-family: "lexend", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 1.5rem;
+    line-height: 1.6;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    color: var(--inst-primario);
+}
+
+/* --- Estructura ------------------------------------------------------- */
+
+.instalador {
+    display: flex;
+    min-height: 100vh;
+}
+
+.instalador__lateral {
+    width: 32rem;
+    flex-shrink: 0;
+    padding: 4rem 3rem;
+    background: linear-gradient(160deg, var(--inst-primario) 0%, var(--inst-primario-oscuro) 100%);
+    color: #fff;
+}
+
+.instalador__marca {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    margin-bottom: 5rem;
+}
+
+.instalador__logo {
+    display: grid;
+    place-items: center;
+    width: 4.4rem;
+    height: 4.4rem;
+    border-radius: 1.2rem;
+    background: rgba(255, 255, 255, 0.16);
+    font-size: 2rem;
+}
+
+.instalador__nombre {
+    font-size: 2.2rem;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.instalador__lema {
+    font-size: 1.3rem;
+    opacity: 0.75;
+}
+
+.instalador__contenido {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    padding: 4rem 3rem 6rem;
+}
+
+.instalador__panel {
+    width: 100%;
+    max-width: 78rem;
+}
+
+/* --- Lista de pasos (lateral) ----------------------------------------- */
+
+.pasos {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.pasos__item {
+    display: flex;
+    align-items: center;
+    gap: 1.4rem;
+    padding: 1.2rem 1.4rem;
+    border-radius: 1rem;
+    opacity: 0.55;
+    transition: background-color 0.2s, opacity 0.2s;
+}
+
+.pasos__item--actual {
+    background: rgba(255, 255, 255, 0.14);
+    opacity: 1;
+}
+
+.pasos__item--hecho {
+    opacity: 0.9;
+}
+
+.pasos__numero {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    flex-shrink: 0;
+    border: 0.2rem solid rgba(255, 255, 255, 0.45);
+    border-radius: 50%;
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+
+.pasos__item--hecho .pasos__numero {
+    border-color: transparent;
+    background: var(--inst-acento);
+}
+
+.pasos__item--actual .pasos__numero {
+    border-color: #fff;
+    background: #fff;
+    color: var(--inst-primario);
+}
+
+.pasos__texto {
+    font-size: 1.4rem;
+    font-weight: 500;
+}
+
+.pasos__detalle {
+    display: block;
+    font-size: 1.2rem;
+    font-weight: 400;
+    opacity: 0.7;
+}
+
+/* --- Barra de progreso ------------------------------------------------ */
+
+.progreso {
+    margin-bottom: 3rem;
+}
+
+.progreso__texto {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.8rem;
+    color: var(--inst-texto-suave);
+    font-size: 1.3rem;
+}
+
+.progreso__barra {
+    height: 0.6rem;
+    border-radius: 0.3rem;
+    background: var(--inst-borde);
+    overflow: hidden;
+}
+
+.progreso__relleno {
+    height: 100%;
+    border-radius: 0.3rem;
+    background: var(--inst-primario);
+    transition: width 0.4s ease;
+}
+
+/* --- Cabecera de paso ------------------------------------------------- */
+
+.cabecera {
+    margin-bottom: 2.8rem;
+}
+
+.cabecera__titulo {
+    font-size: 3rem;
+    font-weight: 600;
+    letter-spacing: -0.03rem;
+}
+
+.cabecera__descripcion {
+    margin-top: 0.6rem;
+    max-width: 58rem;
+    color: var(--inst-texto-suave);
+    font-size: 1.55rem;
+}
+
+/* --- Tarjetas y formularios ------------------------------------------- */
+
+.tarjeta {
+    padding: 2.8rem;
+    border: 0.1rem solid var(--inst-borde);
+    border-radius: var(--inst-radio);
+    background: var(--inst-superficie);
+    box-shadow: var(--inst-sombra);
+}
+
+.tarjeta + .tarjeta {
+    margin-top: 2rem;
+}
+
+.tarjeta__titulo {
+    margin-bottom: 0.4rem;
+    font-size: 1.8rem;
+    font-weight: 600;
+}
+
+.tarjeta__descripcion {
+    margin-bottom: 2rem;
+    color: var(--inst-texto-suave);
+    font-size: 1.4rem;
+}
+
+.rejilla {
+    display: grid;
+    gap: 1.8rem;
+}
+
+.rejilla--2 {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.rejilla--3 {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.campo--ancho {
+    grid-column: 1 / -1;
+}
+
+.campo__etiqueta {
+    font-size: 1.4rem;
+    font-weight: 500;
+}
+
+.campo__obligatorio {
+    color: var(--inst-error);
+}
+
+.campo__control {
+    width: 100%;
+    padding: 1.1rem 1.3rem;
+    border: 0.1rem solid var(--inst-borde);
+    border-radius: 0.8rem;
+    background: #fff;
+    color: inherit;
+    font-family: inherit;
+    font-size: 1.5rem;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.campo__control:focus {
+    outline: none;
+    border-color: var(--inst-primario);
+    box-shadow: 0 0 0 0.3rem var(--inst-primario-suave);
+}
+
+.campo__control--error {
+    border-color: var(--inst-error);
+}
+
+textarea.campo__control {
+    min-height: 12rem;
+    resize: vertical;
+}
+
+.campo__ayuda {
+    color: var(--inst-texto-suave);
+    font-size: 1.25rem;
+}
+
+.campo__error {
+    color: var(--inst-error);
+    font-size: 1.3rem;
+    font-weight: 500;
+}
+
+/* --- Avisos ----------------------------------------------------------- */
+
+.aviso {
+    display: flex;
+    gap: 1.2rem;
+    padding: 1.4rem 1.6rem;
+    border-radius: 0.9rem;
+    font-size: 1.4rem;
+}
+
+.aviso + .aviso,
+.tarjeta + .aviso,
+.aviso + .tarjeta {
+    margin-top: 2rem;
+}
+
+.aviso__icono {
+    flex-shrink: 0;
+    font-size: 1.7rem;
+    line-height: 1.4;
+}
+
+.aviso--info {
+    background: var(--inst-primario-suave);
+    color: var(--inst-primario-oscuro);
+}
+
+.aviso--exito {
+    background: var(--inst-exito-suave);
+    color: var(--inst-exito);
+}
+
+.aviso--error {
+    background: var(--inst-error-suave);
+    color: var(--inst-error);
+}
+
+.aviso--atencion {
+    background: var(--inst-aviso-suave);
+    color: var(--inst-aviso);
+}
+
+.aviso__bloque {
+    margin-top: 1rem;
+    padding: 1.2rem;
+    border-radius: 0.6rem;
+    background: rgba(0, 0, 0, 0.05);
+    font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+    font-size: 1.3rem;
+    white-space: pre-wrap;
+    word-break: break-all;
+}
+
+.casilla {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    cursor: pointer;
+}
+
+.casilla input {
+    width: 1.8rem;
+    height: 1.8rem;
+    margin-top: 0.3rem;
+    flex-shrink: 0;
+    accent-color: var(--inst-aviso);
+    cursor: pointer;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* --- Botones ---------------------------------------------------------- */
+
+.acciones {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.2rem;
+    margin-top: 2.8rem;
+}
+
+.acciones--fin {
+    justify-content: flex-end;
+}
+
+.boton {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 1.2rem 2.4rem;
+    border: 0.1rem solid transparent;
+    border-radius: 0.9rem;
+    background: var(--inst-primario);
+    color: #fff;
+    font-family: inherit;
+    font-size: 1.5rem;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.15s, transform 0.1s, opacity 0.15s;
+}
+
+.boton:hover {
+    background: var(--inst-primario-oscuro);
+}
+
+.boton:active {
+    transform: translateY(0.1rem);
+}
+
+.boton:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.boton--fantasma {
+    background: transparent;
+    border-color: var(--inst-borde);
+    color: var(--inst-texto-suave);
+}
+
+.boton--fantasma:hover {
+    background: #fff;
+    border-color: var(--inst-primario);
+    color: var(--inst-primario);
+}
+
+.boton--secundario {
+    background: var(--inst-acento);
+}
+
+.boton--secundario:hover {
+    background: #587a6b;
+}
+
+/* --- Fuerza de contrasena --------------------------------------------- */
+
+.fuerza {
+    margin-top: 0.4rem;
+}
+
+.fuerza__barra {
+    height: 0.5rem;
+    border-radius: 0.25rem;
+    background: var(--inst-borde);
+    overflow: hidden;
+}
+
+.fuerza__relleno {
+    width: 0;
+    height: 100%;
+    border-radius: 0.25rem;
+    background: var(--inst-error);
+    transition: width 0.25s, background-color 0.25s;
+}
+
+.fuerza__texto {
+    margin-top: 0.4rem;
+    color: var(--inst-texto-suave);
+    font-size: 1.25rem;
+}
+
+/* --- Repetidores (servicios, especialidades) --------------------------- */
+
+.repetidor__fila {
+    display: grid;
+    grid-template-columns: 1.2fr 2fr auto;
+    gap: 1.2rem;
+    align-items: start;
+}
+
+.repetidor__fila + .repetidor__fila {
+    margin-top: 1.2rem;
+}
+
+.repetidor__quitar {
+    display: grid;
+    place-items: center;
+    width: 4.4rem;
+    height: 4.4rem;
+    border: 0.1rem solid var(--inst-borde);
+    border-radius: 0.8rem;
+    background: #fff;
+    color: var(--inst-texto-suave);
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: color 0.15s, border-color 0.15s;
+}
+
+.repetidor__quitar:hover {
+    border-color: var(--inst-error);
+    color: var(--inst-error);
+}
+
+.repetidor__anadir {
+    margin-top: 1.4rem;
+}
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    min-height: 4.4rem;
+    padding: 1rem;
+    border: 0.1rem dashed var(--inst-borde);
+    border-radius: 0.8rem;
+    background: #fbfcfe;
+}
+
+.chips:empty::after {
+    content: "Todavía no has añadido ninguna especialidad.";
+    color: var(--inst-texto-suave);
+    font-size: 1.35rem;
+}
+
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.6rem 0.8rem 0.6rem 1.2rem;
+    border-radius: 2rem;
+    background: var(--inst-primario-suave);
+    color: var(--inst-primario-oscuro);
+    font-size: 1.35rem;
+}
+
+.chip__quitar {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border: none;
+    border-radius: 50%;
+    background: rgba(58, 90, 128, 0.15);
+    color: inherit;
+    font-size: 1.1rem;
+    cursor: pointer;
+}
+
+.chip__quitar:hover {
+    background: var(--inst-error);
+    color: #fff;
+}
+
+.chips__entrada {
+    display: flex;
+    gap: 1.2rem;
+    margin-top: 1.2rem;
+}
+
+/* --- Subida de foto ---------------------------------------------------- */
+
+.foto {
+    display: flex;
+    gap: 2.4rem;
+    align-items: flex-start;
+}
+
+.foto__caja {
+    display: grid;
+    place-items: center;
+    width: 22rem;
+    height: 22rem;
+    flex-shrink: 0;
+    border: 0.2rem dashed var(--inst-borde);
+    border-radius: var(--inst-radio);
+    background: #fbfcfe;
+    color: var(--inst-texto-suave);
+    text-align: center;
+    cursor: pointer;
+    overflow: hidden;
+    transition: border-color 0.15s, background-color 0.15s;
+}
+
+.foto__caja:hover,
+.foto__caja--activa {
+    border-color: var(--inst-primario);
+    background: var(--inst-primario-suave);
+}
+
+.foto__marcador {
+    padding: 2rem;
+}
+
+.foto__marcador i {
+    display: block;
+    margin-bottom: 1rem;
+    font-size: 3.2rem;
+    opacity: 0.5;
+}
+
+.foto__previa {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.foto__lado {
+    flex: 1;
+}
+
+.foto__consejos {
+    list-style: none;
+    margin-top: 1.6rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.foto__consejos li {
+    display: flex;
+    gap: 1rem;
+    color: var(--inst-texto-suave);
+    font-size: 1.4rem;
+}
+
+.foto__consejos i {
+    margin-top: 0.3rem;
+    color: var(--inst-acento);
+}
+
+/* --- Selector de temas ------------------------------------------------- */
+
+.temas {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(26rem, 1fr));
+    gap: 2rem;
+}
+
+.tema {
+    position: relative;
+    border: 0.2rem solid var(--inst-borde);
+    border-radius: var(--inst-radio);
+    background: #fff;
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s;
+}
+
+.tema:hover {
+    transform: translateY(-0.3rem);
+    box-shadow: var(--inst-sombra-alta);
+}
+
+.tema--elegido {
+    border-color: var(--inst-primario);
+    box-shadow: 0 0 0 0.3rem var(--inst-primario-suave);
+}
+
+.tema__radio {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.tema__imagen {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-bottom: 0.1rem solid var(--inst-borde);
+}
+
+.tema__cuerpo {
+    padding: 1.6rem 1.8rem 1.8rem;
+}
+
+.tema__nombre {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: 1.7rem;
+    font-weight: 600;
+}
+
+.tema__marca {
+    display: grid;
+    place-items: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--inst-primario);
+    color: #fff;
+    font-size: 1.2rem;
+    opacity: 0;
+    transition: opacity 0.15s;
+}
+
+.tema--elegido .tema__marca {
+    opacity: 1;
+}
+
+.tema__descripcion {
+    margin-top: 0.6rem;
+    color: var(--inst-texto-suave);
+    font-size: 1.35rem;
+}
+
+.tema__paleta {
+    display: flex;
+    gap: 0.6rem;
+    margin-top: 1.4rem;
+}
+
+.tema__color {
+    width: 2.2rem;
+    height: 2.2rem;
+    border: 0.1rem solid rgba(0, 0, 0, 0.08);
+    border-radius: 50%;
+}
+
+/* --- Selector de modo (landing / multipagina) -------------------------- */
+
+.modos {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.6rem;
+}
+
+.modo {
+    display: flex;
+    gap: 1.4rem;
+    padding: 1.8rem;
+    border: 0.2rem solid var(--inst-borde);
+    border-radius: var(--inst-radio);
+    background: #fff;
+    cursor: pointer;
+    transition: border-color 0.15s, background-color 0.15s;
+}
+
+.modo:hover {
+    border-color: var(--inst-primario);
+}
+
+.modo--elegido {
+    border-color: var(--inst-primario);
+    background: var(--inst-primario-suave);
+}
+
+.modo__radio {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.modo__icono {
+    display: grid;
+    place-items: center;
+    width: 4.4rem;
+    height: 4.4rem;
+    flex-shrink: 0;
+    border-radius: 1rem;
+    background: var(--inst-primario-suave);
+    color: var(--inst-primario);
+    font-size: 1.8rem;
+}
+
+.modo--elegido .modo__icono {
+    background: var(--inst-primario);
+    color: #fff;
+}
+
+.modo__titulo {
+    font-size: 1.6rem;
+    font-weight: 600;
+}
+
+.modo__descripcion {
+    margin-top: 0.3rem;
+    color: var(--inst-texto-suave);
+    font-size: 1.35rem;
+}
+
+/* --- Resultado de la prueba de conexion -------------------------------- */
+
+.resultado {
+    display: none;
+    margin-top: 1.8rem;
+}
+
+.resultado--visible {
+    display: flex;
+}
+
+.girando {
+    animation: girar 0.9s linear infinite;
+}
+
+@keyframes girar {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* --- Responsive --------------------------------------------------------- */
+
+@media (max-width: 992px) {
+    .instalador {
+        flex-direction: column;
+    }
+
+    .instalador__lateral {
+        width: 100%;
+        padding: 2.4rem 2rem;
+    }
+
+    .instalador__marca {
+        margin-bottom: 2rem;
+    }
+
+    .pasos {
+        flex-direction: row;
+        overflow-x: auto;
+        padding-bottom: 0.4rem;
+    }
+
+    .pasos__item {
+        flex-shrink: 0;
+    }
+
+    .pasos__detalle {
+        display: none;
+    }
+
+    .instalador__contenido {
+        padding: 2.8rem 2rem 4rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .rejilla--2,
+    .rejilla--3,
+    .modos {
+        grid-template-columns: 1fr;
+    }
+
+    .tarjeta {
+        padding: 2rem;
+    }
+
+    .cabecera__titulo {
+        font-size: 2.4rem;
+    }
+
+    .repetidor__fila {
+        grid-template-columns: 1fr;
+    }
+
+    .repetidor__quitar {
+        width: 100%;
+    }
+
+    .foto {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .acciones {
+        flex-direction: column-reverse;
+    }
+
+    .acciones .boton {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .pasos__texto {
+        font-size: 1.3rem;
+    }
+
+    .temas {
+        grid-template-columns: 1fr;
+    }
+}

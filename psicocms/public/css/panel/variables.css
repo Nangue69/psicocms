@@ -1,0 +1,66 @@
+/* ==========================================================================
+   Variables del panel (roles semanticos)
+   UNICO archivo del panel con colores. El resto de hojas solo usa estas variables:
+   asi la FASE 14 (claro/oscuro + 8 colores primarios) solo tiene que redefinirlas.
+   ========================================================================== */
+
+:root {
+    /* Marca */
+    --panel-primario: #3a5a80;
+    --panel-primario-hover: #2f4a6b;
+    --panel-primario-suave: #e8eff7;
+    --panel-primario-texto: #ffffff;
+    --panel-anillo-foco: rgba(58, 90, 128, 0.22);
+
+    /* Superficies */
+    --panel-fondo: #f6f8fb;
+    --panel-superficie: #ffffff;
+    --panel-superficie-alterna: #f9fbfd;
+    --panel-superficie-hover: #f2f5f9;
+    --panel-menu: #ffffff;
+    --panel-cabecera: rgba(255, 255, 255, 0.92);
+    --panel-velo: rgba(20, 30, 45, 0.45);
+
+    /* Texto */
+    --panel-texto: #1f2933;
+    --panel-texto-suave: #5b6b7c;
+    --panel-texto-tenue: #8a97a6;
+    --panel-texto-invertido: #ffffff;
+
+    /* Bordes y sombras */
+    --panel-borde: #e3e9f0;
+    --panel-borde-fuerte: #cfd8e3;
+    --panel-sombra-suave: 0 0.1rem 0.3rem rgba(31, 41, 51, 0.04), 0 0.4rem 1.2rem rgba(31, 41, 51, 0.04);
+    --panel-sombra: 0 0.2rem 0.6rem rgba(31, 41, 51, 0.05), 0 0.8rem 2.4rem rgba(31, 41, 51, 0.06);
+    --panel-sombra-alta: 0 1.2rem 4rem rgba(31, 41, 51, 0.16);
+    --panel-sombra-perilla: 0 0.1rem 0.3rem rgba(0, 0, 0, 0.2);
+
+    /* Estados */
+    --panel-exito: #2e7d5b;
+    --panel-exito-suave: #e6f4ed;
+    --panel-aviso: #9a6b08;
+    --panel-aviso-suave: #fdf3df;
+    --panel-peligro: #c0392b;
+    --panel-peligro-hover: #a53024;
+    --panel-peligro-suave: #fdecea;
+    --panel-info: #3a5a80;
+    --panel-info-suave: #e8eff7;
+
+    /* Acentos (badges de modalidad y etiquetas) */
+    --panel-salvia: #4f7a45;
+    --panel-salvia-suave: #e5f0df;
+    --panel-lavanda: #6b58a8;
+    --panel-lavanda-suave: #efeafb;
+
+    /* Medidas */
+    --panel-ancho-menu: 26rem;
+    --panel-ancho-menu-rail: 7.2rem;
+    --panel-alto-cabecera: 7.2rem;
+    --panel-radio: 1.2rem;
+    --panel-radio-pequeno: 0.8rem;
+    --panel-radio-grande: 1.6rem;
+    --panel-transicion: 0.2s ease;
+
+    /* Tipografia */
+    --panel-fuente: "lexend", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
