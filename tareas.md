@@ -3,7 +3,7 @@
 Estado de cada subtarea del `plan-implementacion.md`.
 Leyenda: `[ ]` pendiente · `[~]` en curso · `[x]` completada · `[!]` bloqueada
 
-**Fases completadas: 0, 1, 2, 3, 4 y 5. Siguiente: FASE 6.**
+**Fases completadas: 0, 1, 2, 3, 4, 5 y 6. Siguiente: FASE 7.**
 
 ---
 
@@ -150,15 +150,16 @@ Leyenda: `[ ]` pendiente · `[~]` en curso · `[x]` completada · `[!]` bloquead
 - [x] Corrección 1: eliminar desde el detalle del calendario bloqueaba la página (modal anterior sin ocultar en `modales.js`)
 - [x] Validación manual del usuario — **validada el 2026-09-22**
 
-## FASE 6 — Blog y editor WYSIWYG
+## FASE 6 — Blog y editor WYSIWYG ✅
 
-- [ ] Componente `<x-panel.editor>` con Jodit en español
-- [ ] Endpoint de subida de imágenes del editor
-- [ ] Saneado del HTML entrante
-- [ ] CRUD de artículos + listado con filtros y totales
-- [ ] Imagen destacada con previsualización
-- [ ] Slug automático único y campos SEO
-- [ ] CRUD de categorías con orden arrastrable
+- [x] Componente `<x-panel.editor>` con Jodit 4.7.6 en español, barra reducida y carga automática de su CSS/JS
+- [x] Endpoint de subida de imágenes del editor (`POST api/subir-imagen`, nombre generado, máx. 4 MB)
+- [x] Saneado del HTML entrante con lista blanca (`App\Support\HtmlSeguro`), aplicado en el FormRequest y en el servicio
+- [x] CRUD de artículos + listado con buscador, filtros por categoría y estado, totales y paginación
+- [x] Imagen destacada con previsualización, recorte automático a 16:9 (WebP) y opción de quitarla
+- [x] Dirección (slug) automática y sin repetir, y campos SEO con contador y vista previa de Google
+- [x] CRUD de categorías con orden arrastrable (y flechas), aviso y reasignación de artículos al borrar
+- [x] Validación manual del usuario — **validada el 2026-09-22**
 
 ## FASE 7 — Pacientes
 

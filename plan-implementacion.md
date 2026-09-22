@@ -365,7 +365,14 @@ Si `requiere_reconfiguracion` está activo, banner ámbar arriba de la página.
 
 ---
 
-## FASE 6 — Blog y editor WYSIWYG
+## FASE 6 — Blog y editor WYSIWYG — ✅ COMPLETADA
+
+> **Desviaciones aplicadas:** 1) el recorte 16:9 de la imagen destacada se hace en el servidor con **GD**
+> (`App\Support\Imagenes`), no con `intervention/image`: no hace falta el paquete y la imagen se guarda ya
+> recortada en WebP. 2) El editor se aplica a los textos con formato (blog ahora; «sobre mí», servicios,
+> FAQs, plantillas legales e historias en sus fases); **el motivo y las notas internas de una cita siguen en
+> texto plano**, porque se muestran tal cual en listados, calendario y buscador. 3) El orden de las
+> categorías se cambia arrastrando **o con flechas** (accesible desde teclado).
 
 - **Jodit 4.7.6** ya descargado en `public/vendor/jodit/`. Componente `<x-panel.editor name="contenido" :value="…" />` que inicializa Jodit en `es`, con altura mínima 40rem, subida de imágenes a `POST /panel-psicologa/api/subir-imagen` (devuelve la URL), y barra de herramientas reducida y comprensible. **Se aplica a partir de aquí a todo campo de texto largo** (sobre mí, servicios, FAQs, plantillas legales, historias).
 - CRUD de **artículos**: listado con buscador, filtro por categoría y estado, tarjetas de totales (Total / Publicados / Borradores), paginación — siguiendo `gestion-del-blog-psicocms.png`.

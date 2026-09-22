@@ -11,6 +11,11 @@ class CategoriaBlog extends Model
 
     protected $fillable = ['nombre', 'slug', 'descripcion', 'orden'];
 
+    public function scopeOrdenadas($consulta)
+    {
+        return $consulta->orderBy('orden')->orderBy('nombre');
+    }
+
     public function articulos(): HasMany
     {
         return $this->hasMany(Articulo::class, 'categoria_id');

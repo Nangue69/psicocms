@@ -105,16 +105,6 @@ class MenuPanel
                 'titulo' => 'Historias clínicas', 'icono' => 'fa-solid fa-notes-medical',
                 'descripcion' => 'El seguimiento de cada paciente sesión a sesión, con tus notas y con fotos o PDF escaneados.',
             ],
-            'articulos' => [
-                'uri' => 'blog/articulos', 'ruta' => 'panel.blog.articulos',
-                'titulo' => 'Artículos del blog', 'icono' => 'fa-regular fa-newspaper',
-                'descripcion' => 'Escribe y publica artículos para tu web con un editor de texto sencillo, imágenes y categorías.',
-            ],
-            'categorias' => [
-                'uri' => 'blog/categorias', 'ruta' => 'panel.blog.categorias',
-                'titulo' => 'Categorías del blog', 'icono' => 'fa-solid fa-tags',
-                'descripcion' => 'Organiza tus artículos por temas: ansiedad, pareja, autoestima…',
-            ],
             'faqs' => [
                 'uri' => 'preguntas-frecuentes', 'ruta' => 'panel.faqs',
                 'titulo' => 'Preguntas frecuentes', 'icono' => 'fa-regular fa-circle-question',

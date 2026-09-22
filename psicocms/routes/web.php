@@ -3,7 +3,10 @@
 use App\Http\Controllers\Auth\AccesoController;
 use App\Http\Controllers\Instalacion\InstaladorController;
 use App\Http\Controllers\Panel\Api\DisponibilidadApiController;
+use App\Http\Controllers\Panel\Api\SubirImagenController;
+use App\Http\Controllers\Panel\ArticuloController;
 use App\Http\Controllers\Panel\CalendarioController;
+use App\Http\Controllers\Panel\CategoriaBlogController;
 use App\Http\Controllers\Panel\CitaController;
 use App\Http\Controllers\Panel\DisponibilidadController;
 use App\Http\Controllers\Panel\GuiaComponentesController;
@@ -86,6 +89,21 @@ Route::middleware('instalado')->group(function () {
         Route::get('api/calendario/bloqueos', [CalendarioController::class, 'bloqueos'])->name('api.calendario.bloqueos');
         Route::patch('api/calendario/citas/{cita}/mover', [CalendarioController::class, 'mover'])
             ->whereNumber('cita')->name('api.calendario.mover');
+
+        // FASE 6 — Blog y editor
+        Route::get('blog/articulos', [ArticuloController::class, 'index'])->name('blog.articulos');
+        Route::get('blog/articulos/nuevo', [ArticuloController::class, 'crear'])->name('blog.articulos.crear');
+        Route::post('blog/articulos', [ArticuloController::class, 'guardar'])->name('blog.articulos.guardar');
+        Route::get('blog/articulos/{articulo}/editar', [ArticuloController::class, 'editar'])->whereNumber('articulo')->name('blog.articulos.editar');
+        Route::put('blog/articulos/{articulo}', [ArticuloController::class, 'actualizar'])->whereNumber('articulo')->name('blog.articulos.actualizar');
+        Route::delete('blog/articulos/{articulo}', [ArticuloController::class, 'eliminar'])->whereNumber('articulo')->name('blog.articulos.eliminar');
+        Route::get('blog/categorias', [CategoriaBlogController::class, 'index'])->name('blog.categorias');
+        Route::post('blog/categorias', [CategoriaBlogController::class, 'guardar'])->name('blog.categorias.guardar');
+        Route::put('blog/categorias/{categoria}', [CategoriaBlogController::class, 'actualizar'])->whereNumber('categoria')->name('blog.categorias.actualizar');
+        Route::delete('blog/categorias/{categoria}', [CategoriaBlogController::class, 'eliminar'])->whereNumber('categoria')->name('blog.categorias.eliminar');
+        Route::patch('api/blog/categorias/orden', [CategoriaBlogController::class, 'ordenar'])->name('api.blog.categorias.orden');
+        Route::get('api/blog/slug', [ArticuloController::class, 'slug'])->name('api.blog.slug');
+        Route::post('api/subir-imagen', SubirImagenController::class)->middleware('throttle:60,1')->name('api.subir-imagen');
 
         Route::get('api/disponibilidad', DisponibilidadApiController::class)->name('api.disponibilidad');
         Route::get('api/pacientes/por-telefono', [CitaController::class, 'pacientePorTelefono'])->name('api.pacientes.telefono');

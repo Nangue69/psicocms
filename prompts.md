@@ -371,3 +371,29 @@ perfecto. Haz ese commit
 ```
 
 **Resultado:** FASE 5 marcada como validada y guardada en git.
+
+---
+
+## Prompt 25 — 2026-09-22
+
+```
+Procede a hacer la FASE 6
+(+ bloque de contexto, jerarquía de conflicto, reglas de ejecución, reglas SDD, control de consistencia,
+alcance y salida esperada; mismo bloque que en las fases anteriores)
+```
+
+**Resultado:** FASE 6 implementada: editor Jodit reutilizable (`<x-panel.editor>`) con subida de imágenes y
+saneado del HTML en el servidor, CRUD completo de artículos (buscador, filtros, totales, imagen destacada 16:9,
+slug único, SEO con vista previa) y CRUD de categorías con orden arrastrable y reasignación de artículos al
+borrar. Pendiente de validación manual.
+
+---
+
+## Prompt 26 — 2026-09-22
+
+```
+Creo que está todo bien. He hecho dos artículos y he subido un par de fotos para cada uno. En cuanto a la imagen destacada traté de poner uno pero me pide de mayor tamaó y creo que es algo irrelevante ahora ponerme a jugar editando imagenes, con lo cual, creo que es bueno dar por terminada esta fase y seguir con el commit. Ento caso una vez hecho el commit si mas adelante queremos mejorar o cambiar algo aqui ya sabremos adonde regresar exactamente
+```
+
+**Resultado:** FASE 6 marcada como validada y guardada en git. Queda anotado que el tamaño mínimo exigido a la
+imagen destacada (600 × 300 px) puede relajarse si molesta al usar fotos pequeñas.

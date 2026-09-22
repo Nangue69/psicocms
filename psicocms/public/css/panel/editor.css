@@ -1,0 +1,105 @@
+/* ==========================================================================
+   Editor de texto enriquecido (Jodit) adaptado al panel
+   ========================================================================== */
+
+.editor .jodit-container:not(.jodit_inline) {
+    --jd-font-default: var(--panel-fuente);
+    --jd-color-text: var(--panel-texto);
+    --jd-color-border: var(--panel-borde-fuerte);
+    --jd-color-panel: var(--panel-superficie-alterna);
+    --jd-color-background-default: var(--panel-superficie);
+    --jd-color-background-light-gray: var(--panel-superficie-hover);
+    --jd-color-background-button-hover: var(--panel-primario-suave);
+    --jd-color-button-background-hover: var(--panel-primario-suave);
+    --jd-color-background-active: var(--panel-primario-suave);
+    --jd-color-placeholder: var(--panel-texto-tenue);
+    --jd-border-radius-default: var(--panel-radio-pequeno);
+    --jd-font-size-default: 1.5rem;
+    border-radius: var(--panel-radio-pequeno);
+    overflow: hidden;
+    transition: border-color var(--panel-transicion), box-shadow var(--panel-transicion);
+}
+
+.editor .jodit-container:not(.jodit_inline):focus-within {
+    border-color: var(--panel-primario);
+    box-shadow: 0 0 0 0.3rem var(--panel-anillo-foco);
+}
+
+.editor--error .jodit-container:not(.jodit_inline) {
+    border-color: var(--panel-peligro);
+}
+
+.editor .jodit-toolbar__box:not(:empty) {
+    border-bottom-color: var(--panel-borde);
+    background: var(--panel-superficie-alterna);
+}
+
+.editor .jodit-wysiwyg {
+    padding: 1.6rem 2rem !important;
+    color: var(--panel-texto);
+    font-family: var(--panel-fuente);
+    font-size: 1.5rem;
+    line-height: 1.7;
+}
+
+.editor .jodit-wysiwyg h2 {
+    margin: 1.6rem 0 0.8rem;
+    font-size: 2.2rem;
+}
+
+.editor .jodit-wysiwyg h3 {
+    margin: 1.4rem 0 0.6rem;
+    font-size: 1.9rem;
+}
+
+.editor .jodit-wysiwyg h4 {
+    margin: 1.2rem 0 0.6rem;
+    font-size: 1.6rem;
+}
+
+.editor .jodit-wysiwyg p,
+.editor .jodit-wysiwyg ul,
+.editor .jodit-wysiwyg ol,
+.editor .jodit-wysiwyg blockquote {
+    margin: 0 0 1rem;
+}
+
+.editor .jodit-wysiwyg ul {
+    padding-left: 2.4rem;
+    list-style: disc;
+}
+
+.editor .jodit-wysiwyg ol {
+    padding-left: 2.4rem;
+    list-style: decimal;
+}
+
+.editor .jodit-wysiwyg blockquote {
+    padding: 0.8rem 1.6rem;
+    border-left: 0.4rem solid var(--panel-primario);
+    background: var(--panel-primario-suave);
+    color: var(--panel-texto-suave);
+}
+
+.editor .jodit-wysiwyg a {
+    color: var(--panel-primario);
+    text-decoration: underline;
+}
+
+.editor .jodit-wysiwyg img {
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--panel-radio-pequeno);
+}
+
+.editor .jodit-status-bar {
+    background: var(--panel-superficie-alterna);
+    color: var(--panel-texto-tenue);
+    font-size: 1.2rem;
+}
+
+/* Si Jodit no carga, el textarea se ve como un campo normal y amplio */
+.editor__texto {
+    min-height: 24rem;
+    resize: vertical;
+}

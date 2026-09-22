@@ -5,8 +5,8 @@ actualiza tras cada cambio relevante. Si hay discrepancia entre el código y est
 código y el mapa se corrige.
 
 **Última actualización:** 2026-09-22
-**Fases completadas:** FASE 0 (andamiaje) · FASE 1 (asistente de instalación) · FASE 2 (autenticación) · FASE 3 (layout y menú) · FASE 4 (inicio, disponibilidad y citas) · FASE 5 (calendario)
-**Siguiente fase:** FASE 6 (blog y editor WYSIWYG)
+**Fases completadas:** FASE 0 (andamiaje) · FASE 1 (asistente de instalación) · FASE 2 (autenticación) · FASE 3 (layout y menú) · FASE 4 (inicio, disponibilidad y citas) · FASE 5 (calendario) · FASE 6 (blog y editor WYSIWYG)
+**Siguiente fase:** FASE 7 (pacientes)
 
 ---
 
@@ -25,6 +25,7 @@ código y el mapa se corrige.
 | Panel (FASE 3) | ✅ Layout, menú, barra superior, componentes Blade y secciones enlazadas («En construcción» hasta su fase) |
 | Inicio, disponibilidad y citas (FASE 4) | ✅ Resumen con datos reales, configuración semanal por modalidad, vacaciones y gestión completa de citas |
 | Calendario (FASE 5) | ✅ FullCalendar 6 con vistas Mes/Semana/Día, agenda del día, alta en modal, detalle, arrastrar con revalidación y sombreado de vacaciones y horas sin consulta |
+| Blog y editor (FASE 6) | ✅ Editor Jodit en español reutilizable, CRUD de artículos con imagen, SEO y categorías ordenables |
 | Web pública | ⬜ FASE 16 |
 | Temas | ⚙️ `TemaService` + 5 `theme.json` + previews. Las plantillas Blade llegan en la FASE 12 |
 
@@ -62,44 +63,49 @@ Spec-D-D/
     │   ├── Http/Controllers/Auth/AccesoController.php
     │   ├── Http/Controllers/Panel/{InicioController, SeccionPendienteController, GuiaComponentesController,
     │   │                          DisponibilidadController, PeriodoVacacionesController, CitaController,
-    │   │                          CalendarioController}
-    │   ├── Http/Controllers/Panel/Api/DisponibilidadApiController.php
+    │   │                          CalendarioController, ArticuloController, CategoriaBlogController}
+    │   ├── Http/Controllers/Panel/Api/{DisponibilidadApiController, SubirImagenController}.php
     │   ├── Http/Middleware/{VerificarInstalacion, BloquearSiInstalado, RedirigirSiAutenticada}
     │   ├── Http/Requests/Instalacion/{BaseDatos, Cuenta, InformacionPublica, Foto, Tema}Request
     │   ├── Http/Requests/Auth/AccesoRequest.php
     │   ├── Http/Requests/Panel/{GuardarDisponibilidad, Modalidad, ModoVacaciones, PeriodoVacaciones,
-    │   │                        GuardarCita, CambiarEstadoCita, ConsultarHuecos, RangoCalendario, MoverCita}Request
+    │   │                        GuardarCita, CambiarEstadoCita, ConsultarHuecos, RangoCalendario, MoverCita,
+    │   │                        GuardarArticulo, GuardarCategoria, EliminarCategoria, OrdenarCategorias,
+    │   │                        SubirImagenEditor}Request
     │   ├── Rules/HuecoDisponible.php
     │   ├── Console/Commands/DatosPrueba.php   (psicocms:datos-prueba [--borrar])
     │   ├── Models/          17 modelos
-    │   ├── Services/{AjustesService, InstalacionService, TemaService, DisponibilidadService, CitaService}
-    │   ├── Support/{Telefono, MenuPanel}.php
+    │   ├── Services/{AjustesService, InstalacionService, TemaService, DisponibilidadService, CitaService, BlogService}
+    │   ├── Support/{Telefono, MenuPanel, HtmlSeguro, Imagenes, Slug}.php
     │   └── helpers.php      asset_v() · ajuste() · ajuste_activo()
     ├── database/migrations/ 17 + cache + jobs
     ├── database/seeders/{DatabaseSeeder, AjustesSeeder, CatalogosSeeder}
     ├── resources/views/
     │   ├── instalacion/{layout, paso1..paso5}.blade.php
     │   ├── acceso/login.blade.php
-    │   ├── components/panel/   20 componentes anónimos (<x-panel.nombre>), incl. badge-estado y badge-modalidad
+    │   ├── components/panel/   21 componentes anónimos (<x-panel.nombre>), incl. badge-estado, badge-modalidad y editor
     │   ├── panel/layouts/app.blade.php
     │   ├── panel/parciales/{menu-lateral, barra-superior, modal-apariencia, sesion-navegador, avisos-globales}.blade.php
     │   ├── panel/inicio/index.blade.php · panel/pendiente.blade.php · panel/guia-componentes.blade.php
     │   ├── panel/disponibilidad/index.blade.php
     │   ├── panel/citas/{index, crear, editar, ver, _formulario, calendario}.blade.php
+    │   ├── panel/blog/articulos/{index, crear, editar, _formulario}.blade.php
+    │   ├── panel/blog/categorias/index.blade.php
     │   ├── publico/provisional.blade.php
     │   └── themes/{serenidad,calma,aurora,natura,lumen}/theme.json
     ├── public/
     │   ├── css/{instalacion.css, fuentes.css, acceso.css}
     │   ├── css/panel/{variables, base, layout, componentes, formularios, tablas, modales, inicio, guia-componentes,
-    │   │              disponibilidad, citas, calendario}.css
+    │   │              disponibilidad, citas, calendario, blog, editor}.css
     │   ├── js/instalacion/{paso1,paso2,paso3,paso4,paso5}.js
     │   ├── js/acceso.js
     │   ├── js/panel/{preferencias-iniciales, sesion-navegador, sidebar, modales, toasts, confirmar, interfaz, subida-imagen,
-    │   │             disponibilidad, citas-formulario, citas-listado, calendario}.js
+    │   │             disponibilidad, citas-formulario, citas-listado, calendario, editor, blog-articulo, blog-categorias}.js
     │   ├── fonts/           7 WOFF2 (lexend 300-700, castoro regular+italic)
     │   ├── img/             34 imágenes de stock optimizadas
     │   ├── themes/<tema>/preview.jpg
     │   └── vendor/{fontawesome, jodit, fullcalendar}
+    ├── storage/app/public/{avatares, blog, editor, pacientes, web}/   (enlazado en public/storage)
     └── storage/app/privado/historias/   (vacío; se usa en la FASE 8)
 ```
 
@@ -153,10 +159,23 @@ Coinciden con `plan-implementacion.md` §2. Detalles relevantes implementados:
 | DELETE | `/panel-psicologa/citas/{cita}` | `panel.citas.eliminar` | `instalado`, `auth` (soft delete) |
 | GET | `/panel-psicologa/api/disponibilidad` | `panel.api.disponibilidad` | `instalado`, `auth` (`?fecha=&modalidad=&cita_id=` → JSON) |
 | GET | `/panel-psicologa/api/pacientes/por-telefono` | `panel.api.pacientes.telefono` | `instalado`, `auth` (`?telefono=` → `{existe, nombre, apellidos, nombre_completo}`) |
+| GET | `/panel-psicologa/blog/articulos` | `panel.blog.articulos` | `instalado`, `auth` (`?q=&categoria=&estado=`) |
+| GET | `/panel-psicologa/blog/articulos/nuevo` | `panel.blog.articulos.crear` | `instalado`, `auth` |
+| POST | `/panel-psicologa/blog/articulos` | `panel.blog.articulos.guardar` | `instalado`, `auth` |
+| GET | `/panel-psicologa/blog/articulos/{articulo}/editar` | `panel.blog.articulos.editar` | `instalado`, `auth` |
+| PUT | `/panel-psicologa/blog/articulos/{articulo}` | `panel.blog.articulos.actualizar` | `instalado`, `auth` |
+| DELETE | `/panel-psicologa/blog/articulos/{articulo}` | `panel.blog.articulos.eliminar` | `instalado`, `auth` (borrado real + su imagen) |
+| GET | `/panel-psicologa/blog/categorias` | `panel.blog.categorias` | `instalado`, `auth` (`?editar=` id) |
+| POST | `/panel-psicologa/blog/categorias` | `panel.blog.categorias.guardar` | `instalado`, `auth` |
+| PUT | `/panel-psicologa/blog/categorias/{categoria}` | `panel.blog.categorias.actualizar` | `instalado`, `auth` |
+| DELETE | `/panel-psicologa/blog/categorias/{categoria}` | `panel.blog.categorias.eliminar` | `instalado`, `auth` (`mover_a` opcional) |
+| PATCH | `/panel-psicologa/api/blog/categorias/orden` | `panel.api.blog.categorias.orden` | `instalado`, `auth` (`orden[]` → JSON) |
+| GET | `/panel-psicologa/api/blog/slug` | `panel.api.blog.slug` | `instalado`, `auth` (`?texto=&ignorar=` → `{slug}`) |
+| POST | `/panel-psicologa/api/subir-imagen` | `panel.api.subir-imagen` | `instalado`, `auth`, `throttle:60,1` (imágenes del editor → JSON) |
 | GET | `/panel-psicologa/api/calendario/citas` | `panel.api.calendario.citas` | `instalado`, `auth` (`?desde=&hasta=` exclusivo, máx. 100 días → eventos de FullCalendar) |
 | GET | `/panel-psicologa/api/calendario/bloqueos` | `panel.api.calendario.bloqueos` | `instalado`, `auth` (`?desde=&hasta=` → tramos de vacaciones como eventos de fondo) |
 | PATCH | `/panel-psicologa/api/calendario/citas/{cita}/mover` | `panel.api.calendario.mover` | `instalado`, `auth` (`fecha`, `hora_inicio` → JSON; 422 con el motivo si el hueco no vale) |
-| GET | 19 URIs de `MenuPanel::pendientes()` | ver tabla siguiente | `instalado`, `auth` → `SeccionPendienteController` |
+| GET | 17 URIs de `MenuPanel::pendientes()` | ver tabla siguiente | `instalado`, `auth` → `SeccionPendienteController` |
 | GET | `/` | `publico.inicio` | `instalado` (vista provisional) |
 
 Alias de middleware registrados en `bootstrap/app.php`: `instalado` → `VerificarInstalacion`,
@@ -171,7 +190,6 @@ sección, borra su entrada de `pendientes()` y crea la ruta real con el mismo no
 
 | URI (`/panel-psicologa/…`) | Nombre de ruta | Fase |
 |---|---|---|
-| `blog/articulos` · `blog/categorias` | `panel.blog.articulos` · `panel.blog.categorias` | 6 |
 | `pacientes` | `panel.pacientes.index` | 7 |
 | `historias` | `panel.historias.index` | 8 |
 | `config/documentos` | `panel.config.documentos` | 9 |
@@ -195,6 +213,10 @@ sección, borra su entrada de `pendientes()` y crea la ruta real con el mismo no
 | `MenuPanel` (Support) | ✅ | `elementos()` (árbol del menú lateral), `pendientes()` (secciones aún no construidas) y `arbol()` (menú con `activo`/`url` calculados para la petición actual) |
 | `DisponibilidadService` | ✅ | **Única fuente de verdad de los huecos** (singleton). `paso()`, `calcularHoras()` (estático; el JS lo replica), `rejillaSemanal()`, `huecosDelDia()`, `estaLibre()`, `motivoNoDisponible()` (texto en lenguaje llano), `diaBloqueado()`, `diasBloqueadosEnRango()` (para la F17), `proximoDiaReservable()`, `franjasSemanales()` y `tramosDeVacaciones()` (F5), `datosFormularioCita()`, `modoVacaciones()` (vigente), `vueltaDeVacaciones()`, `modoVacacionesBloquea()`, `resumenSemanal()`, `guardarConfiguracion()` (transacción), `confirmarHuecos()`, `modalidadesPorReconfigurar()`, `olvidar()` |
 | `CitaService` | ✅ | `guardar()` crea o actualiza una cita: si cambia el hueco lo revalida dentro de una transacción con las citas del día bloqueadas (`lockForUpdate`); resuelve el paciente por teléfono normalizado (lo crea, lo reutiliza o lo recupera si estaba borrado). `mover()` (F5) cambia día/hora con la misma revalidación con bloqueo (`comprobarHueco()` compartido) |
+| `BlogService` | ✅ | Guardado de artículos (slug único, estado y fecha de publicación, imagen destacada recortada, limpieza del HTML), borrado con su imagen, y categorías: crear, editar, ordenar y borrar moviendo sus artículos |
+| `HtmlSeguro` (Support) | ✅ | `limpiar()` deja solo etiquetas y atributos de una lista blanca (fuera `script`, `iframe`, `on*`, `javascript:`…), `h1` pasa a `h2` y `texto()` devuelve el texto sin etiquetas |
+| `Imagenes` (Support) | ✅ | `guardarRecortada()` (recorte centrado 16:9 y WebP con GD), `guardar()`, `borrar()` y `url()` (relativa `/storage/...`). Nombre siempre generado con UUID |
+| `Slug` (Support) | ✅ | `unico()`: slug libre en la tabla del modelo, añadiendo `-2`, `-3`… |
 | `ImagenService` · `CorreoService` · `BuscadorService` · `PdfService` | ⬜ | Fases 13, 15, 15 y 9 |
 
 ---
@@ -244,6 +266,14 @@ sección, borra su entrada de `pendientes()` y crea la ruta real con el mismo no
 | 39 | Campo oculto `volver=calendario` | Crear, editar y eliminar desde el calendario regresan a él, en el día de la cita (`CitaController::volver()`). Sin ese campo, todo redirige igual que en la F4 |
 | 40 | Sombreado «fuera de horario» = unión de los huecos marcados online y presencial | `DisponibilidadService::franjasSemanales()` fusiona los tramos [inicio, inicio + duración] de ambas modalidades por día y se pasan a `businessHours` de FullCalendar. Las vacaciones (modo vacaciones vigente y periodos) llegan como eventos de fondo rayados desde `tramosDeVacaciones()` |
 | 41 | Horas visibles en Semana/Día = franja configurada más amplia ± 1 h, ampliada con la primera y la última cita existentes | Ninguna cita puede quedar fuera de la vista aunque se haya cambiado el horario después |
+| 42 | Editor de texto como componente anónimo `<x-panel.editor>` que carga Jodit 4.7.6 desde `public/vendor/jodit/` con `@once` | Cualquier vista lo usa con una línea y el CSS/JS se inserta una sola vez. Idioma `es` (viene en el propio bundle), barra corta y comprensible (párrafo, negrita, listas, alineación, enlace, imagen, deshacer, limpiar, pantalla completa). Si Jodit no cargara, el `textarea` sigue funcionando |
+| 43 | El HTML del editor se limpia **siempre en el servidor** (`HtmlSeguro`), nunca se confía en el navegador | Lista blanca de etiquetas y atributos; se quitan `script`, `style`, `iframe`, formularios, eventos `on*` y enlaces `javascript:`; `target="_blank"` recibe `rel="noopener noreferrer"`. Se aplica en `GuardarArticuloRequest` y otra vez en `BlogService` (por si otro código guarda contenido) |
+| 44 | Imágenes del editor en `storage/app/public/editor/AAAA/MM` con nombre UUID y **URL relativa** `/storage/...` | El nombre original nunca llega a la ruta. La URL relativa deja el contenido intacto si cambia el dominio (`APP_URL` haría URLs absolutas) |
+| 45 | Imagen destacada recortada a 16:9 y guardada en **WebP con GD** (*desviación del plan*, que preveía `intervention/image` en la F13) | GD ya está activo y basta para recortar al centro, limitar a 1600 px de ancho y comprimir. Evita añadir un paquete antes de tiempo; la F13 decidirá si lo necesita para miniaturas |
+| 46 | «Programado» es un estado **visible**, no una columna | Un artículo con `estado = publicado` y `publicado_en` en el futuro se muestra como programado en el panel y no aparecerá en la web hasta esa fecha (`scopePublicados` ya lo filtraba). Sin migraciones nuevas |
+| 47 | El editor se usa en los textos **con formato**; el motivo y las notas internas de la cita siguen en texto plano | Esos dos se muestran tal cual en el listado, en el calendario y (F15) en el buscador; guardarlos con HTML obligaría a interpretarlo en todos esos sitios sin ninguna ventaja. «Sobre mí», servicios, FAQs, plantillas legales e historias sí llevarán editor en sus fases |
+| 48 | Borrar una categoría con artículos pide **a dónde pasan** (otra categoría o ninguna); nunca borra artículos | Ventana propia del panel con el recuento; las categorías vacías usan la confirmación normal. El orden se cambia arrastrando o con flechas (teclado) y se guarda por AJAX |
+| 49 | La dirección (slug) del artículo la calcula el servidor (`Slug::unico`) y el formulario la consulta en vivo | Lo que se ve al escribir es exactamente lo que se guardará, incluido el `-2` si ya existe. Si se edita a mano, deja de seguir al título |
 
 ---
 
@@ -577,6 +607,46 @@ y cerrar un único modal funciona igual que antes (resto de páginas del panel s
 
 ---
 
+## FASE 6 — Blog y editor WYSIWYG (completada y validada el 2026-09-22)
+
+**Editor** (`<x-panel.editor name=… etiqueta=… :valor=… :alto=…>`, `editor.js`, `editor.css`): Jodit 4.7.6 en
+español, altura mínima configurable, imágenes por `POST api/subir-imagen` (arrastrar, pegar o botón), pegado
+limpio sin preguntar, contador de palabras y estilos alineados con el panel.
+
+**Artículos** (`panel/blog/articulos/*` + `blog-articulo.js`):
+- Listado tipo `gestion-del-blog-psicocms.png`: tarjetas Total / Publicados / Borradores, buscador, filtros por
+  categoría y estado (incluye «Programado»), miniatura, categoría, fecha, badge de estado, editar y eliminar,
+  10 por página y estados vacíos distintos (sin artículos / sin resultados).
+- Formulario en dos columnas: título, dirección con la base `/blog/` delante, resumen con contador, contenido
+  con el editor; y al lado publicación (borrador/publicado + fecha, con un texto que explica cuándo se verá),
+  categoría, imagen destacada (previsualización 16:9, «Quitar la imagen actual») y SEO con contadores y vista
+  previa de Google.
+- Al guardar: slug único, resumen automático desde el contenido si se deja vacío, fecha de publicación puesta
+  sola al publicar, imagen anterior borrada del disco al reemplazarla y mensaje distinto según el estado.
+
+**Categorías** (`panel/blog/categorias/index.blade.php` + `blog-categorias.js`): lista ordenable arrastrando o
+con flechas (se guarda sola), recuento de artículos que enlaza al listado filtrado, alta y edición en la
+tarjeta lateral (`?editar=`), y borrado que, si tiene artículos, pide a qué categoría pasan. Aviso del número
+de artículos sin categoría.
+
+### Comprobado en este estado (solo estático, sin pruebas funcionales por indicación de la usuaria)
+
+- `php -l` limpio en todo lo nuevo, `view:cache` compila, `route:list` muestra las 13 rutas nuevas.
+- `node --check` en `editor.js`, `blog-articulo.js` y `blog-categorias.js`.
+- Comprobación aislada del saneado (sin base de datos): `<script>`, `onclick`, `onerror`, `javascript:` y
+  `<font>` se eliminan; `h1` pasa a `h2`; solo sobrevive `text-align` de los estilos; las tildes y la ñ se
+  conservan; un contenido vacío («<p><br></p>») se guarda como vacío.
+- Auditoría de `CLAUDE.md` en lo nuevo: sin `innerHTML`, `var`, `alert/confirm/prompt` ni colores fuera de
+  `variables.css`.
+
+**Validada por el usuario el 2026-09-22:** dos artículos creados con imágenes dentro del texto, sin correcciones.
+
+**Anotado para más adelante:** la imagen destacada exige al menos 600 × 300 px (`GuardarArticuloRequest`) y la
+usuaria se topó con ese aviso al subir una foto pequeña. Si vuelve a molestar, basta con bajar o quitar esa
+regla de dimensiones: el recorte a 16:9 funciona con cualquier tamaño.
+
+---
+
 ## Deuda conocida y avisos para fases siguientes
 
 1. ~~`redirectGuestsTo` pendiente~~ → **resuelto en la FASE 2**.
@@ -598,4 +668,7 @@ y cerrar un único modal funciona igual que antes (resto de páginas del panel s
    (`_compartido/`) y los CSS de cada tema son trabajo de la FASE 12.
 4. Los `preview.jpg` actuales son mockups esquemáticos generados con la paleta de cada tema;
    conviene regenerarlos con capturas reales cuando los temas existan (FASE 12).
-5. El paso 3 usa `<textarea>` para «sobre mí». Se cambiará por el editor Jodit en la FASE 6/11.
+5. El paso 3 del **instalador** sigue usando `<textarea>` para «sobre mí» (no carga el CSS ni el JS del
+   panel). La FASE 11 lo editará con `<x-panel.editor>` desde «Información pública».
+6. **FASE 18**: el blog público usará `Articulo::publicados()`, `estado_visible`, `imagen_url` y las rutas
+   `/blog/{slug}` y `/blog/categoria/{slug}` que ya se muestran como vista previa en el panel.
