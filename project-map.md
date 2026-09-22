@@ -38,6 +38,11 @@ código y el mapa se corrige.
   `root` tiene contraseña (la introduce la usuaria en el paso 1 del instalador).
   El MariaDB que trae XAMPP **no se usa**: el 3306 ya estaba ocupado.
 - **Servidor de desarrollo**: `php artisan serve` → http://127.0.0.1:8000
+- **Control de versiones**: repositorio git en la raíz `Spec-D-D/`, rama `master` (la configurada por
+  defecto en el equipo). Primer commit `6dd0fd2` con las fases 0–3 validadas. Un commit por fase.
+  Excluidos: `psicocms/.env`, `psicocms/vendor/` y todo `psicocms/storage/app/` salvo sus
+  `.gitignore` (fotos subidas, candado de instalación y **historias clínicas**, que nunca se suben:
+  `storage/app/privado/.gitignore` ignora todo su contenido).
 
 ---
 

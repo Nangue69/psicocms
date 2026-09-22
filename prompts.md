@@ -220,3 +220,15 @@ No he visto nada que se tenga que corregir.
 ```
 
 **Resultado:** FASE 2 y FASE 3 marcadas como validadas en `tareas.md` y `project-map.md`.
+
+---
+
+## Prompt 13 — 2026-09-22
+
+```
+Si, podemos empezar a usar el Git
+```
+
+**Resultado:** repositorio git creado en la raíz del proyecto (rama `master`), con `.gitignore` raíz y
+protección explícita de `storage/app/privado/`. Primer commit `6dd0fd2` con las fases 0 a 3. Se
+comprobó antes que no entran el `.env`, `vendor/`, la foto subida, el candado ni datos clínicos.
