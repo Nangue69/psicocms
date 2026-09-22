@@ -11,6 +11,7 @@ use App\Http\Controllers\Panel\CitaController;
 use App\Http\Controllers\Panel\DisponibilidadController;
 use App\Http\Controllers\Panel\GuiaComponentesController;
 use App\Http\Controllers\Panel\InicioController;
+use App\Http\Controllers\Panel\PacienteController;
 use App\Http\Controllers\Panel\PeriodoVacacionesController;
 use App\Http\Controllers\Panel\SeccionPendienteController;
 use App\Support\MenuPanel;
@@ -89,6 +90,17 @@ Route::middleware('instalado')->group(function () {
         Route::get('api/calendario/bloqueos', [CalendarioController::class, 'bloqueos'])->name('api.calendario.bloqueos');
         Route::patch('api/calendario/citas/{cita}/mover', [CalendarioController::class, 'mover'])
             ->whereNumber('cita')->name('api.calendario.mover');
+
+        // FASE 7 — Pacientes
+        Route::get('pacientes', [PacienteController::class, 'index'])->name('pacientes.index');
+        Route::get('pacientes/nuevo', [PacienteController::class, 'crear'])->name('pacientes.crear');
+        Route::post('pacientes', [PacienteController::class, 'guardar'])->name('pacientes.guardar');
+        Route::get('pacientes/{paciente}', [PacienteController::class, 'ver'])->whereNumber('paciente')->name('pacientes.ver');
+        Route::get('pacientes/{paciente}/editar', [PacienteController::class, 'editar'])->whereNumber('paciente')->name('pacientes.editar');
+        Route::put('pacientes/{paciente}', [PacienteController::class, 'actualizar'])->whereNumber('paciente')->name('pacientes.actualizar');
+        Route::delete('pacientes/{paciente}', [PacienteController::class, 'eliminar'])->whereNumber('paciente')->name('pacientes.eliminar');
+        Route::post('pacientes/{paciente}/restaurar', [PacienteController::class, 'restaurar'])->whereNumber('paciente')->name('pacientes.restaurar');
+        Route::get('api/pacientes/buscar', [PacienteController::class, 'buscar'])->name('api.pacientes.buscar');
 
         // FASE 6 — Blog y editor
         Route::get('blog/articulos', [ArticuloController::class, 'index'])->name('blog.articulos');

@@ -10,49 +10,6 @@
     margin-top: 1.2rem;
 }
 
-/* --- Pestanas Online / Presencial --------------------------------------------- */
-
-.pestanas {
-    display: inline-flex;
-    gap: 0.4rem;
-    margin-bottom: 2.4rem;
-    padding: 0.4rem;
-    border: 0.1rem solid var(--panel-borde);
-    border-radius: var(--panel-radio);
-    background: var(--panel-superficie);
-}
-
-.pestanas__enlace {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.8rem;
-    padding: 1rem 2rem;
-    border-radius: var(--panel-radio-pequeno);
-    color: var(--panel-texto-suave);
-    font-weight: 500;
-    transition: background-color var(--panel-transicion), color var(--panel-transicion);
-}
-
-.pestanas__enlace:hover {
-    background: var(--panel-superficie-hover);
-    color: var(--panel-texto);
-    text-decoration: none;
-}
-
-.pestanas__enlace--activa,
-.pestanas__enlace--activa:hover {
-    background: var(--panel-primario);
-    color: var(--panel-primario-texto);
-}
-
-.pestanas__punto {
-    width: 0.8rem;
-    height: 0.8rem;
-    border-radius: 50%;
-    background: var(--panel-aviso);
-}
-
 /* --- Ajustes del ritmo ----------------------------------------------------------- */
 
 .disponibilidad {
@@ -423,15 +380,6 @@
     .disponibilidad__ajustes,
     .periodo-nuevo__fechas {
         grid-template-columns: 1fr;
-    }
-
-    .pestanas {
-        display: flex;
-    }
-
-    .pestanas__enlace {
-        flex: 1;
-        justify-content: center;
     }
 
     .disponibilidad__pie .boton {

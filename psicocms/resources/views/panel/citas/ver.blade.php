@@ -88,11 +88,13 @@
                     <div class="paciente-mini">
                         <span class="avatar">{{ $paciente->iniciales }}</span>
                         <span>
-                            <strong>{{ $paciente->nombre_completo }}</strong>
+                            <strong><a href="{{ route('panel.pacientes.ver', $paciente) }}">{{ $paciente->nombre_completo }}</a></strong>
                             <span class="tabla__secundario">{{ Telefono::formatear($paciente->telefono) }}</span>
                         </span>
                     </div>
                     <div class="paciente-mini__acciones">
+                        <x-panel.boton variante="secundario" tamano="pequeno" icono="fa-regular fa-address-card"
+                            :href="route('panel.pacientes.ver', $paciente)">Ver ficha</x-panel.boton>
                         <x-panel.boton variante="secundario" tamano="pequeno" icono="fa-solid fa-phone"
                             :href="'tel:'.Telefono::paraEnlace($paciente->telefono)">Llamar</x-panel.boton>
                         <x-panel.boton variante="secundario" tamano="pequeno" icono="fa-brands fa-whatsapp"

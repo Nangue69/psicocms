@@ -3,7 +3,7 @@
 Estado de cada subtarea del `plan-implementacion.md`.
 Leyenda: `[ ]` pendiente · `[~]` en curso · `[x]` completada · `[!]` bloqueada
 
-**Fases completadas: 0, 1, 2, 3, 4, 5 y 6. Siguiente: FASE 7.**
+**Fases completadas: 0, 1, 2, 3, 4, 5, 6 y 7. Siguiente: FASE 8.**
 
 ---
 
@@ -161,16 +161,17 @@ Leyenda: `[ ]` pendiente · `[~]` en curso · `[x]` completada · `[!]` bloquead
 - [x] CRUD de categorías con orden arrastrable (y flechas), aviso y reasignación de artículos al borrar
 - [x] Validación manual del usuario — **validada el 2026-09-22**
 
-## FASE 7 — Pacientes
+## FASE 7 — Pacientes ✅
 
-- [ ] Listado con tarjetas, filtros y paginación
-- [ ] Ficha con pestañas
-- [ ] Alta y edición manual con teléfono normalizado
-- [ ] Trait `NormalizaTelefono` compartido
-- [ ] Autocompletado en el formulario de cita
-- [ ] Creación de paciente + cita en la misma transacción
-- [ ] Vinculación retroactiva por teléfono
-- [ ] Borrado con soft delete y advertencia
+- [x] Listado con tarjetas (total, con cita este mes, consultas de hoy), buscador, filtros por estado y modalidad, última y próxima cita, y paginación
+- [x] Ficha con pestañas: Datos personales · Citas · Historia (FASE 8) · Documentos (FASE 9)
+- [x] Alta y edición manual con teléfono normalizado; si el teléfono ya existe, ofrece ir a su ficha (o recuperarla si estaba eliminada)
+- [x] Trait `NormalizaTelefono` compartido por `Paciente` y `Psicologa` (mismo criterio en login, alta manual y reservas)
+- [x] Autocompletado de pacientes en el formulario de cita (`api/pacientes/buscar`, desde 2 letras, con teclado y ratón)
+- [x] Citas nuevas vinculadas al paciente elegido; si el teléfono es nuevo, se crea su ficha al guardar la cita
+- [x] Borrado suave con aviso claro y recuperación desde «Eliminadas»
+- [x] Enlace a la ficha del paciente desde el detalle de la cita y desde el calendario (deuda 2e)
+- [x] Validación manual del usuario — **validada el 2026-09-22**
 
 ## FASE 8 — Historias clínicas
 

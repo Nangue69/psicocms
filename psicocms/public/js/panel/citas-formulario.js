@@ -307,6 +307,142 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+    /* --- Buscador de pacientes (FASE 7) -------------------------------------------- */
+
+    const campoPacienteId = formulario.querySelector('[data-campo-paciente-id]');
+    const buscador = formulario.querySelector('[data-buscador-pacientes]');
+
+    if (buscador && campoPacienteId) {
+        const resultados = crear('ul', 'sugerencias');
+        resultados.hidden = true;
+        resultados.id = 'sugerencias-pacientes';
+        resultados.setAttribute('role', 'listbox');
+        buscador.setAttribute('role', 'combobox');
+        buscador.setAttribute('aria-expanded', 'false');
+        buscador.setAttribute('aria-controls', resultados.id);
+        buscador.setAttribute('aria-autocomplete', 'list');
+        buscador.parentElement.appendChild(resultados);
+
+        let esperaBuscador = null;
+        let consultaBuscador = 0;
+        let marcado = -1;
+
+        const cerrarSugerencias = () => {
+            resultados.hidden = true;
+            resultados.replaceChildren();
+            buscador.setAttribute('aria-expanded', 'false');
+            marcado = -1;
+        };
+
+        const marcar = (indice) => {
+            const opciones = [...resultados.children];
+            opciones.forEach((opcion, posicion) => {
+                const activa = posicion === indice;
+                opcion.classList.toggle('sugerencia--activa', activa);
+                opcion.setAttribute('aria-selected', activa ? 'true' : 'false');
+            });
+            marcado = indice;
+        };
+
+        const elegir = (paciente) => {
+            campoNombre.value = paciente.nombre || '';
+            campoApellidos.value = paciente.apellidos || '';
+            telefono.value = paciente.telefono || '';
+            campoPacienteId.value = paciente.id;
+            cerrarSugerencias();
+            pintarAvisoTelefono('');
+            campoNombre.focus();
+        };
+
+        const pintarSugerencias = (pacientes) => {
+            if (!pacientes.length) {
+                cerrarSugerencias();
+                return;
+            }
+
+            resultados.replaceChildren(...pacientes.map((paciente) => {
+                const opcion = crear('li', 'sugerencia');
+                opcion.setAttribute('role', 'option');
+                opcion.setAttribute('aria-selected', 'false');
+                opcion.tabIndex = -1;
+
+                const textos = crear('span', 'sugerencia__textos');
+                textos.append(
+                    crear('span', 'sugerencia__nombre', paciente.nombre_completo),
+                    crear('span', 'sugerencia__detalle', paciente.telefono_texto),
+                );
+                opcion.append(crear('span', 'avatar avatar--mini', paciente.iniciales), textos);
+
+                opcion.addEventListener('mousedown', (evento) => {
+                    evento.preventDefault();
+                    elegir(paciente);
+                });
+
+                return opcion;
+            }));
+
+            resultados.hidden = false;
+            buscador.setAttribute('aria-expanded', 'true');
+            marcar(-1);
+        };
+
+        const buscarPacientes = async () => {
+            const texto = buscador.value.trim();
+
+            if (texto.length < 2) {
+                cerrarSugerencias();
+                return;
+            }
+
+            const numero = ++consultaBuscador;
+            const url = new URL(formulario.dataset.urlBuscarPacientes, window.location.origin);
+            url.searchParams.set('q', texto);
+
+            try {
+                const respuesta = await fetch(url, { headers: { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest' } });
+                if (!respuesta.ok || numero !== consultaBuscador) {
+                    return;
+                }
+                const datos = await respuesta.json();
+                pintarSugerencias(datos.pacientes || []);
+            } catch (error) {
+                cerrarSugerencias();
+            }
+        };
+
+        buscador.addEventListener('input', () => {
+            campoPacienteId.value = '';
+            clearTimeout(esperaBuscador);
+            esperaBuscador = setTimeout(buscarPacientes, 300);
+        });
+
+        buscador.addEventListener('keydown', (evento) => {
+            if (resultados.hidden) {
+                return;
+            }
+
+            const total = resultados.children.length;
+
+            if (evento.key === 'ArrowDown') {
+                evento.preventDefault();
+                marcar((marcado + 1) % total);
+            } else if (evento.key === 'ArrowUp') {
+                evento.preventDefault();
+                marcar(marcado <= 0 ? total - 1 : marcado - 1);
+            } else if (evento.key === 'Enter' && marcado >= 0) {
+                evento.preventDefault();
+                resultados.children[marcado].dispatchEvent(new MouseEvent('mousedown'));
+            } else if (evento.key === 'Escape') {
+                cerrarSugerencias();
+            }
+        });
+
+        buscador.addEventListener('blur', () => setTimeout(cerrarSugerencias, 150));
+        telefono.addEventListener('input', () => {
+            campoPacienteId.value = '';
+        });
+    }
+
     // Calendario (FASE 5): reutiliza este formulario en un modal con dia, hora y modalidad precargados.
     formulario.addEventListener('cita:precargar', (evento) => {
         const { fecha, hora, modalidad } = evento.detail || {};
@@ -326,6 +462,9 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         pintarAvisoTelefono('');
+        if (campoPacienteId) {
+            campoPacienteId.value = '';
+        }
         modalidades.forEach((opcion) => {
             opcion.checked = opcion.value === (modalidad || 'online');
         });

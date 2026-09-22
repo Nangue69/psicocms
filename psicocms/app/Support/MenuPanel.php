@@ -95,11 +95,6 @@ class MenuPanel
     public static function pendientes(): array
     {
         return [
-            'pacientes' => [
-                'uri' => 'pacientes', 'ruta' => 'panel.pacientes.index',
-                'titulo' => 'Pacientes', 'icono' => 'fa-solid fa-user-group',
-                'descripcion' => 'La ficha de cada paciente con sus datos, sus citas y sus documentos. Los pacientes que reserven desde tu web aparecerán aquí solos.',
-            ],
             'historias' => [
                 'uri' => 'historias', 'ruta' => 'panel.historias.index',
                 'titulo' => 'Historias clínicas', 'icono' => 'fa-solid fa-notes-medical',

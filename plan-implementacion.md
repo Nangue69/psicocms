@@ -384,7 +384,14 @@ Si `requiere_reconfiguracion` está activo, banner ámbar arriba de la página.
 
 ---
 
-## FASE 7 — Pacientes
+## FASE 7 — Pacientes — ✅ COMPLETADA
+
+> **Desviaciones aplicadas:** 1) el criterio de teléfono ya existía en `App\Support\Telefono` desde la F0;
+> la F7 añade el trait `NormalizaTelefono` que lo aplica en `Paciente` y `Psicologa` (antes era un mutator
+> repetido). 2) **No hay citas que vincular retroactivamente**: `citas.paciente_id` es obligatorio desde la
+> F4 y el teléfono es único, así que nunca ha habido citas sueltas. 3) Se añade **recuperar ficha**: sin eso,
+> una ficha con borrado suave quedaba inaccesible para siempre. 4) La «modalidad habitual» del listado es la
+> de su cita más reciente (no hay columna propia en `pacientes`).
 
 - Listado (`gestion-pacientes-psicocms.png`): tarjetas Total / Activos este mes / Consultas hoy; filtros por estado, modalidad habitual y texto; columnas paciente (avatar de iniciales), última cita, próxima cita, modalidad, estado, acciones; paginación.
 - **Ficha del paciente** con pestañas: Datos personales · Citas · Historia (Fase 8) · Documentos (Fase 9).

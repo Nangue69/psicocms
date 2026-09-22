@@ -126,6 +126,7 @@
             </div>
 
             <div class="paciente-mini__acciones" data-detalle-contacto>
+                <x-panel.boton variante="secundario" tamano="pequeno" icono="fa-regular fa-address-card" href="#" data-detalle-enlace="ficha">Ver ficha</x-panel.boton>
                 <x-panel.boton variante="secundario" tamano="pequeno" icono="fa-solid fa-phone" href="#" data-detalle-enlace="llamar">Llamar</x-panel.boton>
                 <x-panel.boton variante="secundario" tamano="pequeno" icono="fa-brands fa-whatsapp" href="#" target="_blank" rel="noopener" data-detalle-enlace="whatsapp">WhatsApp</x-panel.boton>
                 <x-panel.boton variante="secundario" tamano="pequeno" icono="fa-regular fa-envelope" href="#" data-detalle-enlace="email">Email</x-panel.boton>

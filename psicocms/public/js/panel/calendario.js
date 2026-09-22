@@ -311,6 +311,7 @@ document.addEventListener('DOMContentLoaded', () => {
         badge.querySelector('span').textContent = datos.modalidadTexto;
 
         modalDetalle.querySelector('[data-detalle-contacto]').hidden = !paciente;
+        enlace('ficha', paciente && paciente.ficha);
         enlace('llamar', paciente && paciente.llamar);
         enlace('whatsapp', paciente && paciente.whatsapp);
         enlace('email', paciente && paciente.email ? `mailto:${paciente.email}` : null);

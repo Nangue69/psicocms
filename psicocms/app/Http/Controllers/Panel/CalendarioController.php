@@ -138,6 +138,7 @@ class CalendarioController extends Controller
                     'llamar' => 'tel:'.Telefono::paraEnlace($paciente->telefono),
                     'whatsapp' => 'https://wa.me/'.Telefono::paraWhatsapp($paciente->telefono),
                     'email' => $paciente->email,
+                    'ficha' => route('panel.pacientes.ver', $paciente),
                 ] : null,
                 'urls' => [
                     'ver' => route('panel.citas.ver', $cita),

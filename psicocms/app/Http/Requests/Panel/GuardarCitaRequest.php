@@ -38,6 +38,7 @@ class GuardarCitaRequest extends FormRequest
             'nombre' => ['required', 'string', 'max:120'],
             'apellidos' => ['nullable', 'string', 'max:160'],
             'telefono' => ['required', 'digits_between:9,15'],
+            'paciente_id' => ['nullable', 'integer', 'exists:pacientes,id'],
             'motivo' => ['nullable', 'string', 'max:2000'],
             'modalidad' => ['required', Rule::in(array_keys(DisponibilidadService::MODALIDADES))],
             'fecha' => ['required', 'date_format:Y-m-d'],

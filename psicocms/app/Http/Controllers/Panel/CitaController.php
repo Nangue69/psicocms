@@ -77,6 +77,13 @@ class CitaController extends Controller
             'estado' => 'confirmada',
         ]);
 
+        if (ctype_digit((string) $peticion->query('paciente'))) {
+            $paciente = Paciente::find((int) $peticion->query('paciente'));
+            if ($paciente) {
+                $cita->setRelation('paciente', $paciente);
+            }
+        }
+
         return view('panel.citas.crear', $this->datosFormulario($cita));
     }
 

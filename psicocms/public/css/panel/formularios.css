@@ -323,3 +323,55 @@ select.campo__control {
         max-width: 24rem;
     }
 }
+
+/* --- Buscador con sugerencias (autocompletado) ----------------------------------- */
+
+.sugerencias {
+    position: absolute;
+    z-index: 15;
+    left: 0;
+    right: 0;
+    top: calc(100% + 0.4rem);
+    max-height: 32rem;
+    overflow-y: auto;
+    padding: 0.6rem;
+    border: 0.1rem solid var(--panel-borde);
+    border-radius: var(--panel-radio);
+    background: var(--panel-superficie);
+    box-shadow: var(--panel-sombra-alta);
+}
+
+.sugerencia {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.8rem 1rem;
+    border-radius: var(--panel-radio-pequeno);
+    cursor: pointer;
+}
+
+.sugerencia:hover,
+.sugerencia--activa {
+    background: var(--panel-primario-suave);
+}
+
+.sugerencia__textos {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.sugerencia__nombre {
+    font-weight: 500;
+}
+
+.sugerencia__detalle {
+    color: var(--panel-texto-suave);
+    font-size: 1.25rem;
+}
+
+.avatar--mini {
+    width: 3rem;
+    height: 3rem;
+    font-size: 1.2rem;
+}

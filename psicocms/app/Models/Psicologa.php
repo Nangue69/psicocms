@@ -2,13 +2,13 @@
 
 namespace App\Models;
 
-use App\Support\Telefono;
+use App\Models\Concerns\NormalizaTelefono;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
 class Psicologa extends Authenticatable
 {
-    use Notifiable;
+    use NormalizaTelefono, Notifiable;
 
     protected $table = 'psicologas';
 
@@ -30,11 +30,6 @@ class Psicologa extends Authenticatable
         return [
             'password' => 'hashed',
         ];
-    }
-
-    public function setTelefonoAttribute(?string $valor): void
-    {
-        $this->attributes['telefono'] = Telefono::normalizar($valor);
     }
 
     public function getNombreCompletoAttribute(): string

@@ -120,6 +120,13 @@ class CitaService
         $telefono = Telefono::normalizar($datos['telefono']);
         $paciente = Paciente::withTrashed()->where('telefono', $telefono)->first();
 
+        // El buscador de pacientes (F7) manda su id, pero el telefono sigue siendo el identificador:
+        // si se ha cambiado a mano, gana el telefono escrito.
+        if (! $paciente && ! empty($datos['paciente_id'])) {
+            $elegido = Paciente::withTrashed()->find($datos['paciente_id']);
+            $paciente = $elegido && $elegido->telefono === $telefono ? $elegido : null;
+        }
+
         if (! $paciente) {
             return Paciente::create([
                 'telefono' => $telefono,

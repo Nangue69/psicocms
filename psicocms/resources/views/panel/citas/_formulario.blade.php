@@ -18,11 +18,14 @@
       data-duraciones='@json($duraciones)'
       data-dias-con-horario='@json($diasConHorario)'
       data-url-disponibilidad="{{ route('panel.disponibilidad') }}"
-      data-url-paciente-telefono="{{ route('panel.api.pacientes.telefono') }}">
+      data-url-paciente-telefono="{{ route('panel.api.pacientes.telefono') }}"
+      data-url-buscar-pacientes="{{ route('panel.api.pacientes.buscar') }}">
     @csrf
     @if ($esEdicion)
         @method('PUT')
     @endif
+    <input type="hidden" name="paciente_id" value="{{ old('paciente_id', $cita->paciente?->id) }}" data-campo-paciente-id>
+
     @if (! empty($volver))
         <input type="hidden" name="volver" value="{{ $volver }}">
     @endif

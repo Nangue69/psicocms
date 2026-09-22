@@ -397,3 +397,28 @@ Creo que está todo bien. He hecho dos artículos y he subido un par de fotos pa
 
 **Resultado:** FASE 6 marcada como validada y guardada en git. Queda anotado que el tamaño mínimo exigido a la
 imagen destacada (600 × 300 px) puede relajarse si molesta al usar fotos pequeñas.
+
+---
+
+## Prompt 27 — 2026-09-22
+
+```
+Procede a hacer la FASE 7
+(+ bloque de contexto, jerarquía de conflicto, reglas de ejecución, reglas SDD, control de consistencia,
+alcance y salida esperada; mismo bloque que en las fases anteriores)
+```
+
+**Resultado:** FASE 7 implementada: listado de pacientes con tarjetas, filtros y paginación; ficha con pestañas
+(datos, citas, historia y documentos); alta y edición manual con teléfono normalizado y aviso amable si ya
+existe; borrado suave con recuperación; y buscador con autocompletado en el formulario de cita, además de los
+enlaces a la ficha desde la cita y desde el calendario. Pendiente de validación manual.
+
+---
+
+## Prompt 28 — 2026-09-22
+
+```
+todo funciona correcto. Vamos por la siguiente. Procede a hacer la FASE 8
+(+ bloque de contexto, jerarquía de conflicto, reglas de ejecución, reglas SDD, control de consistencia,
+alcance y salida esperada; mismo bloque que en las fases anteriores)
+```
