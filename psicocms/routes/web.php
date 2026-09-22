@@ -10,6 +10,7 @@ use App\Http\Controllers\Panel\CategoriaBlogController;
 use App\Http\Controllers\Panel\CitaController;
 use App\Http\Controllers\Panel\DisponibilidadController;
 use App\Http\Controllers\Panel\GuiaComponentesController;
+use App\Http\Controllers\Panel\HistoriaController;
 use App\Http\Controllers\Panel\InicioController;
 use App\Http\Controllers\Panel\PacienteController;
 use App\Http\Controllers\Panel\PeriodoVacacionesController;
@@ -101,6 +102,25 @@ Route::middleware('instalado')->group(function () {
         Route::delete('pacientes/{paciente}', [PacienteController::class, 'eliminar'])->whereNumber('paciente')->name('pacientes.eliminar');
         Route::post('pacientes/{paciente}/restaurar', [PacienteController::class, 'restaurar'])->whereNumber('paciente')->name('pacientes.restaurar');
         Route::get('api/pacientes/buscar', [PacienteController::class, 'buscar'])->name('api.pacientes.buscar');
+
+        // FASE 8 — Historias clinicas (datos de salud: adjuntos fuera de public/)
+        Route::get('historias', [HistoriaController::class, 'index'])->name('historias.index');
+        Route::get('pacientes/{paciente}/historia', [HistoriaController::class, 'porPaciente'])
+            ->whereNumber('paciente')->name('pacientes.historia');
+        Route::get('pacientes/{paciente}/historia/nueva', [HistoriaController::class, 'crear'])
+            ->whereNumber('paciente')->name('historias.crear');
+        Route::post('pacientes/{paciente}/historia', [HistoriaController::class, 'guardar'])
+            ->whereNumber('paciente')->name('historias.guardar');
+        Route::get('historias/{sesion}/editar', [HistoriaController::class, 'editar'])
+            ->whereNumber('sesion')->name('historias.editar');
+        Route::put('historias/{sesion}', [HistoriaController::class, 'actualizar'])
+            ->whereNumber('sesion')->name('historias.actualizar');
+        Route::delete('historias/{sesion}', [HistoriaController::class, 'eliminar'])
+            ->whereNumber('sesion')->name('historias.eliminar');
+        Route::get('historias/adjunto/{adjunto}', [HistoriaController::class, 'adjunto'])
+            ->whereNumber('adjunto')->name('historias.adjunto');
+        Route::delete('historias/adjunto/{adjunto}', [HistoriaController::class, 'eliminarAdjunto'])
+            ->whereNumber('adjunto')->name('historias.adjunto.eliminar');
 
         // FASE 6 — Blog y editor
         Route::get('blog/articulos', [ArticuloController::class, 'index'])->name('blog.articulos');

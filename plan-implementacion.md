@@ -405,7 +405,14 @@ Si `requiere_reconfiguracion` está activo, banner ámbar arriba de la página.
 
 ---
 
-## FASE 8 — Historias clínicas
+## FASE 8 — Historias clínicas — ✅ COMPLETADA
+
+> **Desviaciones aplicadas:** 1) borrar una anotación la elimina **de verdad** (con sus archivos), en vez de
+> usar el borrado suave de la tabla: el plan pide borrar los ficheros del disco y un borrado suave dejaría la
+> anotación irrecuperable en pantalla pero los datos de salud seguirían ocupando sitio. La confirmación lo
+> dice claramente. 2) La historia tiene su URL propia (como pide el plan) **y** se ve como una pestaña más de
+> la ficha: `?pestana=historia` redirige a ella. 3) La sección «Historias clínicas» del menú es un listado de
+> pacientes con historia (con buscador y totales), no una lista plana de anotaciones sueltas.
 
 - `/panel-psicologa/pacientes/{id}/historia`: línea de tiempo descendente de `sesiones_historia`, cada entrada con fecha, título, contenido HTML y sus adjuntos.
 - Crear entrada: fecha (por defecto hoy), título opcional, contenido con Jodit, cita vinculada opcional (selector con las citas de ese paciente), y subida múltiple de adjuntos.

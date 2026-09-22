@@ -16,7 +16,7 @@ class PacienteController extends Controller
 {
     private const POR_PAGINA = 15;
 
-    private const PESTANAS = ['datos', 'citas', 'historia', 'documentos'];
+    private const PESTANAS = ['datos', 'citas', 'documentos'];
 
     public function index(Request $peticion): View
     {
@@ -97,8 +97,13 @@ class PacienteController extends Controller
             ->with('exito', "Paciente {$paciente->nombre_completo} creado.");
     }
 
-    public function ver(Request $peticion, Paciente $paciente): View
+    public function ver(Request $peticion, Paciente $paciente): View|RedirectResponse
     {
+        // La historia clinica tiene pagina propia (FASE 8), pero se ve como una pestana mas de la ficha.
+        if ($peticion->query('pestana') === 'historia') {
+            return redirect()->route('panel.pacientes.historia', $paciente);
+        }
+
         $pestana = in_array($peticion->query('pestana'), self::PESTANAS, true) ? $peticion->query('pestana') : 'datos';
 
         return view('panel.pacientes.ver', [

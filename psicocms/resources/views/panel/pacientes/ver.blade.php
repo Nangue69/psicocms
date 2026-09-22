@@ -69,7 +69,12 @@
 
         <nav class="pestanas pestanas--ficha" aria-label="Secciones de la ficha">
             @foreach ($pestanas as $clave => [$texto, $icono])
-                <a href="{{ route('panel.pacientes.ver', ['paciente' => $paciente, 'pestana' => $clave]) }}"
+                @php
+                    $url = $clave === 'historia'
+                        ? route('panel.pacientes.historia', $paciente)
+                        : route('panel.pacientes.ver', ['paciente' => $paciente, 'pestana' => $clave]);
+                @endphp
+                <a href="{{ $url }}"
                    @class(['pestanas__enlace', 'pestanas__enlace--activa' => $pestana === $clave])
                    @if ($pestana === $clave) aria-current="page" @endif>
                     <i class="{{ $icono }}" aria-hidden="true"></i>
@@ -250,10 +255,7 @@
                 @endif
             </x-panel.tarjeta>
         @elseif ($pestana === 'historia')
-            <x-panel.tarjeta>
-                <x-panel.estado-vacio icono="fa-solid fa-notes-medical" titulo="La historia clínica llega en la próxima fase"
-                    texto="Aquí escribirás lo que trabajáis en cada sesión y podrás subir fotos o PDF escaneados, siempre en privado." />
-            </x-panel.tarjeta>
+            @include('panel.historias._linea-tiempo')
         @else
             <x-panel.tarjeta>
                 <x-panel.estado-vacio icono="fa-solid fa-file-signature" titulo="Los documentos llegan en una fase posterior"

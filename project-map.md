@@ -4,9 +4,9 @@ Fuente de verdad del **estado real** del sistema. Se consulta antes de empezar c
 actualiza tras cada cambio relevante. Si hay discrepancia entre el código y este mapa, manda el
 código y el mapa se corrige.
 
-**Última actualización:** 2026-09-22
-**Fases completadas:** FASE 0 (andamiaje) · FASE 1 (asistente de instalación) · FASE 2 (autenticación) · FASE 3 (layout y menú) · FASE 4 (inicio, disponibilidad y citas) · FASE 5 (calendario) · FASE 6 (blog y editor WYSIWYG) · FASE 7 (pacientes)
-**Siguiente fase:** FASE 8 (historias clínicas)
+**Última actualización:** 2026-09-23
+**Fases completadas:** FASE 0 (andamiaje) · FASE 1 (asistente de instalación) · FASE 2 (autenticación) · FASE 3 (layout y menú) · FASE 4 (inicio, disponibilidad y citas) · FASE 5 (calendario) · FASE 6 (blog y editor WYSIWYG) · FASE 7 (pacientes) · FASE 8 (historias clínicas)
+**Siguiente fase:** FASE 9 (documentos de protección de datos)
 
 ---
 
@@ -27,6 +27,7 @@ código y el mapa se corrige.
 | Calendario (FASE 5) | ✅ FullCalendar 6 con vistas Mes/Semana/Día, agenda del día, alta en modal, detalle, arrastrar con revalidación y sombreado de vacaciones y horas sin consulta |
 | Blog y editor (FASE 6) | ✅ Editor Jodit en español reutilizable, CRUD de artículos con imagen, SEO y categorías ordenables |
 | Pacientes (FASE 7) | ✅ Listado con filtros, ficha con pestañas, alta y edición manual, borrado suave con recuperación y autocompletado en las citas |
+| Historias clínicas (FASE 8) | ✅ Línea de tiempo por paciente, anotaciones con editor y adjuntos privados servidos solo con sesión |
 | Web pública | ⬜ FASE 16 |
 | Temas | ⚙️ `TemaService` + 5 `theme.json` + previews. Las plantillas Blade llegan en la FASE 12 |
 
@@ -65,7 +66,7 @@ Spec-D-D/
     │   ├── Http/Controllers/Panel/{InicioController, SeccionPendienteController, GuiaComponentesController,
     │   │                          DisponibilidadController, PeriodoVacacionesController, CitaController,
     │   │                          CalendarioController, ArticuloController, CategoriaBlogController,
-    │   │                          PacienteController}
+    │   │                          PacienteController, HistoriaController}
     │   ├── Http/Controllers/Panel/Api/{DisponibilidadApiController, SubirImagenController}.php
     │   ├── Http/Middleware/{VerificarInstalacion, BloquearSiInstalado, RedirigirSiAutenticada}
     │   ├── Http/Requests/Instalacion/{BaseDatos, Cuenta, InformacionPublica, Foto, Tema}Request
@@ -73,11 +74,12 @@ Spec-D-D/
     │   ├── Http/Requests/Panel/{GuardarDisponibilidad, Modalidad, ModoVacaciones, PeriodoVacaciones,
     │   │                        GuardarCita, CambiarEstadoCita, ConsultarHuecos, RangoCalendario, MoverCita,
     │   │                        GuardarArticulo, GuardarCategoria, EliminarCategoria, OrdenarCategorias,
-    │   │                        SubirImagenEditor, GuardarPaciente}Request
+    │   │                        SubirImagenEditor, GuardarPaciente, GuardarSesion}Request
     │   ├── Rules/HuecoDisponible.php
     │   ├── Console/Commands/DatosPrueba.php   (psicocms:datos-prueba [--borrar])
     │   ├── Models/          17 modelos + Concerns/NormalizaTelefono.php
-    │   ├── Services/{AjustesService, InstalacionService, TemaService, DisponibilidadService, CitaService, BlogService}
+    │   ├── Services/{AjustesService, InstalacionService, TemaService, DisponibilidadService, CitaService, BlogService,
+    │   │                 HistoriaService}
     │   ├── Support/{Telefono, MenuPanel, HtmlSeguro, Imagenes, Slug}.php
     │   └── helpers.php      asset_v() · ajuste() · ajuste_activo()
     ├── database/migrations/ 17 + cache + jobs
@@ -94,22 +96,25 @@ Spec-D-D/
     │   ├── panel/blog/articulos/{index, crear, editar, _formulario}.blade.php
     │   ├── panel/blog/categorias/index.blade.php
     │   ├── panel/pacientes/{index, crear, editar, ver, _formulario}.blade.php
+    │   ├── panel/historias/{index, crear, editar, _formulario, _linea-tiempo}.blade.php
     │   ├── publico/provisional.blade.php
     │   └── themes/{serenidad,calma,aurora,natura,lumen}/theme.json
     ├── public/
     │   ├── css/{instalacion.css, fuentes.css, acceso.css}
     │   ├── css/panel/{variables, base, layout, componentes, formularios, tablas, modales, inicio, guia-componentes,
-    │   │              disponibilidad, citas, calendario, blog, editor, pacientes}.css
+    │   │              disponibilidad, citas, calendario, blog, editor, pacientes,
+    │   │              historias}.css
     │   ├── js/instalacion/{paso1,paso2,paso3,paso4,paso5}.js
     │   ├── js/acceso.js
     │   ├── js/panel/{preferencias-iniciales, sesion-navegador, sidebar, modales, toasts, confirmar, interfaz, subida-imagen,
-    │   │             disponibilidad, citas-formulario, citas-listado, calendario, editor, blog-articulo, blog-categorias}.js
+    │   │             disponibilidad, citas-formulario, citas-listado, calendario, editor, blog-articulo, blog-categorias,
+    │   │             historias}.js
     │   ├── fonts/           7 WOFF2 (lexend 300-700, castoro regular+italic)
     │   ├── img/             34 imágenes de stock optimizadas
     │   ├── themes/<tema>/preview.jpg
     │   └── vendor/{fontawesome, jodit, fullcalendar}
     ├── storage/app/public/{avatares, blog, editor, pacientes, web}/   (enlazado en public/storage)
-    └── storage/app/privado/historias/   (vacío; se usa en la FASE 8)
+    └── storage/app/privado/historias/{paciente_id}/   adjuntos clínicos (FASE 8), nunca en public/
 ```
 
 ---
@@ -162,6 +167,15 @@ Coinciden con `plan-implementacion.md` §2. Detalles relevantes implementados:
 | DELETE | `/panel-psicologa/citas/{cita}` | `panel.citas.eliminar` | `instalado`, `auth` (soft delete) |
 | GET | `/panel-psicologa/api/disponibilidad` | `panel.api.disponibilidad` | `instalado`, `auth` (`?fecha=&modalidad=&cita_id=` → JSON) |
 | GET | `/panel-psicologa/api/pacientes/por-telefono` | `panel.api.pacientes.telefono` | `instalado`, `auth` (`?telefono=` → `{existe, nombre, apellidos, nombre_completo}`) |
+| GET | `/panel-psicologa/historias` | `panel.historias.index` | `instalado`, `auth` (`?q=`) |
+| GET | `/panel-psicologa/pacientes/{paciente}/historia` | `panel.pacientes.historia` | `instalado`, `auth` (pestaña de la ficha) |
+| GET | `/panel-psicologa/pacientes/{paciente}/historia/nueva` | `panel.historias.crear` | `instalado`, `auth` (acepta `?cita=`) |
+| POST | `/panel-psicologa/pacientes/{paciente}/historia` | `panel.historias.guardar` | `instalado`, `auth` |
+| GET | `/panel-psicologa/historias/{sesion}/editar` | `panel.historias.editar` | `instalado`, `auth` |
+| PUT | `/panel-psicologa/historias/{sesion}` | `panel.historias.actualizar` | `instalado`, `auth` |
+| DELETE | `/panel-psicologa/historias/{sesion}` | `panel.historias.eliminar` | `instalado`, `auth` (borrado real + sus ficheros) |
+| GET | `/panel-psicologa/historias/adjunto/{adjunto}` | `panel.historias.adjunto` | `instalado`, `auth` (`?descargar=1` para descargar) |
+| DELETE | `/panel-psicologa/historias/adjunto/{adjunto}` | `panel.historias.adjunto.eliminar` | `instalado`, `auth` |
 | GET | `/panel-psicologa/pacientes` | `panel.pacientes.index` | `instalado`, `auth` (`?q=&estado=&modalidad=&eliminados=1`) |
 | GET | `/panel-psicologa/pacientes/nuevo` | `panel.pacientes.crear` | `instalado`, `auth` (acepta `?telefono=&nombre=`) |
 | POST | `/panel-psicologa/pacientes` | `panel.pacientes.guardar` | `instalado`, `auth` |
@@ -187,7 +201,7 @@ Coinciden con `plan-implementacion.md` §2. Detalles relevantes implementados:
 | GET | `/panel-psicologa/api/calendario/citas` | `panel.api.calendario.citas` | `instalado`, `auth` (`?desde=&hasta=` exclusivo, máx. 100 días → eventos de FullCalendar) |
 | GET | `/panel-psicologa/api/calendario/bloqueos` | `panel.api.calendario.bloqueos` | `instalado`, `auth` (`?desde=&hasta=` → tramos de vacaciones como eventos de fondo) |
 | PATCH | `/panel-psicologa/api/calendario/citas/{cita}/mover` | `panel.api.calendario.mover` | `instalado`, `auth` (`fecha`, `hora_inicio` → JSON; 422 con el motivo si el hueco no vale) |
-| GET | 16 URIs de `MenuPanel::pendientes()` | ver tabla siguiente | `instalado`, `auth` → `SeccionPendienteController` |
+| GET | 15 URIs de `MenuPanel::pendientes()` | ver tabla siguiente | `instalado`, `auth` → `SeccionPendienteController` |
 | GET | `/` | `publico.inicio` | `instalado` (vista provisional) |
 
 Alias de middleware registrados en `bootstrap/app.php`: `instalado` → `VerificarInstalacion`,
@@ -202,7 +216,6 @@ sección, borra su entrada de `pendientes()` y crea la ruta real con el mismo no
 
 | URI (`/panel-psicologa/…`) | Nombre de ruta | Fase |
 |---|---|---|
-| `historias` | `panel.historias.index` | 8 |
 | `config/documentos` | `panel.config.documentos` | 9 |
 | `preguntas-frecuentes` | `panel.faqs` | 10 |
 | `web/informacion` · `web/servicios` · `web/especialidades` · `web/planes` | `panel.web.*` | 11 |
@@ -228,6 +241,7 @@ sección, borra su entrada de `pendientes()` y crea la ruta real con el mismo no
 | `HtmlSeguro` (Support) | ✅ | `limpiar()` deja solo etiquetas y atributos de una lista blanca (fuera `script`, `iframe`, `on*`, `javascript:`…), `h1` pasa a `h2` y `texto()` devuelve el texto sin etiquetas |
 | `Imagenes` (Support) | ✅ | `guardarRecortada()` (recorte centrado 16:9 y WebP con GD), `guardar()`, `borrar()` y `url()` (relativa `/storage/...`). Nombre siempre generado con UUID |
 | `Slug` (Support) | ✅ | `unico()`: slug libre en la tabla del modelo, añadiendo `-2`, `-3`… |
+| `HistoriaService` | ✅ | Guarda anotaciones (limpiando el HTML) y sus adjuntos en el disco `privado` con nombre UUID; borra anotaciones y adjuntos junto con sus ficheros. `DISCO = 'privado'` es la única referencia al disco |
 | `ImagenService` · `CorreoService` · `BuscadorService` · `PdfService` | ⬜ | Fases 13, 15, 15 y 9 |
 
 ---
@@ -292,6 +306,11 @@ sección, borra su entrada de `pendientes()` y crea la ruta real con el mismo no
 | 54 | El buscador de pacientes manda `paciente_id`, pero **el teléfono sigue siendo el identificador** | Si se elige a alguien y luego se cambia el teléfono a mano, gana lo escrito: así el criterio es el mismo que en las reservas públicas (F17) y no se puede asignar una cita a la ficha equivocada |
 | 55 | No hay citas que «vincular retroactivamente» (plan §F7) | `citas.paciente_id` es obligatorio desde la F4 y el teléfono es único, así que nunca ha existido una cita sin ficha. Queda anotado para no buscar un problema inexistente |
 | 56 | Pestañas y buscador con sugerencias pasan a las hojas compartidas (`componentes.css` y `formularios.css`) | Los usan ya dos módulos (disponibilidad y ficha del paciente; citas y, más adelante, otros formularios). Se sigue la regla de extraer lo que se repite |
+| 57 | Los adjuntos clínicos viven en `storage/app/privado/historias/{paciente}/{uuid}.{ext}` y **solo** se sirven por `panel.historias.adjunto` | Son datos de salud (RGPD). No hay URL pública ni adivinable: sin sesión, la ruta devuelve 302 al login. Se envían con el `Content-Type` guardado, `X-Content-Type-Options: nosniff` y una CSP restrictiva; con `?descargar=1` se descargan con su nombre original |
+| 58 | Borrar una anotación la elimina **de verdad**, con sus ficheros (*desviación del plan §4.10*, que prefería borrado suave) | El plan §F8 pide borrar los ficheros del disco al borrar la entrada; con borrado suave, los archivos clínicos seguirían en el servidor sin ninguna pantalla desde la que recuperarlos ni verlos. La confirmación avisa de que no se puede deshacer |
+| 59 | La historia clínica tiene URL propia (`/pacientes/{id}/historia`) **y** se ve como pestaña de la ficha | Es lo que pide el plan §F8 sin romper la ficha de la F7: `?pestana=historia` redirige a la URL propia, así que solo hay una dirección para cada historia |
+| 60 | Una anotación necesita texto **o** al menos un archivo | Evita anotaciones vacías por un guardado accidental; el aviso lo explica en el propio campo |
+| 61 | El nombre del fichero subido nunca se usa en la ruta | Se guarda con UUID y el nombre original solo queda en la base de datos, para mostrarlo y para la descarga |
 
 ---
 
@@ -705,6 +724,43 @@ rellenan nombre, apellidos y teléfono. El campo oculto `paciente_id` se limpia 
 
 ---
 
+## FASE 8 — Historias clínicas (completada y validada el 2026-09-23)
+
+**Historia de un paciente** (`panel/historias/_linea-tiempo.blade.php`, dentro de su ficha): aviso de que
+todo es privado, botón «Anotar sesión» y línea de tiempo descendente. Cada anotación muestra el día en un
+bloque lateral, su título (o «Sesión del …»), la cita vinculada si la hay, el texto con formato y sus
+archivos: miniatura para las imágenes y tarjeta para los PDF, con descarga individual. 10 por página.
+Estado vacío: «Aún no hay sesiones registradas para este paciente».
+
+**Anotación** (`_formulario.blade.php` + `GuardarSesionRequest`): día (no puede ser futuro), cita del
+paciente (opcional, validada como suya), título opcional y el texto con el editor de la F6. Debajo, zona de
+subida con pulsar o arrastrar que lista los archivos elegidos con su peso y avisa si alguno no vale. Al
+editar, los archivos ya guardados salen con miniatura y papelera propia (confirmación aparte, en un
+formulario fuera del principal para no anidar formularios).
+
+**Adjuntos**: `HistoriaService` los guarda en el disco `privado` con nombre UUID; `HistoriaController::adjunto`
+es la única vía de lectura y exige sesión.
+
+**Sección «Historias clínicas»** (`panel/historias/index.blade.php`): totales (pacientes con historia,
+anotaciones guardadas, anotaciones del mes), buscador por nombre o teléfono, y tabla con el número de
+anotaciones y la fecha de la última, con acceso directo a la historia o a anotar una sesión.
+
+**Cambios en piezas existentes (dependencia directa):** la pestaña «Historia clínica» de la ficha ya lleva
+contenido; `PacienteController::ver` redirige `?pestana=historia` a la URL propia; el detalle de una cita
+**completada** muestra «Anotar sesión» con la cita ya vinculada; `Paciente` gana la relación `ultimaSesion`.
+
+### Comprobado en este estado (solo estático, sin pruebas funcionales por indicación de la usuaria)
+
+- `php -l` limpio en todo lo nuevo, `view:cache` compila, `route:list` muestra las 9 rutas nuevas.
+- `node --check` en `historias.js`.
+- **Criterio de aceptación del plan**: `GET /panel-psicologa/historias/adjunto/1` sin sesión → **302 al login**.
+- Auditoría de `CLAUDE.md` en lo nuevo: sin `innerHTML`, `var`, `alert/confirm/prompt` ni colores fuera de
+  `variables.css`.
+
+**Validada por el usuario el 2026-09-23:** todo correcto, sin correcciones.
+
+---
+
 ## Deuda conocida y avisos para fases siguientes
 
 1. ~~`redirectGuestsTo` pendiente~~ → **resuelto en la FASE 2**.
@@ -727,10 +783,8 @@ rellenan nombre, apellidos y teléfono. El campo oculto `paciente_id` se limpia 
    conviene regenerarlos con capturas reales cuando los temas existan (FASE 12).
 5. El paso 3 del **instalador** sigue usando `<textarea>` para «sobre mí» (no carga el CSS ni el JS del
    panel). La FASE 11 lo editará con `<x-panel.editor>` desde «Información pública».
-6. **FASE 8**: la pestaña «Historia clínica» de la ficha (`panel/pacientes/ver.blade.php`, `$pestana === 'historia'`)
-   y la sección «Historias clínicas» del menú esperan su contenido; la ruta `panel.historias.index` sigue en
-   `MenuPanel::pendientes()`.
-7. **FASE 9**: la tarjeta «Protección de datos» de la ficha ya muestra el estado del consentimiento; falta el
-   botón de descargar el PDF relleno y la pestaña «Documentos».
+6. ~~FASE 8: pestaña «Historia clínica» y sección del menú~~ → **resuelto en la FASE 8**.
+7. **FASE 9**: la tarjeta «Protección de datos» de la ficha ya muestra el estado del consentimiento y la
+   pestaña «Documentos» tiene su estado vacío; falta la plantilla editable y el PDF relleno.
 8. **FASE 18**: el blog público usará `Articulo::publicados()`, `estado_visible`, `imagen_url` y las rutas
    `/blog/{slug}` y `/blog/categoria/{slug}` que ya se muestran como vista previa en el panel.

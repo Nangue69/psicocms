@@ -422,3 +422,19 @@ todo funciona correcto. Vamos por la siguiente. Procede a hacer la FASE 8
 (+ bloque de contexto, jerarquía de conflicto, reglas de ejecución, reglas SDD, control de consistencia,
 alcance y salida esperada; mismo bloque que en las fases anteriores)
 ```
+
+**Resultado:** FASE 7 validada y guardada (commit `d877187`). FASE 8 implementada: historia clínica por paciente
+con línea de tiempo, anotaciones con editor, cita vinculada y adjuntos (imágenes o PDF) guardados en el disco
+privado y servidos solo con sesión iniciada; botón «Anotar sesión» desde una cita completada; borrado de
+anotaciones y archivos con confirmación; y la sección «Historias clínicas» del menú con buscador y totales.
+Pendiente de validación manual.
+
+---
+
+## Prompt 29 — 2026-09-23
+
+```
+todo funciona bien. Haz el commit
+```
+
+**Resultado:** FASE 8 marcada como validada y guardada en git.

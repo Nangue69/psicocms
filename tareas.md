@@ -3,7 +3,7 @@
 Estado de cada subtarea del `plan-implementacion.md`.
 Leyenda: `[ ]` pendiente · `[~]` en curso · `[x]` completada · `[!]` bloqueada
 
-**Fases completadas: 0, 1, 2, 3, 4, 5, 6 y 7. Siguiente: FASE 8.**
+**Fases completadas: 0, 1, 2, 3, 4, 5, 6, 7 y 8. Siguiente: FASE 9.**
 
 ---
 
@@ -173,15 +173,18 @@ Leyenda: `[ ]` pendiente · `[~]` en curso · `[x]` completada · `[!]` bloquead
 - [x] Enlace a la ficha del paciente desde el detalle de la cita y desde el calendario (deuda 2e)
 - [x] Validación manual del usuario — **validada el 2026-09-22**
 
-## FASE 8 — Historias clínicas
+## FASE 8 — Historias clínicas ✅
 
-- [ ] Línea de tiempo de sesiones
-- [ ] Alta/edición de entrada con Jodit
-- [ ] Subida múltiple de adjuntos a `storage/app/privado/`
-- [ ] Controlador autenticado de descarga de adjuntos
-- [ ] Miniaturas y previsualización en modal
-- [ ] Botón "Anotar sesión" desde una cita completada
-- [ ] Verificación: adjunto inaccesible sin sesión
+- [x] Línea de tiempo de sesiones dentro de la ficha del paciente, con página propia (`/pacientes/{id}/historia`)
+- [x] Alta y edición de anotaciones con el editor de texto, fecha, título y cita vinculada
+- [x] Subida múltiple de adjuntos (JPG, PNG, WEBP o PDF, hasta 10 MB) a `storage/app/privado/historias/{paciente}/`
+- [x] Controlador autenticado de descarga: los archivos no son accesibles desde la web
+- [x] Miniaturas de las imágenes, tarjeta para los PDF y previsualización en ventana del panel
+- [x] Botón «Anotar sesión» desde una cita completada, con la cita ya vinculada
+- [x] Borrado de anotaciones y de archivos sueltos con confirmación (se borran también del disco)
+- [x] Sección «Historias clínicas» del menú: pacientes con historia, buscador y totales
+- [x] Verificación: la URL directa de un adjunto sin sesión devuelve 302 al login
+- [x] Validación manual del usuario — **validada el 2026-09-23**
 
 ## FASE 9 — Documentos de protección de datos
 

@@ -67,6 +67,11 @@ class Paciente extends Model
         );
     }
 
+    public function ultimaSesion(): HasOne
+    {
+        return $this->hasOne(SesionHistoria::class)->ofMany('fecha', 'max');
+    }
+
     public function scopeActivos(Builder $consulta): Builder
     {
         return $consulta->where('estado', 'activo');

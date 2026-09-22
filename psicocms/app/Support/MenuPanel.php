@@ -95,11 +95,6 @@ class MenuPanel
     public static function pendientes(): array
     {
         return [
-            'historias' => [
-                'uri' => 'historias', 'ruta' => 'panel.historias.index',
-                'titulo' => 'Historias clínicas', 'icono' => 'fa-solid fa-notes-medical',
-                'descripcion' => 'El seguimiento de cada paciente sesión a sesión, con tus notas y con fotos o PDF escaneados.',
-            ],
             'faqs' => [
                 'uri' => 'preguntas-frecuentes', 'ruta' => 'panel.faqs',
                 'titulo' => 'Preguntas frecuentes', 'icono' => 'fa-regular fa-circle-question',

@@ -23,6 +23,12 @@
     <x-panel.cabecera-pagina :titulo="'Cita con '.($paciente?->nombre_completo ?? 'paciente')" :subtitulo="$cita->fecha_larga">
         <x-slot:acciones>
             <x-panel.boton variante="fantasma" :href="route('panel.citas.index')" icono="fa-solid fa-arrow-left">Volver</x-panel.boton>
+            @if ($cita->estado === 'completada' && $paciente)
+                <x-panel.boton variante="secundario" icono="fa-solid fa-notes-medical"
+                    :href="route('panel.historias.crear', ['paciente' => $paciente, 'cita' => $cita->id])">
+                    Anotar sesión
+                </x-panel.boton>
+            @endif
             <x-panel.boton :href="route('panel.citas.editar', $cita)" icono="fa-solid fa-pen">Editar</x-panel.boton>
         </x-slot:acciones>
     </x-panel.cabecera-pagina>
