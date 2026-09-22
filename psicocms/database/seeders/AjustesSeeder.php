@@ -70,6 +70,7 @@ class AjustesSeeder extends Seeder
             ],
             'disponibilidad' => [
                 'modo_vacaciones' => ['0', 'bool'],
+                'modo_vacaciones_hasta' => '',
             ],
             'email' => [
                 'smtp_activo' => ['0', 'bool'],

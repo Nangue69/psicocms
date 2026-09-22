@@ -12,7 +12,7 @@
     </div>
 
     <div class="menu-lateral__accion">
-        <x-panel.boton :href="route('panel.citas.index')" icono="fa-solid fa-plus" bloque title="Nueva cita">
+        <x-panel.boton :href="route('panel.citas.crear')" icono="fa-solid fa-plus" bloque title="Nueva cita">
             <span class="menu__texto">Nueva cita</span>
         </x-panel.boton>
     </div>

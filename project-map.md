@@ -5,8 +5,8 @@ actualiza tras cada cambio relevante. Si hay discrepancia entre el código y est
 código y el mapa se corrige.
 
 **Última actualización:** 2026-09-22
-**Fases completadas:** FASE 0 (andamiaje) · FASE 1 (asistente de instalación) · FASE 2 (autenticación) · FASE 3 (layout y menú)
-**Siguiente fase:** FASE 4 (inicio, disponibilidad y citas)
+**Fases completadas:** FASE 0 (andamiaje) · FASE 1 (asistente de instalación) · FASE 2 (autenticación) · FASE 3 (layout y menú) · FASE 4 (inicio, disponibilidad y citas)
+**Siguiente fase:** FASE 5 (calendario)
 
 ---
 
@@ -22,7 +22,8 @@ código y el mapa se corrige.
 | Assets base | ✅ Font Awesome podado, fuentes WOFF2, imágenes optimizadas, Jodit, FullCalendar |
 | Instalador (FASE 1) | ✅ 5 pasos funcionando en `/instalacion` |
 | Autenticación (FASE 2) | ✅ Login con email + teléfono + contraseña en `/acceso-psicologa`, panel protegido |
-| Panel (FASE 3) | ✅ Layout, menú, barra superior, 18 componentes Blade y 22 secciones enlazadas («En construcción» hasta su fase) |
+| Panel (FASE 3) | ✅ Layout, menú, barra superior, componentes Blade y secciones enlazadas («En construcción» hasta su fase) |
+| Inicio, disponibilidad y citas (FASE 4) | ✅ Resumen con datos reales, configuración semanal por modalidad, vacaciones y gestión completa de citas |
 | Web pública | ⬜ FASE 16 |
 | Temas | ⚙️ `TemaService` + 5 `theme.json` + previews. Las plantillas Blade llegan en la FASE 12 |
 
@@ -58,12 +59,18 @@ Spec-D-D/
     ├── app/
     │   ├── Http/Controllers/Instalacion/{InstaladorController, InstalacionAlmacen, InstaladorFinalizador}
     │   ├── Http/Controllers/Auth/AccesoController.php
-    │   ├── Http/Controllers/Panel/{InicioController, SeccionPendienteController, GuiaComponentesController}
+    │   ├── Http/Controllers/Panel/{InicioController, SeccionPendienteController, GuiaComponentesController,
+    │   │                          DisponibilidadController, PeriodoVacacionesController, CitaController}
+    │   ├── Http/Controllers/Panel/Api/DisponibilidadApiController.php
     │   ├── Http/Middleware/{VerificarInstalacion, BloquearSiInstalado, RedirigirSiAutenticada}
     │   ├── Http/Requests/Instalacion/{BaseDatos, Cuenta, InformacionPublica, Foto, Tema}Request
     │   ├── Http/Requests/Auth/AccesoRequest.php
+    │   ├── Http/Requests/Panel/{GuardarDisponibilidad, Modalidad, ModoVacaciones, PeriodoVacaciones,
+    │   │                        GuardarCita, CambiarEstadoCita, ConsultarHuecos}Request
+    │   ├── Rules/HuecoDisponible.php
+    │   ├── Console/Commands/DatosPrueba.php   (psicocms:datos-prueba [--borrar])
     │   ├── Models/          17 modelos
-    │   ├── Services/{AjustesService, InstalacionService, TemaService}
+    │   ├── Services/{AjustesService, InstalacionService, TemaService, DisponibilidadService, CitaService}
     │   ├── Support/{Telefono, MenuPanel}.php
     │   └── helpers.php      asset_v() · ajuste() · ajuste_activo()
     ├── database/migrations/ 17 + cache + jobs
@@ -71,18 +78,22 @@ Spec-D-D/
     ├── resources/views/
     │   ├── instalacion/{layout, paso1..paso5}.blade.php
     │   ├── acceso/login.blade.php
-    │   ├── components/panel/   18 componentes anónimos (<x-panel.nombre>)
+    │   ├── components/panel/   20 componentes anónimos (<x-panel.nombre>), incl. badge-estado y badge-modalidad
     │   ├── panel/layouts/app.blade.php
-    │   ├── panel/parciales/{menu-lateral, barra-superior, modal-apariencia, sesion-navegador}.blade.php
+    │   ├── panel/parciales/{menu-lateral, barra-superior, modal-apariencia, sesion-navegador, avisos-globales}.blade.php
     │   ├── panel/inicio/index.blade.php · panel/pendiente.blade.php · panel/guia-componentes.blade.php
+    │   ├── panel/disponibilidad/index.blade.php
+    │   ├── panel/citas/{index, crear, editar, ver, _formulario}.blade.php
     │   ├── publico/provisional.blade.php
     │   └── themes/{serenidad,calma,aurora,natura,lumen}/theme.json
     ├── public/
     │   ├── css/{instalacion.css, fuentes.css, acceso.css}
-    │   ├── css/panel/{variables, base, layout, componentes, formularios, tablas, modales, inicio, guia-componentes}.css
+    │   ├── css/panel/{variables, base, layout, componentes, formularios, tablas, modales, inicio, guia-componentes,
+    │   │              disponibilidad, citas}.css
     │   ├── js/instalacion/{paso1,paso2,paso3,paso4,paso5}.js
     │   ├── js/acceso.js
-    │   ├── js/panel/{preferencias-iniciales, sesion-navegador, sidebar, modales, toasts, confirmar, interfaz, subida-imagen}.js
+    │   ├── js/panel/{preferencias-iniciales, sesion-navegador, sidebar, modales, toasts, confirmar, interfaz, subida-imagen,
+    │   │             disponibilidad, citas-formulario, citas-listado}.js
     │   ├── fonts/           7 WOFF2 (lexend 300-700, castoro regular+italic)
     │   ├── img/             34 imágenes de stock optimizadas
     │   ├── themes/<tema>/preview.jpg
@@ -123,7 +134,23 @@ Coinciden con `plan-implementacion.md` §2. Detalles relevantes implementados:
 | POST | `/salir` | `acceso.salir` | `instalado`, `auth` |
 | GET | `/panel-psicologa` | `panel.inicio` | `instalado`, `auth` |
 | GET | `/panel-psicologa/componentes` | `panel.componentes` | `instalado`, `auth` · **solo si `APP_ENV=local`** |
-| GET | 22 URIs de `MenuPanel::pendientes()` | ver tabla siguiente | `instalado`, `auth` → `SeccionPendienteController` |
+| GET | `/panel-psicologa/disponibilidad` | `panel.disponibilidad` | `instalado`, `auth` (`?modalidad=online\|presencial`) |
+| POST | `/panel-psicologa/disponibilidad` | `panel.disponibilidad.guardar` | `instalado`, `auth` |
+| POST | `/panel-psicologa/disponibilidad/confirmar-huecos` | `panel.disponibilidad.confirmar` | `instalado`, `auth` |
+| POST | `/panel-psicologa/disponibilidad/modo-vacaciones` | `panel.disponibilidad.modo-vacaciones` | `instalado`, `auth` (JSON o redirección) |
+| POST | `/panel-psicologa/disponibilidad/vacaciones` | `panel.disponibilidad.vacaciones.guardar` | `instalado`, `auth` |
+| DELETE | `/panel-psicologa/disponibilidad/vacaciones/{periodo}` | `panel.disponibilidad.vacaciones.eliminar` | `instalado`, `auth` |
+| GET | `/panel-psicologa/citas` | `panel.citas.index` | `instalado`, `auth` (`?cuando=&q=&desde=&hasta=&modalidad=&estado=`) |
+| GET | `/panel-psicologa/citas/nueva` | `panel.citas.crear` | `instalado`, `auth` (acepta `?fecha=&hora=&modalidad=` para precargar, pensado para la F5) |
+| POST | `/panel-psicologa/citas` | `panel.citas.guardar` | `instalado`, `auth` |
+| GET | `/panel-psicologa/citas/{cita}` | `panel.citas.ver` | `instalado`, `auth` |
+| GET | `/panel-psicologa/citas/{cita}/editar` | `panel.citas.editar` | `instalado`, `auth` |
+| PUT | `/panel-psicologa/citas/{cita}` | `panel.citas.actualizar` | `instalado`, `auth` |
+| PATCH | `/panel-psicologa/citas/{cita}/estado` | `panel.citas.estado` | `instalado`, `auth` (JSON o redirección) |
+| DELETE | `/panel-psicologa/citas/{cita}` | `panel.citas.eliminar` | `instalado`, `auth` (soft delete) |
+| GET | `/panel-psicologa/api/disponibilidad` | `panel.api.disponibilidad` | `instalado`, `auth` (`?fecha=&modalidad=&cita_id=` → JSON) |
+| GET | `/panel-psicologa/api/pacientes/por-telefono` | `panel.api.pacientes.telefono` | `instalado`, `auth` (`?telefono=` → `{existe, nombre, apellidos, nombre_completo}`) |
+| GET | 20 URIs de `MenuPanel::pendientes()` | ver tabla siguiente | `instalado`, `auth` → `SeccionPendienteController` |
 | GET | `/` | `publico.inicio` | `instalado` (vista provisional) |
 
 Alias de middleware registrados en `bootstrap/app.php`: `instalado` → `VerificarInstalacion`,
@@ -138,8 +165,7 @@ sección, borra su entrada de `pendientes()` y crea la ruta real con el mismo no
 
 | URI (`/panel-psicologa/…`) | Nombre de ruta | Fase |
 |---|---|---|
-| `citas` · `citas/calendario` | `panel.citas.index` · `panel.citas.calendario` | 4 · 5 |
-| `disponibilidad` | `panel.disponibilidad` | 4 |
+| `citas/calendario` | `panel.citas.calendario` | 5 |
 | `blog/articulos` · `blog/categorias` | `panel.blog.articulos` · `panel.blog.categorias` | 6 |
 | `pacientes` | `panel.pacientes.index` | 7 |
 | `historias` | `panel.historias.index` | 8 |
@@ -162,7 +188,8 @@ sección, borra su entrada de `pendientes()` y crea la ruta real con el mismo no
 | `TemaService` | ✅ base | Descubre temas leyendo `resources/views/themes/*/theme.json`, tema y modo activos, URL de preview. **Pendiente FASE 12**: resolución de vistas por sección |
 | `Telefono` (Support) | ✅ | `normalizar()`, `paraEnlace()`, `paraWhatsapp()`, `formatear()`. Única fuente de verdad del formato de teléfono |
 | `MenuPanel` (Support) | ✅ | `elementos()` (árbol del menú lateral), `pendientes()` (secciones aún no construidas) y `arbol()` (menú con `activo`/`url` calculados para la petición actual) |
-| `DisponibilidadService` | ⬜ | FASE 4 |
+| `DisponibilidadService` | ✅ | **Única fuente de verdad de los huecos** (singleton). `paso()`, `calcularHoras()` (estático; el JS lo replica), `rejillaSemanal()`, `huecosDelDia()`, `estaLibre()`, `motivoNoDisponible()` (texto en lenguaje llano), `diaBloqueado()`, `diasBloqueadosEnRango()` (para la F17), `proximoDiaReservable()`, `modoVacaciones()` (vigente), `vueltaDeVacaciones()`, `modoVacacionesBloquea()`, `resumenSemanal()`, `guardarConfiguracion()` (transacción), `confirmarHuecos()`, `modalidadesPorReconfigurar()`, `olvidar()` |
+| `CitaService` | ✅ | `guardar()` crea o actualiza una cita: si cambia el hueco lo revalida dentro de una transacción con las citas del día bloqueadas (`lockForUpdate`); resuelve el paciente por teléfono normalizado (lo crea, lo reutiliza o lo recupera si estaba borrado) |
 | `ImagenService` · `CorreoService` · `BuscadorService` · `PdfService` | ⬜ | Fases 13, 15, 15 y 9 |
 
 ---
@@ -198,6 +225,14 @@ sección, borra su entrada de `pendientes()` y crea la ruta real con el mismo no
 | 25 | Todos los colores del panel solo en `variables.css`, con nombres por función (`--panel-primario`, `--panel-superficie`…) | La FASE 14 (claro/oscuro + 8 colores) solo tendrá que redefinir variables. Auditado: ningún color fuera de ese archivo |
 | 26 | API JS global mínima `window.PsicoCMS` | `PsicoCMS.toast(texto, tipo)` y `PsicoCMS.modales.abrir/cerrar(id)`. Formularios peligrosos: basta `data-confirmar="…"`. Botones de aviso: `data-toast="…"` |
 | 27 | Guía de componentes solo en local | `/panel-psicologa/componentes` sirve para validar visualmente las piezas; la ruta no existe con `APP_ENV` distinto de `local` |
+| 28 | Reglas de disponibilidad (orden del plan §3) | 1) modo vacaciones, 2) periodo de vacaciones, 3) fecha pasada u hora de hoy ya pasada, 4) día sin huecos marcados, 5) solape con **cualquier** cita no cancelada (online o presencial: la psicóloga es una sola persona). `hora_fin = inicio + duración`; el descanso solo separa inicios |
+| 29 | Una sesión solo cabe si termina antes o justo a la hora de salida | Con 09:00–12:00 y 50 min sin descanso: 09:00, 09:50, 10:40 (10:40 + 50 = 11:30). Es lo que ve la usuaria en la rejilla y lo que valida el servidor |
+| 30 | El modo vacaciones admite una **fecha de vuelta opcional** (corrección 5, a petición de la usuaria) y bloquea también las citas manuales | Con fecha (`ajustes.modo_vacaciones_hasta`), solo bloquea los días **anteriores** a la vuelta: se puede reservar hoy para el día de la vuelta en adelante, y el modo deja de aplicarse solo al llegar esa fecha. Sin fecha, se mantiene el comportamiento original de `CLAUDE.md` (parar todas las reservas hasta desactivarlo). Afecta igual a web y panel porque todo pasa por `DisponibilidadService::modoVacacionesBloquea()` |
+| 31 | Editar una cita **sin moverla** no revalida el hueco | Permite cambiar notas o estado de citas pasadas o de horas que ya no están en la rejilla. La API ofrece siempre la hora actual de la cita como «hora actual» |
+| 32 | `requiere_reconfiguracion` se activa cuando cambia duración, descanso o franja, y se quita al volver a guardar sin cambiar el ritmo o con «Mis huecos están bien» | Cumple el «avisar para volver a configurar» de `CLAUDE.md`. Además la rejilla se recalcula en vivo mientras se edita, y al guardar se descartan (y se informa) las horas que ya no encajan |
+| 33 | En la F4 el paciente se resuelve por teléfono al crear la cita, **sin renombrarlo nunca** (corrección 4) | `citas.paciente_id` es obligatorio, así que la F4 ya crea/reutiliza pacientes. Si el teléfono ya existe, la cita se añade a ese paciente tal cual: cambiarle el nombre desde una cita renombraba todas sus citas. El formulario avisa en vivo (`panel.api.pacientes.telefono`) y el mensaje final lo confirma. La edición de datos del paciente y el autocompletado siguen siendo de la F7 (`data-buscador-pacientes` preparado) |
+| 34 | Datos de prueba con un comando (`psicocms:datos-prueba`) | Resuelve la aparente contradicción entre `CLAUDE.md` («datos de prueba») y el plan («sin datos inventados»): se guardan en la BD, marcados con email `@demo.psicocms`, y se borran con `--borrar` sin tocar nada real. No se ha ejecutado |
+| 35 | Periodos de vacaciones que ya han terminado no se listan | Solo se muestran los actuales y futuros; los pasados siguen en la BD (no bloquean nada porque sus fechas ya pasaron) |
 
 ---
 
@@ -353,6 +388,127 @@ sin datos inventados), 22 secciones «En construcción» y la guía de component
 
 ---
 
+## FASE 4 — Inicio, disponibilidad y citas (completada y validada el 2026-09-22)
+
+**Inicio** (`panel/inicio/index.blade.php`): saludo con fecha, avisos (sin horarios, vacaciones en
+curso, email sin configurar), 4 estadísticas reales enlazadas (citas de hoy con pendientes, pacientes
+activos, artículos publicados con borradores, citas del mes), tabla «Citas de hoy» con estado vacío,
+botón grande «Nueva cita» y tarjeta «Disponibilidad semanal» con la franja online y presencial de cada día.
+
+**Disponibilidad** (`panel/disponibilidad/index.blade.php` + `disponibilidad.js`): pestañas Online y
+Presencial; tarjetas de duración (30/45/50/60 o libre), descanso (interruptor + minutos) y franja
+horaria; resumen en vivo («Tus citas online durarán 50 minutos y empezarán cada 60… Caben 11 citas al
+día»); rejilla de 7 días que se recalcula al cambiar el ritmo conservando lo que sigue encajando;
+clic, arrastre con ratón, fila/columna completa, copiar lunes, marcar todo, limpiar; contador; aviso
+si se cambia de pestaña sin guardar. Debajo, **modo vacaciones** (sin recargar, actualiza el aviso
+global) y **periodos de vacaciones** lado a lado (avisa de solapes y de citas ya agendadas dentro).
+
+**Citas** (`panel/citas/*` + `citas-formulario.js` + `citas-listado.js`):
+- Listado: segmentos Próximas / Pasadas / Todas, filtros (nombre o teléfono, desde, hasta, modalidad,
+  estado), 3 tarjetas (hoy, semana, pendientes), 15 por página, estado editable en la propia fila,
+  canceladas atenuadas, estados vacíos distintos según el caso.
+- Formulario (crear/editar): paciente (nombre, apellidos, teléfono, motivo), modalidad con su duración,
+  día (con los días que tienen horario), huecos como botones pedidos a la API (ocupados y pasados
+  desactivados), estado y notas internas.
+- Detalle: datos de la cita, botones de cambio de estado (cancelar pide confirmación), paciente con
+  Llamar/WhatsApp/Email y eliminar con confirmación.
+
+**Avisos globales** (`panel/parciales/avisos-globales.blade.php`, incluido en el layout): modo
+vacaciones activo y modalidades con huecos por revisar, en todas las páginas del panel.
+
+**Menú**: «Citas» y «Disponibilidad» salen de `MenuPanel::pendientes()`; «Nueva cita» del menú
+lateral y del inicio apuntan a `panel.citas.crear`.
+
+### Verificado en este estado
+
+- `php -l` limpio, `view:cache` compila, 16 rutas nuevas en `route:list`.
+- **Reglas del núcleo, 23/23 correctas** en una transacción deshecha (sin datos residuales): los dos
+  ejemplos de `CLAUDE.md` (online 50+10 → 09:00, 10:00, 11:00; presencial 50 → 09:00, 09:50, 10:40),
+  descarte de horas que no encajan, aviso de reconfiguración, solape entre modalidades, cita cancelada
+  que libera el hueco, edición de la propia cita, `CitaService` rechaza el solape, hora de fin sin el
+  descanso, mismo teléfono escrito distinto → mismo paciente, periodo de vacaciones y modo vacaciones.
+- Sin sesión, las rutas nuevas (incluida la API) → 302 al login.
+- Con sesión (cuenta, paciente y cita temporales, borrados después): inicio, disponibilidad (ambas
+  pestañas), listado con filtros, crear, crear precargado, ver y editar → 200; cita inexistente → 404;
+  API → JSON correcto (incluye la «hora actual» al editar); fecha inválida en la API → 422.
+- Formularios inválidos (cita, disponibilidad, periodo) muestran sus errores sin guardar nada.
+- Auditoría de `CLAUDE.md` limpia en todo lo nuevo.
+- **Estado real de la BD tras las comprobaciones:** 1 psicóloga, 0 pacientes, 0 citas, 0 periodos,
+  0 huecos marcados, modo vacaciones desactivado (la usuaria aún no ha configurado su disponibilidad).
+
+### Corrección 2 de la FASE 4 (2026-09-22): «no puedo poner la hora de la cita»
+
+**Diagnóstico:** la usuaria marcó martes y miércoles en la rejilla, pero en la BD seguían 0 huecos y la
+configuración no se había tocado desde la instalación, sin errores en el log. El guardado real funciona
+(reproducido con una cuenta temporal: *«Disponibilidad online guardada»*). Conclusión: el formulario
+**nunca llegó a enviarse**. Causa de diseño: el botón «Guardar» quedaba al final de una rejilla larga y
+salir de la página (menú, pestañas) perdía los cambios solo con un toast fácil de pasar por alto.
+
+**Corrección:**
+- Barra fija «Tienes cambios sin guardar» con **Guardar** y **Descartar**, visible desde el primer cambio.
+- Cualquier enlace que saque de la página con cambios pendientes abre un modal: *Guardar*,
+  *Salir sin guardar* o *Seguir editando* (sustituye al toast de las pestañas).
+- Formulario de cita: si el día no se puede reservar, el aviso ofrece un botón **«Ir al próximo día con
+  horario»** y el enlace **«Ir a Disponibilidad»**. La API devuelve ahora el campo `bloqueo_tipo`.
+
+### Corrección 3 de la FASE 4 (2026-09-22): «pulso Guardar y no pasa nada»
+
+**Causa:** el campo «Minutos de descanso» tenía `min="1" step="5"`. Para el navegador los valores
+válidos son 1, 6, 11…, así que el valor 10 lo hacía inválido y **bloqueaba el envío**. Como ese campo
+está oculto cuando el descanso está desactivado, el navegador no podía mostrar su aviso: el formulario
+simplemente no salía. Las pruebas anteriores enviaban los datos directamente y no pasaban por esa validación.
+
+**Corrección:** `step="1"` en duración y descanso, y `novalidate` en los formularios de disponibilidad,
+periodos de vacaciones y citas: valida siempre el servidor, con mensajes en español junto a cada campo.
+
+**Verificado en Chrome real** (sin interfaz, controlado por DevTools, cuenta temporal y datos restaurados
+después): 15/15 — entrar, marcar martes y miércoles, casilla suelta, barra visible, formulario válido,
+guardar desde la barra (27 huecos en BD), aviso al cambiar de pestaña, guardar desde la ventana,
+horas libres en Nueva cita, crear la cita, esa hora sale ocupada después y consola sin errores.
+
+### Corrección 4 de la FASE 4 (2026-09-22): horas en bloque y nombres que se sobrescribían
+
+1. **«Las horas salen 09:00, 09:50, 10:40…»** — No es un fallo: es la regla literal de `CLAUDE.md` para
+   50 min **sin descanso**, y la usuaria tenía el descanso desactivado en ambas modalidades. Para bloques
+   de hora en hora basta con activar 10 min de descanso (ejemplo online de `CLAUDE.md`). La regla no se
+   cambia. Mejora visual: cada hora se muestra como bloque «09:00 – 09:50» con su estado (libre, ocupado,
+   ya pasó, hora actual).
+2. **«Todas mis citas nuevas salen a nombre del último paciente»** — Fallo real. Las tres citas se
+   hicieron con el mismo teléfono (600000000), así que eran del mismo paciente (correcto según
+   `CLAUDE.md`), pero `CitaService` le **cambiaba el nombre** con cada cita. Ahora no se renombra nunca;
+   el formulario avisa al escribir un teléfono conocido y rellena el nombre si está vacío, y el mensaje
+   de guardado lo explica. Datos actuales de la usuaria sin tocar: paciente 14 «Angel Gonzalez» con 3 citas.
+
+**Verificado en Chrome real:** 7/7 — bloque «09:00 – 09:50», aviso con el nombre del paciente, nombre
+rellenado, mensaje final, paciente **no** renombrado, sin aviso con teléfono nuevo, consola sin errores.
+Cita de prueba borrada (24 citas antes y después).
+
+### Corrección 5 de la FASE 4 (2026-09-22): modo vacaciones con fecha de vuelta
+
+**Petición:** el modo vacaciones lo bloqueaba todo; la usuaria quiere que, estando de vacaciones y
+volviendo el lunes, se pueda reservar hoy mismo para el lunes o el martes.
+
+**Cambio (sin romper el uso original):**
+- La tarjeta «Modo vacaciones» pide ahora **«Vuelvo a atender el día (opcional)»**. Con fecha, solo se
+  bloquean los días anteriores; sin fecha, pausa total como antes. Se guarda sin recargar al activar,
+  desactivar o cambiar la fecha; el estado («Reservas pausadas hasta el martes 29 de septiembre») y el
+  aviso global se actualizan al momento. Al llegar la fecha de vuelta el modo deja de aplicarse solo.
+- La API de huecos devuelve `proximo_dia` (calculado por `proximoDiaReservable()`, mismas reglas que al
+  guardar). El botón del formulario de cita pasa a «Ir al próximo día con horas libres» y ya no puede
+  proponer un día que siga en vacaciones o esté completo (antes lo calculaba el navegador sin conocer
+  vacaciones ni citas). También aparece cuando todos los huecos del día están ocupados.
+
+**Verificado:** reglas del núcleo **31/31** en transacción deshecha (las 24 anteriores + 7 nuevas:
+bloquea antes de la vuelta, el día de la vuelta se puede reservar y crear cita, próximo día reservable
+= vuelta, sin fecha no hay próximo día, al llegar la fecha deja de aplicarse). **Chrome real 9/9**
+(campo visible, estado con fecha, aviso global, guardado en BD, día anterior bloqueado con explicación,
+botón al próximo día que lleva a la vuelta con horas libres, desactivar, consola sin errores).
+Estado restaurado: modo vacaciones desactivado y sin fecha. Pasada de regresión por todas las páginas: OK.
+
+**Validada por el usuario el 2026-09-22.**
+
+---
+
 ## Deuda conocida y avisos para fases siguientes
 
 1. ~~`redirectGuestsTo` pendiente~~ → **resuelto en la FASE 2**.
@@ -360,9 +516,14 @@ sin datos inventados), 22 secciones «En construcción» y la guía de component
    del panel debe extender `panel.layouts.app` para conservarlo.
 2. `publico/provisional.blade.php` sigue siendo un marcador temporal hasta la FASE 16
    (`panel/provisional.blade.php` ya se eliminó en la FASE 3).
-2b. **FASE 4**: el botón «Nueva cita» del menú lateral y del inicio apunta a `panel.citas.index`.
-   Cuando exista `panel.citas.crear`, cambiar ambos enlaces. La página de inicio actual es
-   provisional: la FASE 4 la sustituye por el resumen con estadísticas reales.
+2b. ~~«Nueva cita» e inicio provisional~~ → **resuelto en la FASE 4**.
+2d. **FASE 5**: el calendario debe usar `panel.api.disponibilidad` / `DisponibilidadService` para los
+   huecos y `panel.citas.crear?fecha=&hora=&modalidad=` (ya admite precarga) o el partial
+   `panel.citas._formulario` para crear citas; para mover citas, `CitaService::guardar()`.
+2e. **FASE 7**: el campo «Nombre» del formulario de cita lleva `data-buscador-pacientes` para el
+   autocompletado. La ficha del paciente enlazará desde el detalle de la cita.
+2f. **FASE 17**: la reserva pública debe usar `HuecoDisponible`, `DisponibilidadService::diasBloqueadosEnRango()`
+   y `CitaService` (o su misma transacción con bloqueo).
 2c. El modal de apariencia (`panel/parciales/modal-apariencia.blade.php`) solo informa; la FASE 14
    lo convierte en el selector real de claro/oscuro + color.
 3. `resources/views/themes/*/` solo contienen `theme.json`. Las plantillas Blade compartidas

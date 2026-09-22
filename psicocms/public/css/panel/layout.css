@@ -307,6 +307,20 @@
     padding: 3.2rem 3.2rem 6rem;
 }
 
+.avisos-globales > .aviso {
+    margin-bottom: 1.6rem;
+}
+
+.avisos-globales > .aviso + .aviso {
+    margin-top: 0;
+}
+
+.avisos-globales a {
+    color: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+}
+
 /* --- Barra superior ---------------------------------------------------------- */
 
 .barra-superior {

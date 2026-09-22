@@ -41,6 +41,7 @@
         @include('panel.parciales.barra-superior')
 
         <main class="panel__contenido" id="contenido" tabindex="-1">
+            @include('panel.parciales.avisos-globales')
             @yield('contenido')
         </main>
     </div>

@@ -2,8 +2,12 @@
 
 use App\Http\Controllers\Auth\AccesoController;
 use App\Http\Controllers\Instalacion\InstaladorController;
+use App\Http\Controllers\Panel\Api\DisponibilidadApiController;
+use App\Http\Controllers\Panel\CitaController;
+use App\Http\Controllers\Panel\DisponibilidadController;
 use App\Http\Controllers\Panel\GuiaComponentesController;
 use App\Http\Controllers\Panel\InicioController;
+use App\Http\Controllers\Panel\PeriodoVacacionesController;
 use App\Http\Controllers\Panel\SeccionPendienteController;
 use App\Support\MenuPanel;
 use Illuminate\Support\Facades\Route;
@@ -55,6 +59,28 @@ Route::middleware('instalado')->group(function () {
         if (app()->environment('local')) {
             Route::get('componentes', GuiaComponentesController::class)->name('componentes');
         }
+
+        // FASE 4 — Disponibilidad
+        Route::get('disponibilidad', [DisponibilidadController::class, 'index'])->name('disponibilidad');
+        Route::post('disponibilidad', [DisponibilidadController::class, 'guardar'])->name('disponibilidad.guardar');
+        Route::post('disponibilidad/confirmar-huecos', [DisponibilidadController::class, 'confirmarHuecos'])->name('disponibilidad.confirmar');
+        Route::post('disponibilidad/modo-vacaciones', [DisponibilidadController::class, 'modoVacaciones'])->name('disponibilidad.modo-vacaciones');
+        Route::post('disponibilidad/vacaciones', [PeriodoVacacionesController::class, 'guardar'])->name('disponibilidad.vacaciones.guardar');
+        Route::delete('disponibilidad/vacaciones/{periodo}', [PeriodoVacacionesController::class, 'eliminar'])
+            ->whereNumber('periodo')->name('disponibilidad.vacaciones.eliminar');
+
+        // FASE 4 — Citas
+        Route::get('citas', [CitaController::class, 'index'])->name('citas.index');
+        Route::get('citas/nueva', [CitaController::class, 'crear'])->name('citas.crear');
+        Route::post('citas', [CitaController::class, 'guardar'])->name('citas.guardar');
+        Route::get('citas/{cita}', [CitaController::class, 'ver'])->whereNumber('cita')->name('citas.ver');
+        Route::get('citas/{cita}/editar', [CitaController::class, 'editar'])->whereNumber('cita')->name('citas.editar');
+        Route::put('citas/{cita}', [CitaController::class, 'actualizar'])->whereNumber('cita')->name('citas.actualizar');
+        Route::patch('citas/{cita}/estado', [CitaController::class, 'cambiarEstado'])->whereNumber('cita')->name('citas.estado');
+        Route::delete('citas/{cita}', [CitaController::class, 'eliminar'])->whereNumber('cita')->name('citas.eliminar');
+
+        Route::get('api/disponibilidad', DisponibilidadApiController::class)->name('api.disponibilidad');
+        Route::get('api/pacientes/por-telefono', [CitaController::class, 'pacientePorTelefono'])->name('api.pacientes.telefono');
 
         // Secciones que se construyen en fases posteriores: cada fase sustituye la suya
         // por su ruta real con el mismo nombre (ver App\Support\MenuPanel::pendientes()).

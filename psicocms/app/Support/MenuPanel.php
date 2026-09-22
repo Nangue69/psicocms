@@ -95,11 +95,6 @@ class MenuPanel
     public static function pendientes(): array
     {
         return [
-            'citas' => [
-                'uri' => 'citas', 'ruta' => 'panel.citas.index',
-                'titulo' => 'Citas', 'icono' => 'fa-regular fa-calendar-check',
-                'descripcion' => 'Aquí verás todas tus citas en un listado con filtros, y podrás crear, cambiar o cancelar cualquiera de ellas.',
-            ],
             'calendario' => [
                 'uri' => 'citas/calendario', 'ruta' => 'panel.citas.calendario',
                 'titulo' => 'Calendario', 'icono' => 'fa-regular fa-calendar-days',
@@ -124,11 +119,6 @@ class MenuPanel
                 'uri' => 'blog/categorias', 'ruta' => 'panel.blog.categorias',
                 'titulo' => 'Categorías del blog', 'icono' => 'fa-solid fa-tags',
                 'descripcion' => 'Organiza tus artículos por temas: ansiedad, pareja, autoestima…',
-            ],
-            'disponibilidad' => [
-                'uri' => 'disponibilidad', 'ruta' => 'panel.disponibilidad',
-                'titulo' => 'Disponibilidad', 'icono' => 'fa-regular fa-clock',
-                'descripcion' => 'Marca los días y horas en los que atiendes, la duración de tus sesiones y tus vacaciones. Tu web solo ofrecerá esos huecos.',
             ],
             'faqs' => [
                 'uri' => 'preguntas-frecuentes', 'ruta' => 'panel.faqs',

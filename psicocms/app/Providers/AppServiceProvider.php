@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Services\AjustesService;
+use App\Services\DisponibilidadService;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\URL;
@@ -14,6 +15,7 @@ class AppServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->singleton(AjustesService::class);
+        $this->app->singleton(DisponibilidadService::class);
     }
 
     public function boot(): void

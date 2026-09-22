@@ -232,3 +232,105 @@ Si, podemos empezar a usar el Git
 **Resultado:** repositorio git creado en la raíz del proyecto (rama `master`), con `.gitignore` raíz y
 protección explícita de `storage/app/privado/`. Primer commit `6dd0fd2` con las fases 0 a 3. Se
 comprobó antes que no entran el `.env`, `vendor/`, la foto subida, el candado ni datos clínicos.
+
+---
+
+## Prompt 14 — 2026-09-22
+
+```
+primero explicame eso de .env. Que significado tiene?
+```
+
+**Resultado:** explicación de qué es el archivo `.env`, qué contiene en PsicoCMS y por qué no va al repositorio.
+
+---
+
+## Prompt 15 — 2026-09-22
+
+```
+Procede a hacer la FASE 4
+[mismo bloque de contexto, jerarquía de conflicto, reglas de ejecución, reglas SDD, control de
+consistencia, alcance y salida esperada que el Prompt 2]
+```
+
+**Resultado:** FASE 4 implementada: `DisponibilidadService` (núcleo único de huecos), inicio con
+estadísticas reales, disponibilidad por modalidad con rejilla en vivo y vacaciones, y gestión
+completa de citas con validación de solapes. 23/23 reglas verificadas sin dejar datos. Comando
+`psicocms:datos-prueba` para ver el panel con datos. Pendiente de validación. Detalle en `project-map.md`.
+
+---
+
+## Prompt 16 — 2026-09-22
+
+```
+He probado el modo : php artisan psicocms:datos-prueba y aparecen las citas en el panel. Se ve muy bien. Traté de hacer una cita maniual pero no encuentro la forma de poner la hora y me sale estos dos avisos: No tienes horario online los martes. Puedes añadirlo en Disponibilidad. / Elige uno de los huecos disponibles.. Supongo que todavia no hemos llegado a ese momento de hacer una cita o si hay?
+```
+
+**Resultado:** funciona según lo previsto: las horas salen de la disponibilidad, que aún no estaba configurada (0 huecos marcados). Se explicaron los pasos.
+
+---
+
+## Prompt 17 — 2026-09-22
+
+```
+No hay forma ee hacer una cita nueva. Marco las casillas de martes y miercoles completas en online y presencial y me salen los dos mensajes anteriores
+```
+
+**Diagnóstico:** los huecos marcados nunca se guardaron (0 en la BD, configuración intacta, sin errores); el
+guardado del servidor funciona. El botón Guardar quedaba abajo del todo y salir de la página perdía los cambios.
+
+**Corrección:** barra fija de cambios sin guardar, modal al salir sin guardar, y en el formulario de cita
+botón «Ir al próximo día con horario» + enlace a Disponibilidad.
+
+---
+
+## Prompt 18 — 2026-09-22
+
+```
+Se ve el nuevo cambio, pero cuando le doy a guardar sale el recuadro abajo diciendo: Tienes cambios sin guardar en tu disponibilidad online. Descartar Guardar. ahora bien, presiono guardar y el recuadro queda alli, fijo, sin cambio alguno. [...] Le doy a guardar y tampoco hace nada, solom desaparece y la pagina sigue igual. No se guarda nada
+```
+
+**Causa:** el navegador bloqueaba el envío en silencio: el campo oculto «Minutos de descanso» tenía
+`min="1" step="5"` y su valor 10 no era un múltiplo válido desde 1.
+
+**Corrección:** `step="1"` y `novalidate` en los formularios del panel (valida el servidor). Verificado con una
+prueba automática en Chrome real: 15/15 (marcar, guardar, aviso al salir, crear cita, hora ocupada).
+
+---
+
+## Prompt 19 — 2026-09-22
+
+```
+Tengo varios problemas, El primero: cuando pido la cita y me muestra el cuadro de horas disponibles no me muestra bloque de horas de 9:00 a 9:50, por ejemplo, si no en este formato: [09:00 hasta las 09:50 / 09:50 hasta las 10:40 / 10:40 hasta las 11:30 ...] Deberia sr en bloque de 50 min. desde el minuto :00 hasta el minuto :50.. Segundo: Hice la primera cita para el martes [...] a nombre de Yo Mismo, Otra para el miercoles a nombre de tu Tambien y otra para el jueves a nombre de Angel Gonzalez. El caso es que cada vexz que genero una cita nueva me cambia elo nombre al nuevo paciente, asi, en ver de tener tres pacientes diferentesw, tengo todas las citas nuevas a nomberede Angel Gonzalez que fue el ultimo
+```
+
+**Resultado:**
+1. Horas 09:00, 09:50…: comportamiento literal de `CLAUDE.md` para 50 min sin descanso (la usuaria lo tenía
+   desactivado). Se explica cómo activar 10 min de descanso para bloques de hora en hora. Las horas se
+   muestran ahora como bloque «09:00 – 09:50».
+2. Nombres sobrescritos: fallo real. Las tres citas usaban el mismo teléfono y el paciente se renombraba en
+   cada cita. Ahora nunca se renombra, el formulario avisa del titular del teléfono y rellena el nombre.
+   Verificado en Chrome real 7/7.
+
+---
+
+## Prompt 20 — 2026-09-22
+
+```
+En el modo vacaciones una vez activado, efectivamente bloquea el sistema de reservas. Pero la idea aqui es que no se blooqueara del to, sino que no se permita reservar en el periodo vacacional pero que si se pueda hacer reservas antes y despues de ese periodo sin que se bloquee totalmente, ya que, si yo hoy estoy de vacaciones y regreso el proximo lunes y alguien quiere reservar hoy para ese lunes o martes en que yo me stoy reincorporando lo pueda hacer. Eso hace que los pacientes puedan reservar para un periodo en que haya doisponibilidad aunque no sea posible la atencion. Trata de modificar sin romper nada de lo que ya esta funcionando correctamente
+```
+
+**Resultado:** el modo vacaciones admite una fecha de vuelta opcional: con fecha, solo bloquea los días
+anteriores y se puede reservar desde la vuelta (y se desactiva solo al llegar); sin fecha, pausa total como
+antes. El botón del formulario de cita propone el próximo día con horas libres calculado por el servidor.
+Verificado: reglas 31/31 y Chrome real 9/9, sin tocar los datos de la usuaria.
+
+---
+
+## Prompt 21 — 2026-09-22
+
+```
+Si, dale co ese commit
+```
+
+**Resultado:** FASE 4 marcada como validada y guardada en git.

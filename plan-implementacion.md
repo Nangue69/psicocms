@@ -296,7 +296,12 @@ Ver mi web  (abre en pestaña nueva)
 
 ---
 
-## FASE 4 — Inicio, disponibilidad y citas
+## FASE 4 — Inicio, disponibilidad y citas — ✅ COMPLETADA
+
+> **Datos de prueba:** `CLAUDE.md` pide que el inicio se vea «inicialmente con datos de prueba» y este
+> plan pide no inventar datos en el código. Se cumplen ambos con el comando
+> `php artisan psicocms:datos-prueba` (y `--borrar`): los datos viven en la BD y el inicio los lee
+> con consultas reales.
 
 La fase más grande. Se ejecuta en tres bloques.
 

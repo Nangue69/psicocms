@@ -1,0 +1,442 @@
+/* ==========================================================================
+   Citas: listado, formulario (crear/editar) y detalle
+   ========================================================================== */
+
+/* --- Listado ------------------------------------------------------------------ */
+
+.citas__estadisticas {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem;
+    margin-bottom: 2.4rem;
+}
+
+.citas__barra {
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+    padding: 2rem 2.4rem;
+    border-bottom: 0.1rem solid var(--panel-borde);
+}
+
+.segmentos {
+    display: inline-flex;
+    align-self: flex-start;
+    gap: 0.4rem;
+    padding: 0.4rem;
+    border-radius: var(--panel-radio);
+    background: var(--panel-superficie-hover);
+}
+
+.segmentos__opcion {
+    padding: 0.8rem 1.6rem;
+    border-radius: var(--panel-radio-pequeno);
+    color: var(--panel-texto-suave);
+    font-size: 1.4rem;
+    font-weight: 500;
+}
+
+.segmentos__opcion:hover {
+    color: var(--panel-texto);
+    text-decoration: none;
+}
+
+.segmentos__opcion--activa,
+.segmentos__opcion--activa:hover {
+    background: var(--panel-superficie);
+    color: var(--panel-primario);
+    box-shadow: var(--panel-sombra-suave);
+}
+
+.citas__fecha {
+    display: block;
+    color: var(--panel-texto);
+}
+
+.citas__fecha:hover {
+    text-decoration: none;
+}
+
+.citas__fecha:hover .citas__dia {
+    color: var(--panel-primario);
+}
+
+.citas__dia {
+    display: block;
+    font-weight: 600;
+}
+
+.citas__fila--cancelada td:not(:nth-child(4)):not(.tabla__celda-acciones) {
+    opacity: 0.5;
+}
+
+.citas__fila--cancelada .citas__dia {
+    text-decoration: line-through;
+}
+
+.selector-estado {
+    min-height: 3.4rem;
+    padding: 0.4rem 3.2rem 0.4rem 1.2rem;
+    border: 0.1rem solid transparent;
+    border-radius: 2rem;
+    background-color: var(--panel-superficie-hover);
+    background-image: linear-gradient(45deg, transparent 50%, currentColor 50%),
+        linear-gradient(135deg, currentColor 50%, transparent 50%);
+    background-position: calc(100% - 1.6rem) 55%, calc(100% - 1.15rem) 55%;
+    background-size: 0.45rem 0.45rem;
+    background-repeat: no-repeat;
+    color: var(--panel-texto-suave);
+    font-size: 1.3rem;
+    font-weight: 500;
+    appearance: none;
+    cursor: pointer;
+    transition: border-color var(--panel-transicion), opacity var(--panel-transicion);
+}
+
+.selector-estado:hover {
+    border-color: var(--panel-borde-fuerte);
+}
+
+.selector-estado:focus {
+    outline: none;
+    border-color: var(--panel-primario);
+    box-shadow: 0 0 0 0.3rem var(--panel-anillo-foco);
+}
+
+.selector-estado:disabled {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+.selector-estado--pendiente {
+    background-color: var(--panel-aviso-suave);
+    color: var(--panel-aviso);
+}
+
+.selector-estado--confirmada {
+    background-color: var(--panel-exito-suave);
+    color: var(--panel-exito);
+}
+
+.selector-estado--completada {
+    background-color: var(--panel-primario-suave);
+    color: var(--panel-primario);
+}
+
+.selector-estado--cancelada {
+    background-color: var(--panel-peligro-suave);
+    color: var(--panel-peligro);
+}
+
+/* --- Formulario ------------------------------------------------------------------ */
+
+.formulario-cita {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    max-width: 96rem;
+}
+
+.cuando {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 2rem 2.4rem;
+}
+
+.cuando__modalidad {
+    min-width: 0;
+    border: none;
+}
+
+.cuando__modalidad legend {
+    margin-bottom: 0.6rem;
+}
+
+.cuando__huecos {
+    grid-column: 1 / -1;
+}
+
+.cuando__fecha-texto {
+    margin-left: 0.6rem;
+    color: var(--panel-texto-suave);
+    font-weight: 400;
+}
+
+.opciones-modalidad {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.opcion-modalidad {
+    position: relative;
+    cursor: pointer;
+}
+
+.opcion-modalidad__entrada {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.opcion-modalidad__caja {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-height: 4.6rem;
+    padding: 1rem 1.4rem;
+    border: 0.1rem solid var(--panel-borde-fuerte);
+    border-radius: var(--panel-radio-pequeno);
+    font-weight: 500;
+    transition: border-color var(--panel-transicion), background-color var(--panel-transicion), color var(--panel-transicion);
+}
+
+.opcion-modalidad:hover .opcion-modalidad__caja {
+    border-color: var(--panel-primario);
+}
+
+.opcion-modalidad__entrada:checked + .opcion-modalidad__caja {
+    border-color: var(--panel-primario);
+    background: var(--panel-primario-suave);
+    color: var(--panel-primario);
+}
+
+.opcion-modalidad__entrada:focus-visible + .opcion-modalidad__caja {
+    box-shadow: 0 0 0 0.3rem var(--panel-anillo-foco);
+}
+
+.opcion-modalidad__duracion {
+    margin-left: auto;
+    color: var(--panel-texto-suave);
+    font-size: 1.25rem;
+    font-weight: 400;
+}
+
+.aviso-telefono {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+    align-self: end;
+    padding: 1rem 1.2rem;
+    border-radius: var(--panel-radio-pequeno);
+    background: var(--panel-info-suave);
+    color: var(--panel-info);
+    font-size: 1.35rem;
+}
+
+.aviso-telefono i {
+    margin-top: 0.3rem;
+}
+
+/* Huecos disponibles */
+
+.huecos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+    gap: 0.8rem;
+    margin-top: 0.8rem;
+}
+
+.huecos__cargando,
+.huecos__vacio {
+    grid-column: 1 / -1;
+    color: var(--panel-texto-suave);
+}
+
+.huecos .aviso {
+    grid-column: 1 / -1;
+}
+
+.huecos__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-top: 1rem;
+}
+
+.hueco {
+    position: relative;
+    cursor: pointer;
+}
+
+.hueco__entrada {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.hueco__caja {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0.9rem 0.6rem;
+    border: 0.1rem solid var(--panel-borde-fuerte);
+    border-radius: var(--panel-radio-pequeno);
+    background: var(--panel-superficie);
+    text-align: center;
+    transition: border-color var(--panel-transicion), background-color var(--panel-transicion), color var(--panel-transicion);
+}
+
+.hueco__hora {
+    font-size: 1.6rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.hueco__detalle {
+    color: var(--panel-texto-suave);
+    font-size: 1.2rem;
+}
+
+.hueco:hover .hueco__caja {
+    border-color: var(--panel-primario);
+}
+
+.hueco__entrada:checked + .hueco__caja {
+    border-color: var(--panel-primario);
+    background: var(--panel-primario);
+    color: var(--panel-primario-texto);
+}
+
+.hueco__entrada:checked + .hueco__caja .hueco__detalle {
+    color: var(--panel-primario-texto);
+    opacity: 0.85;
+}
+
+.hueco__entrada:focus-visible + .hueco__caja {
+    box-shadow: 0 0 0 0.3rem var(--panel-anillo-foco);
+}
+
+.hueco--ocupado {
+    cursor: not-allowed;
+}
+
+.hueco--ocupado .hueco__caja,
+.hueco--ocupado:hover .hueco__caja {
+    border-style: dashed;
+    border-color: var(--panel-borde);
+    background: var(--panel-superficie-hover);
+    color: var(--panel-texto-tenue);
+}
+
+.hueco--ocupado .hueco__hora {
+    text-decoration: line-through;
+}
+
+/* --- Detalle ------------------------------------------------------------------------ */
+
+.cita-detalle {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 34rem;
+    align-items: start;
+    gap: 2.4rem;
+}
+
+.cita-detalle__lateral {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.datos {
+    display: flex;
+    flex-direction: column;
+}
+
+.datos__fila {
+    display: grid;
+    grid-template-columns: 16rem minmax(0, 1fr);
+    gap: 1.6rem;
+    padding: 1.2rem 0;
+    border-bottom: 0.1rem solid var(--panel-borde);
+}
+
+.datos__fila:first-child {
+    padding-top: 0;
+}
+
+.datos__fila:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.datos dt {
+    color: var(--panel-texto-suave);
+}
+
+.datos__texto {
+    white-space: pre-line;
+}
+
+.cita-detalle__estados {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+}
+
+.cita-detalle__etiqueta {
+    margin-right: 0.4rem;
+    color: var(--panel-texto-suave);
+    font-size: 1.35rem;
+}
+
+.paciente-mini {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+}
+
+.paciente-mini .avatar {
+    width: 4.8rem;
+    height: 4.8rem;
+    background: var(--panel-primario-suave);
+    color: var(--panel-primario);
+    font-size: 1.6rem;
+}
+
+.paciente-mini__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-top: 1.6rem;
+}
+
+/* --- Responsive ------------------------------------------------------------------------ */
+
+@media (max-width: 1200px) {
+    .cita-detalle {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .citas__estadisticas {
+        grid-template-columns: 1fr;
+        gap: 1.2rem;
+    }
+
+    .citas__barra {
+        padding: 1.6rem;
+    }
+
+    .segmentos {
+        align-self: stretch;
+    }
+
+    .segmentos__opcion {
+        flex: 1;
+        text-align: center;
+    }
+
+    .cuando {
+        grid-template-columns: 1fr;
+    }
+
+    .datos__fila {
+        grid-template-columns: 1fr;
+        gap: 0.2rem;
+    }
+}

@@ -8,46 +8,131 @@
 
 @php
     $hoy = \Illuminate\Support\Str::ucfirst(now()->translatedFormat('l, j \d\e F \d\e Y'));
-    $accesos = [
-        ['texto' => 'Nueva cita', 'detalle' => 'Apunta una cita por teléfono o en persona', 'icono' => 'fa-solid fa-calendar-plus', 'ruta' => 'panel.citas.index', 'color' => 'primario'],
-        ['texto' => 'Calendario', 'detalle' => 'Tu agenda del mes, la semana o el día', 'icono' => 'fa-regular fa-calendar-days', 'ruta' => 'panel.citas.calendario', 'color' => 'salvia'],
-        ['texto' => 'Pacientes', 'detalle' => 'Fichas, datos de contacto e historias', 'icono' => 'fa-solid fa-user-group', 'ruta' => 'panel.pacientes.index', 'color' => 'lavanda'],
-        ['texto' => 'Disponibilidad', 'detalle' => 'Tus horarios y tus vacaciones', 'icono' => 'fa-regular fa-clock', 'ruta' => 'panel.disponibilidad', 'color' => 'aviso'],
-        ['texto' => 'Escribir en el blog', 'detalle' => 'Publica un artículo en tu web', 'icono' => 'fa-solid fa-pen-nib', 'ruta' => 'panel.blog.articulos', 'color' => 'salvia'],
-        ['texto' => 'Información de tu web', 'detalle' => 'Contacto, presentación y precios', 'icono' => 'fa-solid fa-globe', 'ruta' => 'panel.web.informacion', 'color' => 'primario'],
-    ];
 @endphp
 
 @section('contenido')
-    <x-panel.cabecera-pagina :titulo="'¡Hola, '.auth()->user()->nombre.'!'" :subtitulo="$hoy">
-        <x-slot:acciones>
-            <x-panel.boton variante="fantasma" :href="route('publico.inicio')" icono="fa-solid fa-arrow-up-right-from-square"
-                           target="_blank" rel="noopener">Ver mi web</x-panel.boton>
-            <x-panel.boton :href="route('panel.citas.index')" icono="fa-solid fa-plus">Nueva cita</x-panel.boton>
-        </x-slot:acciones>
-    </x-panel.cabecera-pagina>
+    <x-panel.cabecera-pagina :titulo="'¡Hola, '.auth()->user()->nombre.'!'"
+        :subtitulo="$hoy.'. Aquí tienes el resumen de tu consulta.'" />
 
-    <x-panel.aviso tipo="info" titulo="Tu panel ya está listo" descartable class="inicio__bienvenida">
-        Desde el menú de la izquierda llegas a todo. Muy pronto verás aquí un resumen con tus citas de hoy
-        y los datos más importantes de tu consulta.
-    </x-panel.aviso>
+    @if ($avisos['sin_horarios'] || $avisos['periodo_en_curso'] || $avisos['email_sin_configurar'])
+        <div class="inicio__avisos">
+            @if ($avisos['sin_horarios'])
+                <x-panel.aviso tipo="atencion" titulo="Aún no has marcado tus horarios">
+                    Hasta que lo hagas, nadie podrá reservar cita desde tu web.
+                    <a href="{{ route('panel.disponibilidad') }}">Configurar mi disponibilidad</a>
+                </x-panel.aviso>
+            @endif
 
-    <section class="inicio__bloque" aria-labelledby="titulo-accesos">
-        <h2 class="inicio__titulo-bloque" id="titulo-accesos">Accesos rápidos</h2>
+            @if ($avisos['periodo_en_curso'])
+                <x-panel.aviso tipo="info" icono="fa-solid fa-umbrella-beach" titulo="Estás de vacaciones">
+                    Hasta el {{ $avisos['periodo_en_curso']->fecha_fin->translatedFormat('j \d\e F') }} no se aceptan reservas.
+                    <a href="{{ route('panel.disponibilidad') }}">Ver mis vacaciones</a>
+                </x-panel.aviso>
+            @endif
 
-        <ul class="accesos">
-            @foreach ($accesos as $acceso)
-                <li>
-                    <a class="acceso acceso--{{ $acceso['color'] }}" href="{{ route($acceso['ruta']) }}">
-                        <span class="acceso__icono"><i class="{{ $acceso['icono'] }}" aria-hidden="true"></i></span>
-                        <span class="acceso__textos">
-                            <span class="acceso__titulo">{{ $acceso['texto'] }}</span>
-                            <span class="acceso__detalle">{{ $acceso['detalle'] }}</span>
-                        </span>
-                        <i class="acceso__flecha fa-solid fa-arrow-right" aria-hidden="true"></i>
-                    </a>
-                </li>
-            @endforeach
-        </ul>
-    </section>
+            @if ($avisos['email_sin_configurar'])
+                <x-panel.aviso tipo="info" icono="fa-regular fa-envelope" descartable>
+                    Configura tu email para recibir un aviso cada vez que alguien reserve una cita.
+                    <a href="{{ route('panel.config.email') }}">Configurar el email</a>
+                </x-panel.aviso>
+            @endif
+        </div>
+    @endif
+
+    <div class="inicio__estadisticas">
+        <x-panel.tarjeta-estadistica etiqueta="Citas de hoy" :valor="$estadisticas['citas_hoy']"
+            icono="fa-regular fa-calendar-check" :href="route('panel.citas.index')"
+            :detalle="$estadisticas['pendientes'] ? $estadisticas['pendientes'].' pendientes de confirmar' : null" />
+        <x-panel.tarjeta-estadistica etiqueta="Pacientes activos" :valor="$estadisticas['pacientes_activos']"
+            icono="fa-solid fa-user-group" color="salvia" :href="route('panel.pacientes.index')" />
+        <x-panel.tarjeta-estadistica etiqueta="Artículos publicados" :valor="$estadisticas['articulos']"
+            icono="fa-regular fa-newspaper" color="lavanda" :href="route('panel.blog.articulos')"
+            :detalle="$estadisticas['borradores'] ? $estadisticas['borradores'].' en borrador' : null" />
+        <x-panel.tarjeta-estadistica etiqueta="Citas este mes" :valor="$estadisticas['citas_mes']"
+            icono="fa-solid fa-chart-simple" color="aviso" :href="route('panel.citas.index', ['cuando' => 'todas', 'desde' => today()->startOfMonth()->toDateString(), 'hasta' => today()->endOfMonth()->toDateString()])" />
+    </div>
+
+    <div class="inicio__rejilla">
+        <x-panel.tarjeta titulo="Citas de hoy" icono="fa-regular fa-clock" sin-relleno class="inicio__citas">
+            <x-slot:acciones>
+                <x-panel.boton variante="texto" :href="route('panel.citas.index')">Ver todas</x-panel.boton>
+            </x-slot:acciones>
+
+            @if ($citasHoy->isEmpty())
+                <x-panel.estado-vacio icono="fa-regular fa-calendar" titulo="Hoy no tienes citas"
+                    texto="Disfruta del día. Si necesitas apuntar una cita, puedes hacerlo ahora.">
+                    <x-panel.boton :href="route('panel.citas.crear')" icono="fa-solid fa-plus">Nueva cita</x-panel.boton>
+                </x-panel.estado-vacio>
+            @else
+                <x-panel.tabla descripcion="Citas de hoy">
+                    <x-slot:cabecera>
+                        <th scope="col">Hora</th>
+                        <th scope="col">Paciente</th>
+                        <th scope="col">Tipo</th>
+                        <th scope="col">Estado</th>
+                        <th scope="col" class="tabla__celda-acciones"><span class="solo-lectores">Acciones</span></th>
+                    </x-slot:cabecera>
+
+                    @foreach ($citasHoy as $cita)
+                        <tr @class(['inicio__cita-pasada' => $cita->fin <= now()->format('H:i')])>
+                            <td>
+                                <strong>{{ $cita->inicio }}</strong>
+                                <span class="tabla__secundario">hasta {{ $cita->fin }}</span>
+                            </td>
+                            <td>
+                                <span class="tabla__persona">
+                                    <span class="avatar">{{ $cita->paciente?->iniciales }}</span>
+                                    {{ $cita->paciente?->nombre_completo }}
+                                </span>
+                            </td>
+                            <td><x-panel.badge-modalidad :modalidad="$cita->modalidad" /></td>
+                            <td><x-panel.badge-estado :estado="$cita->estado" /></td>
+                            <td class="tabla__celda-acciones">
+                                <x-panel.boton variante="texto" solo-icono icono="fa-solid fa-chevron-right"
+                                    :href="route('panel.citas.ver', $cita)" aria-label="Ver la cita de {{ $cita->paciente?->nombre_completo }}" />
+                            </td>
+                        </tr>
+                    @endforeach
+                </x-panel.tabla>
+            @endif
+        </x-panel.tarjeta>
+
+        <div class="inicio__lateral">
+            <x-panel.boton :href="route('panel.citas.crear')" icono="fa-solid fa-plus" tamano="grande" bloque>
+                Nueva cita
+            </x-panel.boton>
+
+            <x-panel.tarjeta titulo="Disponibilidad semanal" icono="fa-regular fa-calendar-days">
+                <x-slot:acciones>
+                    <x-panel.boton variante="texto" solo-icono icono="fa-solid fa-pen" :href="route('panel.disponibilidad')"
+                        aria-label="Editar mi disponibilidad" title="Editar mi disponibilidad" />
+                </x-slot:acciones>
+
+                <ul class="semana">
+                    @foreach ($resumenSemanal as $dia)
+                        <li class="semana__dia">
+                            <span class="semana__nombre">{{ $dia['dia'] }}</span>
+                            <span class="semana__franjas">
+                                @if (! $dia['online'] && ! $dia['presencial'])
+                                    <span class="semana__libre">No disponible</span>
+                                @endif
+                                @if ($dia['online'])
+                                    <span class="semana__franja semana__franja--online" title="Online">
+                                        <i class="fa-solid fa-video" aria-hidden="true"></i>
+                                        <span class="solo-lectores">Online:</span> {{ $dia['online'] }}
+                                    </span>
+                                @endif
+                                @if ($dia['presencial'])
+                                    <span class="semana__franja semana__franja--presencial" title="Presencial">
+                                        <i class="fa-solid fa-couch" aria-hidden="true"></i>
+                                        <span class="solo-lectores">Presencial:</span> {{ $dia['presencial'] }}
+                                    </span>
+                                @endif
+                            </span>
+                        </li>
+                    @endforeach
+                </ul>
+            </x-panel.tarjeta>
+        </div>
+    </div>
 @endsection

@@ -3,7 +3,7 @@
 Estado de cada subtarea del `plan-implementacion.md`.
 Leyenda: `[ ]` pendiente · `[~]` en curso · `[x]` completada · `[!]` bloqueada
 
-**Fases completadas: 0, 1, 2 y 3. Siguiente: FASE 4.**
+**Fases completadas: 0, 1, 2, 3 y 4. Siguiente: FASE 5.**
 
 ---
 
@@ -90,33 +90,51 @@ Leyenda: `[ ]` pendiente · `[~]` en curso · `[x]` completada · `[!]` bloquead
 - [x] Auditoría: sin `innerHTML`, `var`, `alert/confirm/prompt`, estilos en línea ni colores fuera de `variables.css`
 - [x] Verificación visual y responsive — **validada por el usuario el 2026-09-22**, sin correcciones
 
-## FASE 4 — Inicio, disponibilidad y citas
+## FASE 4 — Inicio, disponibilidad y citas ✅
+
+### Núcleo compartido
+- [x] `DisponibilidadService` completo (paso, rejilla, huecos del día, motivo de no disponibilidad, días bloqueados en rango, resumen semanal, guardado transaccional)
+- [x] Regla `HuecoDisponible` (reutilizable en F17)
+- [x] `CitaService`: guardado con revalidación dentro de transacción + bloqueo, resolución de paciente por teléfono
+- [x] Modelo `Cita` con estados, modalidades y etiquetas; componentes `badge-estado` y `badge-modalidad`
+- [x] Avisos globales persistentes en todo el panel (modo vacaciones, huecos por revisar)
+- [x] Comando `php artisan psicocms:datos-prueba` (y `--borrar`) para ver el panel con datos de prueba
 
 ### 4.A Inicio
-- [ ] Tarjetas de estadística con datos reales
-- [ ] Panel "Próximas citas de hoy"
-- [ ] Tarjeta "Disponibilidad semanal"
-- [ ] Zona de avisos globales
+- [x] Tarjetas de estadística con datos reales (citas de hoy, pacientes activos, artículos, citas del mes)
+- [x] Panel "Citas de hoy" con estado vacío
+- [x] Tarjeta "Disponibilidad semanal" con franjas online/presencial y lápiz a la configuración
+- [x] Zona de avisos (sin horarios, vacaciones en curso, email sin configurar)
+- [x] Botón «Nueva cita» → `panel.citas.crear` (deuda 2b resuelta, también en el menú lateral)
 
 ### 4.B Disponibilidad
-- [ ] `DisponibilidadService` completo
-- [ ] Regla `HuecoDisponible`
-- [ ] Pestañas Online / Presencial
-- [ ] Duración de sesión y descanso entre sesiones
-- [ ] Franja horaria de entrada y salida
-- [ ] Rejilla semanal clicable (JS)
-- [ ] Guardado transaccional de config + slots
-- [ ] Modo vacaciones (toggle)
-- [ ] Periodos de vacaciones (CRUD)
-- [ ] Aviso de reconfiguración pendiente
+- [x] Pestañas Online / Presencial
+- [x] Duración de sesión (accesos rápidos 30/45/50/60 + campo libre)
+- [x] Descanso entre sesiones (interruptor + minutos)
+- [x] Franja horaria de entrada y salida máxima
+- [x] Rejilla semanal clicable, arrastrar con ratón, filas/columnas completas, copiar lunes, marcar todo, limpiar
+- [x] Rejilla y resumen recalculados en vivo al cambiar el ritmo, con aviso
+- [x] Guardado transaccional de config + slots (descarta horas que no encajan)
+- [x] Aviso de reconfiguración pendiente + botón «Mis huecos están bien»
+- [x] Modo vacaciones (interruptor sin recargar)
+- [x] Periodos de vacaciones (añadir, listar, borrar con confirmación, aviso de solapes y de citas afectadas)
+- [x] Paneles de modo vacaciones y periodos uno al lado del otro
 
 ### 4.C Citas
-- [ ] Listado paginado con filtros en GET
-- [ ] Formulario de cita (partial reutilizable)
-- [ ] Endpoint `api/disponibilidad`
-- [ ] Validación de solapamiento en servidor
-- [ ] Cambio rápido de estado (AJAX)
-- [ ] Borrado con confirmación (soft delete)
+- [x] Listado paginado (15) con Próximas/Pasadas/Todas y filtros en GET (texto, fechas, modalidad, estado)
+- [x] Tarjetas: hoy, esta semana, pendientes de confirmar
+- [x] Formulario de cita (partial reutilizable) para crear y editar
+- [x] Endpoint `api/disponibilidad` (huecos del día en JSON)
+- [x] Validación de solapamiento en servidor (formulario y petición directa)
+- [x] Cambio rápido de estado desde el listado (AJAX + toast) y desde el detalle
+- [x] Página de detalle con datos del paciente y enlaces para llamar/WhatsApp
+- [x] Borrado con confirmación (soft delete)
+- [x] Verificación automática de las reglas: 23/23 (transacción deshecha, sin datos residuales)
+- [x] Corrección 2: barra fija de cambios sin guardar, modal al salir sin guardar, botón «Ir al próximo día con horario» y enlace a Disponibilidad en el formulario de cita
+- [x] Corrección 3: el navegador bloqueaba el guardado en silencio (`step="5"` con `min="1"` en un campo oculto); `step="1"` + `novalidate`. Verificado en Chrome real 15/15
+- [x] Corrección 4: horas mostradas como bloque «09:00 – 09:50»; el paciente existente nunca se renombra desde una cita; aviso en vivo del titular del teléfono. Verificado en Chrome real 7/7
+- [x] Corrección 5: modo vacaciones con fecha de vuelta opcional (solo bloquea hasta la vuelta; sin fecha, pausa total) y «próximo día con horas libres» calculado por el servidor. Reglas 31/31, Chrome real 9/9
+- [x] Validación manual del usuario — **validada el 2026-09-22**
 
 ## FASE 5 — Calendario
 

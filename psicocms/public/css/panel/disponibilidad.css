@@ -1,0 +1,440 @@
+/* ==========================================================================
+   Disponibilidad: ritmo de sesiones, rejilla semanal y vacaciones
+   ========================================================================== */
+
+.disponibilidad__aviso {
+    margin-bottom: 2rem;
+}
+
+.disponibilidad__confirmar {
+    margin-top: 1.2rem;
+}
+
+/* --- Pestanas Online / Presencial --------------------------------------------- */
+
+.pestanas {
+    display: inline-flex;
+    gap: 0.4rem;
+    margin-bottom: 2.4rem;
+    padding: 0.4rem;
+    border: 0.1rem solid var(--panel-borde);
+    border-radius: var(--panel-radio);
+    background: var(--panel-superficie);
+}
+
+.pestanas__enlace {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 1rem 2rem;
+    border-radius: var(--panel-radio-pequeno);
+    color: var(--panel-texto-suave);
+    font-weight: 500;
+    transition: background-color var(--panel-transicion), color var(--panel-transicion);
+}
+
+.pestanas__enlace:hover {
+    background: var(--panel-superficie-hover);
+    color: var(--panel-texto);
+    text-decoration: none;
+}
+
+.pestanas__enlace--activa,
+.pestanas__enlace--activa:hover {
+    background: var(--panel-primario);
+    color: var(--panel-primario-texto);
+}
+
+.pestanas__punto {
+    width: 0.8rem;
+    height: 0.8rem;
+    border-radius: 50%;
+    background: var(--panel-aviso);
+}
+
+/* --- Ajustes del ritmo ----------------------------------------------------------- */
+
+.disponibilidad {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.disponibilidad__ajustes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem;
+}
+
+.disponibilidad__ajustes .tarjeta {
+    height: 100%;
+}
+
+.duracion {
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+}
+
+.duracion__rapidas {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.8rem;
+}
+
+.duracion__rapida {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1rem 0.4rem;
+    border: 0.1rem solid var(--panel-borde-fuerte);
+    border-radius: var(--panel-radio-pequeno);
+    background: var(--panel-superficie);
+    color: var(--panel-texto-suave);
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05rem;
+    transition: border-color var(--panel-transicion), background-color var(--panel-transicion), color var(--panel-transicion);
+}
+
+.duracion__rapida:hover {
+    border-color: var(--panel-primario);
+    color: var(--panel-primario);
+}
+
+.duracion__rapida--activa,
+.duracion__rapida--activa:hover {
+    border-color: var(--panel-primario);
+    background: var(--panel-primario);
+    color: var(--panel-primario-texto);
+}
+
+.duracion__numero {
+    font-size: 2rem;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.descanso,
+.franja {
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+}
+
+.disponibilidad__resumen {
+    margin: 0;
+}
+
+/* --- Rejilla semanal ---------------------------------------------------------------- */
+
+.disponibilidad__contador {
+    color: var(--panel-texto-suave);
+    font-size: 1.35rem;
+    white-space: nowrap;
+}
+
+.rejilla-herramientas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-bottom: 1.6rem;
+}
+
+.rejilla-contenedor {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.rejilla {
+    width: 100%;
+    min-width: 56rem;
+    border-collapse: separate;
+    border-spacing: 0.4rem;
+    user-select: none;
+}
+
+.rejilla th {
+    font-weight: 500;
+}
+
+.rejilla thead th {
+    padding-bottom: 0.4rem;
+}
+
+.rejilla__esquina {
+    width: 7.2rem;
+}
+
+.rejilla__dia,
+.rejilla__hora {
+    width: 100%;
+    padding: 0.6rem 0.4rem;
+    border: none;
+    border-radius: var(--panel-radio-pequeno);
+    background: transparent;
+    color: var(--panel-texto-suave);
+    font-size: 1.35rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    transition: background-color var(--panel-transicion), color var(--panel-transicion);
+}
+
+.rejilla__dia:hover,
+.rejilla__hora:hover {
+    background: var(--panel-primario-suave);
+    color: var(--panel-primario);
+}
+
+.rejilla__dia-largo {
+    display: none;
+}
+
+.rejilla tbody th {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: var(--panel-superficie);
+}
+
+.celda {
+    position: relative;
+    display: block;
+    height: 4rem;
+    cursor: pointer;
+}
+
+.celda__entrada {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.celda__marca {
+    display: grid;
+    place-items: center;
+    height: 100%;
+    border: 0.1rem solid var(--panel-borde);
+    border-radius: var(--panel-radio-pequeno);
+    background: var(--panel-superficie-alterna);
+    color: transparent;
+    font-size: 1.3rem;
+    transition: background-color 0.12s, border-color 0.12s, color 0.12s;
+}
+
+.celda:hover .celda__marca {
+    border-color: var(--panel-primario);
+}
+
+.celda__entrada:checked + .celda__marca {
+    border-color: var(--panel-primario);
+    background: var(--panel-primario);
+    color: var(--panel-primario-texto);
+}
+
+.celda__entrada:focus-visible + .celda__marca {
+    box-shadow: 0 0 0 0.3rem var(--panel-anillo-foco);
+}
+
+.rejilla__vacia {
+    padding: 3.2rem 1.6rem;
+    color: var(--panel-texto-suave);
+    text-align: center;
+}
+
+.disponibilidad__pie {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.2rem;
+}
+
+.disponibilidad__pista {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    color: var(--panel-texto-suave);
+    font-size: 1.35rem;
+}
+
+.boton--atencion {
+    animation: disponibilidad-latido 1.6s ease-in-out infinite;
+}
+
+@keyframes disponibilidad-latido {
+    50% {
+        box-shadow: 0 0 0 0.6rem var(--panel-anillo-foco);
+    }
+}
+
+/* --- Barra fija de cambios sin guardar ------------------------------------------------ */
+
+.barra-guardar {
+    position: sticky;
+    bottom: 1.6rem;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.2rem;
+    padding: 1.2rem 1.6rem 1.2rem 2rem;
+    border: 0.1rem solid var(--panel-aviso);
+    border-radius: var(--panel-radio-grande);
+    background: var(--panel-aviso-suave);
+    color: var(--panel-aviso);
+    box-shadow: var(--panel-sombra-alta);
+    animation: barra-guardar-entrar 0.25s ease-out;
+}
+
+.barra-guardar__texto {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-weight: 500;
+}
+
+.barra-guardar__acciones {
+    display: flex;
+    gap: 0.8rem;
+}
+
+@keyframes barra-guardar-entrar {
+    from {
+        opacity: 0;
+        transform: translateY(1rem);
+    }
+}
+
+/* --- Vacaciones (dos paneles lado a lado) ------------------------------------------- */
+
+.vacaciones {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    align-items: start;
+    gap: 2rem;
+    margin-top: 2.8rem;
+}
+
+.modo-vacaciones {
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+}
+
+.vacaciones__estado {
+    margin-top: 1.6rem;
+}
+
+.vacaciones__guardar {
+    margin-top: 1.2rem;
+}
+
+.periodo-nuevo {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.4rem;
+    padding-bottom: 2rem;
+    border-bottom: 0.1rem solid var(--panel-borde);
+}
+
+.periodo-nuevo > .campo {
+    width: 100%;
+}
+
+.periodo-nuevo__fechas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.4rem;
+    width: 100%;
+}
+
+.periodos {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    margin-top: 2rem;
+}
+
+.periodo {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    padding: 1.2rem 1.4rem;
+    border: 0.1rem solid var(--panel-borde);
+    border-radius: var(--panel-radio);
+    background: var(--panel-superficie-alterna);
+}
+
+.periodo__icono {
+    display: grid;
+    place-items: center;
+    width: 4rem;
+    height: 4rem;
+    flex-shrink: 0;
+    border-radius: 1rem;
+    background: var(--panel-aviso-suave);
+    color: var(--panel-aviso);
+}
+
+.periodo__textos {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.periodo__fechas {
+    font-weight: 500;
+}
+
+.periodo__detalle {
+    color: var(--panel-texto-suave);
+    font-size: 1.3rem;
+}
+
+/* --- Responsive -------------------------------------------------------------------------- */
+
+@media (min-width: 1400px) {
+    .rejilla__dia-largo {
+        display: inline;
+    }
+
+    .rejilla__dia-corto {
+        display: none;
+    }
+}
+
+@media (max-width: 1200px) {
+    .disponibilidad__ajustes {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .vacaciones {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .disponibilidad__ajustes,
+    .periodo-nuevo__fechas {
+        grid-template-columns: 1fr;
+    }
+
+    .pestanas {
+        display: flex;
+    }
+
+    .pestanas__enlace {
+        flex: 1;
+        justify-content: center;
+    }
+
+    .disponibilidad__pie .boton {
+        width: 100%;
+    }
+}
