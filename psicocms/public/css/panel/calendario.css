@@ -1,0 +1,721 @@
+/* ==========================================================================
+   Calendario de citas (FullCalendar 6 adaptado al panel) y agenda del dia
+   ========================================================================== */
+
+.calendario__aviso {
+    margin-bottom: 2rem;
+}
+
+.calendario {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 34rem;
+    align-items: start;
+    gap: 2.4rem;
+}
+
+.calendario__principal {
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+    min-width: 0;
+}
+
+/* --- Barra: titulo, navegacion y vistas --------------------------------------- */
+
+.calendario__barra {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.2rem 2rem;
+}
+
+.calendario__titulo {
+    min-width: 22rem;
+    font-size: 2.8rem;
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.calendario__navegacion {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.4rem;
+    border: 0.1rem solid var(--panel-borde);
+    border-radius: 99rem;
+    background: var(--panel-superficie);
+    box-shadow: var(--panel-sombra-suave);
+}
+
+.calendario__flecha,
+.calendario__hoy {
+    border: 0;
+    border-radius: 99rem;
+    background: transparent;
+    color: var(--panel-texto-suave);
+    transition: background-color var(--panel-transicion), color var(--panel-transicion);
+}
+
+.calendario__flecha {
+    display: grid;
+    place-items: center;
+    width: 3.6rem;
+    height: 3.6rem;
+}
+
+.calendario__hoy {
+    padding: 0.8rem 1.8rem;
+    color: var(--panel-texto);
+    font-weight: 500;
+}
+
+.calendario__flecha:hover,
+.calendario__hoy:hover {
+    background: var(--panel-primario-suave);
+    color: var(--panel-primario);
+}
+
+.calendario__vistas {
+    margin-left: auto;
+}
+
+.calendario__vista {
+    border: 0;
+    background: transparent;
+}
+
+.calendario__vista.segmentos__opcion--activa {
+    background: var(--panel-superficie);
+}
+
+/* --- Lienzo ----------------------------------------------------------------------- */
+
+.calendario__lienzo {
+    position: relative;
+    padding: 0.8rem;
+    border: 0.1rem solid var(--panel-borde);
+    border-radius: var(--panel-radio-grande);
+    background: var(--panel-superficie);
+    box-shadow: var(--panel-sombra-suave);
+}
+
+.calendario__cargando {
+    position: absolute;
+    top: 1.2rem;
+    right: 1.2rem;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.6rem 1.2rem;
+    border-radius: 99rem;
+    background: var(--panel-primario-suave);
+    color: var(--panel-primario);
+    font-size: 1.25rem;
+    font-weight: 500;
+}
+
+.calendario__lienzo .fc {
+    --fc-border-color: var(--panel-borde);
+    --fc-page-bg-color: var(--panel-superficie);
+    --fc-neutral-bg-color: var(--panel-superficie-alterna);
+    --fc-neutral-text-color: var(--panel-texto-suave);
+    --fc-today-bg-color: transparent;
+    --fc-now-indicator-color: var(--panel-peligro);
+    --fc-non-business-color: var(--panel-calendario-fuera);
+    --fc-highlight-color: var(--panel-primario-suave);
+    --fc-more-link-bg-color: transparent;
+    --fc-more-link-text-color: var(--panel-primario);
+    --fc-event-selected-overlay-color: transparent;
+    font-size: 1.3rem;
+}
+
+.calendario__lienzo .fc .fc-scrollgrid {
+    border: 0;
+}
+
+.calendario__lienzo .fc .fc-scrollgrid td:last-of-type,
+.calendario__lienzo .fc .fc-scrollgrid th:last-of-type {
+    border-right: 0;
+}
+
+.calendario__lienzo .fc .fc-col-header-cell {
+    border-left: 0;
+    border-right: 0;
+}
+
+.calendario__lienzo .fc .fc-col-header-cell-cushion {
+    padding: 1.2rem 0.4rem;
+    color: var(--panel-texto-suave);
+    font-size: 1.3rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05rem;
+}
+
+.calendario__lienzo .fc .fc-col-header-cell.calendario__dia--seleccionado .fc-col-header-cell-cushion {
+    color: var(--panel-primario);
+    font-weight: 600;
+}
+
+.calendario__lienzo .fc a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Mes */
+
+.calendario__lienzo .fc .fc-daygrid-day {
+    cursor: pointer;
+    transition: background-color var(--panel-transicion);
+}
+
+.calendario__lienzo .fc .fc-daygrid-day:hover {
+    background: var(--panel-superficie-hover);
+}
+
+.calendario__lienzo .fc .fc-daygrid-day.calendario__dia--seleccionado {
+    background: var(--panel-primario-suave);
+}
+
+.calendario__lienzo .fc .fc-daygrid-day-frame {
+    min-height: 10.4rem;
+}
+
+.calendario__lienzo .fc .fc-daygrid-day-top {
+    flex-direction: row;
+}
+
+.calendario__lienzo .fc .fc-daygrid-day-number {
+    display: grid;
+    place-items: center;
+    min-width: 2.8rem;
+    height: 2.8rem;
+    margin: 0.6rem;
+    padding: 0 0.4rem;
+    border-radius: 99rem;
+    color: var(--panel-texto);
+    font-size: 1.4rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.calendario__lienzo .fc .fc-day-other .fc-daygrid-day-number,
+.calendario__lienzo .fc .fc-day-past .fc-daygrid-day-number {
+    color: var(--panel-texto-tenue);
+}
+
+.calendario__lienzo .fc .fc-day-today .fc-daygrid-day-number {
+    background: var(--panel-primario);
+    color: var(--panel-primario-texto);
+    font-weight: 600;
+}
+
+.calendario__lienzo .fc .fc-daygrid-more-link {
+    margin-left: 0.4rem;
+    font-size: 1.2rem;
+    font-weight: 500;
+}
+
+.calendario__lienzo .fc .fc-popover {
+    overflow: hidden;
+    border: 0.1rem solid var(--panel-borde);
+    border-radius: var(--panel-radio);
+    box-shadow: var(--panel-sombra-alta);
+}
+
+.calendario__lienzo .fc .fc-popover-header {
+    padding: 0.8rem 1.2rem;
+    background: var(--panel-superficie-alterna);
+    font-weight: 500;
+}
+
+/* Semana y dia */
+
+.calendario__lienzo .fc .fc-timegrid-slot {
+    height: 3.2rem;
+}
+
+.calendario__lienzo .fc .fc-timegrid-slot-minor {
+    border-top-style: dotted;
+}
+
+.calendario__lienzo .fc .fc-timegrid-slot-label-cushion,
+.calendario__lienzo .fc .fc-timegrid-axis-cushion {
+    color: var(--panel-texto-tenue);
+    font-size: 1.2rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.calendario__lienzo .fc .fc-timegrid-col {
+    cursor: copy;
+}
+
+.calendario__lienzo .fc .fc-timegrid-col.fc-day-past {
+    cursor: default;
+}
+
+.calendario__lienzo .fc .fc-timegrid-now-indicator-line {
+    border-width: 0.2rem 0 0;
+}
+
+/* --- Citas ------------------------------------------------------------------------ */
+
+.calendario__lienzo .fc .evento {
+    --fc-event-bg-color: var(--panel-primario-suave);
+    --fc-event-border-color: var(--panel-primario);
+    --fc-event-text-color: var(--panel-primario);
+    border: 0;
+    border-left: 0.3rem solid var(--fc-event-border-color);
+    border-radius: 0.6rem;
+    box-shadow: none;
+    cursor: pointer;
+    transition: box-shadow var(--panel-transicion);
+}
+
+.calendario__lienzo .fc .evento:hover {
+    box-shadow: var(--panel-sombra-suave);
+}
+
+.calendario__lienzo .fc .evento:focus-visible {
+    outline: 0.2rem solid var(--panel-primario);
+    outline-offset: 0.1rem;
+}
+
+.calendario__lienzo .fc .evento--presencial {
+    --fc-event-bg-color: var(--panel-salvia-suave);
+    --fc-event-border-color: var(--panel-salvia);
+    --fc-event-text-color: var(--panel-salvia);
+}
+
+.calendario__lienzo .fc .evento--pendiente {
+    border-left-style: dashed;
+}
+
+.calendario__lienzo .fc .evento--cancelada,
+.calendario__lienzo .fc .evento--no_asistio {
+    opacity: 0.5;
+}
+
+.calendario__lienzo .fc .evento--cancelada .evento__nombre {
+    text-decoration: line-through;
+}
+
+.calendario__lienzo .fc .fc-event-dragging {
+    box-shadow: var(--panel-sombra-alta);
+}
+
+.evento__contenido {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+    padding: 0.2rem 0.5rem;
+    overflow: hidden;
+    color: var(--fc-event-text-color);
+    font-size: 1.2rem;
+    white-space: nowrap;
+}
+
+.fc-timegrid-event .evento__contenido {
+    flex-wrap: wrap;
+    align-content: flex-start;
+    row-gap: 0.1rem;
+    height: 100%;
+    white-space: normal;
+}
+
+.evento__icono {
+    font-size: 1.05rem;
+}
+
+.evento__hora {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.evento__nombre {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.fc-timegrid-event .evento__nombre {
+    flex-basis: 100%;
+    font-weight: 500;
+}
+
+/* --- Vacaciones (fondo rayado) -------------------------------------------------- */
+
+.calendario__lienzo .fc .fc-bg-event.calendario__vacaciones {
+    background: repeating-linear-gradient(
+        135deg,
+        var(--panel-calendario-vacaciones) 0 0.8rem,
+        transparent 0.8rem 1.6rem
+    );
+    opacity: 1;
+}
+
+.calendario__lienzo .fc .fc-bg-event.calendario__vacaciones .fc-event-title {
+    margin: 0.4rem 0.6rem;
+    color: var(--panel-aviso);
+    font-size: 1.1rem;
+    font-style: normal;
+    font-weight: 500;
+}
+
+/* --- Leyenda y pista ---------------------------------------------------------------- */
+
+.calendario__leyenda {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem 2rem;
+    color: var(--panel-texto-suave);
+    font-size: 1.3rem;
+}
+
+.calendario__leyenda li {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.calendario__muestra {
+    width: 1.4rem;
+    height: 1.4rem;
+    border-radius: 0.4rem;
+    border-left: 0.3rem solid transparent;
+}
+
+.calendario__muestra--online {
+    border-left-color: var(--panel-primario);
+    background: var(--panel-primario-suave);
+}
+
+.calendario__muestra--presencial {
+    border-left-color: var(--panel-salvia);
+    background: var(--panel-salvia-suave);
+}
+
+.calendario__muestra--cancelada {
+    border-left-color: var(--panel-primario);
+    background: var(--panel-primario-suave);
+    opacity: 0.5;
+}
+
+.calendario__muestra--vacaciones {
+    background: repeating-linear-gradient(135deg, var(--panel-calendario-vacaciones) 0 0.3rem, transparent 0.3rem 0.6rem);
+    box-shadow: inset 0 0 0 0.1rem var(--panel-borde);
+}
+
+.calendario__muestra--fuera {
+    background: var(--panel-calendario-fuera);
+    box-shadow: inset 0 0 0 0.1rem var(--panel-borde);
+}
+
+.calendario__pista {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+    color: var(--panel-texto-tenue);
+    font-size: 1.3rem;
+}
+
+.calendario__pista i {
+    margin-top: 0.3rem;
+}
+
+/* --- Agenda del dia --------------------------------------------------------------- */
+
+.calendario__lateral {
+    position: sticky;
+    top: calc(var(--panel-alto-cabecera) + 2rem);
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+}
+
+.calendario__nueva {
+    min-height: 5.6rem;
+    border-radius: var(--panel-radio-grande);
+    font-size: 1.6rem;
+}
+
+.agenda {
+    border: 0.1rem solid var(--panel-borde);
+    border-radius: var(--panel-radio-grande);
+    background: var(--panel-superficie);
+    box-shadow: var(--panel-sombra-suave);
+}
+
+.agenda__cabecera {
+    padding: 2rem 2.4rem;
+    border-bottom: 0.1rem solid var(--panel-borde);
+}
+
+.agenda__titulo {
+    font-size: 1.8rem;
+    font-weight: 500;
+}
+
+.agenda__fecha {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-top: 0.4rem;
+    color: var(--panel-texto-suave);
+}
+
+.agenda__cuerpo {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    min-height: 28rem;
+    padding: 1.6rem;
+}
+
+.agenda__lista {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.agenda__cita {
+    display: grid;
+    grid-template-columns: 6.4rem minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 1.2rem;
+    width: 100%;
+    padding: 1.4rem 1.6rem;
+    border: 0;
+    border-left: 0.4rem solid var(--panel-primario);
+    border-radius: var(--panel-radio);
+    background: var(--panel-primario-suave);
+    text-align: left;
+    transition: box-shadow var(--panel-transicion), transform var(--panel-transicion);
+}
+
+.agenda__cita:hover {
+    box-shadow: var(--panel-sombra-suave);
+    transform: translateY(-0.1rem);
+}
+
+.agenda__cita--presencial {
+    border-left-color: var(--panel-salvia);
+    background: var(--panel-salvia-suave);
+}
+
+.agenda__cita--pendiente {
+    border-left-style: dashed;
+}
+
+.agenda__cita--cancelada,
+.agenda__cita--no_asistio {
+    opacity: 0.55;
+}
+
+.agenda__cita--cancelada .agenda__paciente {
+    text-decoration: line-through;
+}
+
+.agenda__hora strong {
+    display: block;
+    color: var(--panel-texto);
+    font-size: 1.8rem;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+}
+
+.agenda__hora small {
+    color: var(--panel-texto-suave);
+    font-size: 1.2rem;
+}
+
+.agenda__datos {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    min-width: 0;
+}
+
+.agenda__paciente {
+    overflow: hidden;
+    color: var(--panel-texto);
+    font-size: 1.5rem;
+    font-weight: 500;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.agenda__modalidad {
+    color: var(--panel-primario);
+    font-size: 1.3rem;
+}
+
+.agenda__cita--presencial .agenda__modalidad {
+    color: var(--panel-salvia);
+}
+
+.agenda__estado {
+    padding: 0.2rem 0.8rem;
+    border-radius: 99rem;
+    background: var(--panel-superficie);
+    color: var(--panel-texto-suave);
+    font-size: 1.1rem;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.agenda__estado--pendiente {
+    background: var(--panel-aviso-suave);
+    color: var(--panel-aviso);
+}
+
+.agenda__estado--cancelada {
+    background: var(--panel-peligro-suave);
+    color: var(--panel-peligro);
+}
+
+.agenda__estado--completada {
+    color: var(--panel-primario);
+}
+
+.agenda__separador {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: var(--panel-texto-tenue);
+    font-size: 1.1rem;
+    letter-spacing: 0.08rem;
+    text-transform: uppercase;
+}
+
+.agenda__separador::before,
+.agenda__separador::after {
+    content: "";
+    flex: 1;
+    height: 0.1rem;
+    background: var(--panel-borde);
+}
+
+.agenda__vacaciones {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 1rem 1.2rem;
+    border-radius: var(--panel-radio);
+    background: var(--panel-aviso-suave);
+    color: var(--panel-aviso);
+    font-size: 1.3rem;
+}
+
+.agenda__vacia {
+    padding: 2.4rem 0.8rem;
+}
+
+/* --- Modales ----------------------------------------------------------------------- */
+
+.detalle-cita {
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+}
+
+.detalle-cita__aviso {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+    color: var(--panel-texto-suave);
+    font-size: 1.3rem;
+}
+
+.detalle-cita__aviso i {
+    margin-top: 0.3rem;
+}
+
+.modal-detalle-cita .modal__pie {
+    flex-wrap: wrap;
+}
+
+.detalle-cita__eliminar {
+    margin-right: auto;
+}
+
+.modal-nueva-cita .formulario-cita .tarjeta {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.modal-nueva-cita .formulario-cita .tarjeta + .tarjeta {
+    border-top: 0.1rem solid var(--panel-borde);
+}
+
+.modal-nueva-cita .formulario-cita .tarjeta__cabecera {
+    padding: 1.6rem 0 0;
+    border-bottom: 0;
+}
+
+.modal-nueva-cita .formulario-cita .tarjeta__cuerpo {
+    padding: 1.6rem 0;
+}
+
+.modal-nueva-cita .formulario__acciones {
+    position: sticky;
+    bottom: -2.4rem;
+    margin: 0 -2.4rem -2.4rem;
+    padding: 1.6rem 2.4rem;
+    border-top: 0.1rem solid var(--panel-borde);
+    background: var(--panel-superficie);
+}
+
+/* --- Responsive --------------------------------------------------------------------- */
+
+@media (max-width: 1200px) {
+    .calendario {
+        grid-template-columns: 1fr;
+    }
+
+    .calendario__lateral {
+        position: static;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .calendario__titulo {
+        width: 100%;
+        min-width: 0;
+        font-size: 2.2rem;
+    }
+
+    .calendario__vistas {
+        display: flex;
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .calendario__vista {
+        flex: 1;
+    }
+
+    .calendario__lienzo {
+        padding: 0.4rem;
+    }
+
+    .calendario__lienzo .fc .fc-daygrid-day-frame {
+        min-height: 7.2rem;
+    }
+
+    .calendario__lienzo .fc .fc-daygrid-day-number {
+        margin: 0.3rem;
+        font-size: 1.3rem;
+    }
+
+    .fc-daygrid-event .evento__nombre,
+    .fc-daygrid-event .evento__icono {
+        display: none;
+    }
+
+    .calendario__lienzo .fc .fc-col-header-cell-cushion {
+        font-size: 1.1rem;
+    }
+}

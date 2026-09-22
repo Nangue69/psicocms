@@ -3,6 +3,7 @@
 use App\Http\Controllers\Auth\AccesoController;
 use App\Http\Controllers\Instalacion\InstaladorController;
 use App\Http\Controllers\Panel\Api\DisponibilidadApiController;
+use App\Http\Controllers\Panel\CalendarioController;
 use App\Http\Controllers\Panel\CitaController;
 use App\Http\Controllers\Panel\DisponibilidadController;
 use App\Http\Controllers\Panel\GuiaComponentesController;
@@ -78,6 +79,13 @@ Route::middleware('instalado')->group(function () {
         Route::put('citas/{cita}', [CitaController::class, 'actualizar'])->whereNumber('cita')->name('citas.actualizar');
         Route::patch('citas/{cita}/estado', [CitaController::class, 'cambiarEstado'])->whereNumber('cita')->name('citas.estado');
         Route::delete('citas/{cita}', [CitaController::class, 'eliminar'])->whereNumber('cita')->name('citas.eliminar');
+
+        // FASE 5 — Calendario
+        Route::get('citas/calendario', [CalendarioController::class, 'index'])->name('citas.calendario');
+        Route::get('api/calendario/citas', [CalendarioController::class, 'citas'])->name('api.calendario.citas');
+        Route::get('api/calendario/bloqueos', [CalendarioController::class, 'bloqueos'])->name('api.calendario.bloqueos');
+        Route::patch('api/calendario/citas/{cita}/mover', [CalendarioController::class, 'mover'])
+            ->whereNumber('cita')->name('api.calendario.mover');
 
         Route::get('api/disponibilidad', DisponibilidadApiController::class)->name('api.disponibilidad');
         Route::get('api/pacientes/por-telefono', [CitaController::class, 'pacientePorTelefono'])->name('api.pacientes.telefono');

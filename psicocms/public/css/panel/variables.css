@@ -52,6 +52,10 @@
     --panel-lavanda: #6b58a8;
     --panel-lavanda-suave: #efeafb;
 
+    /* Calendario (sombreados de fondo) */
+    --panel-calendario-fuera: rgba(91, 107, 124, 0.08);
+    --panel-calendario-vacaciones: rgba(154, 107, 8, 0.14);
+
     /* Medidas */
     --panel-ancho-menu: 26rem;
     --panel-ancho-menu-rail: 7.2rem;

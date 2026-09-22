@@ -23,19 +23,7 @@ class CitaService
             $cambiaHueco = $this->cambiaHueco($datos, $cita);
 
             if ($cambiaHueco) {
-                Cita::query()->whereDate('fecha', $datos['fecha'])->lockForUpdate()->get(['id']);
-                $this->disponibilidad->olvidar();
-
-                $motivo = $this->disponibilidad->motivoNoDisponible(
-                    Carbon::createFromFormat('Y-m-d', $datos['fecha'])->startOfDay(),
-                    $datos['hora_inicio'],
-                    $datos['modalidad'],
-                    $cita?->id
-                );
-
-                if ($motivo) {
-                    throw ValidationException::withMessages(['hora_inicio' => $motivo]);
-                }
+                $this->comprobarHueco($datos['fecha'], $datos['hora_inicio'], $datos['modalidad'], $cita?->id);
             }
 
             $paciente = $this->resolverPaciente($datos);
@@ -59,6 +47,45 @@ class CitaService
 
             return $cita->load('paciente');
         });
+    }
+
+    /**
+     * Cambia una cita de dia u hora (arrastrarla en el calendario) con la misma revalidacion que guardar().
+     * La duracion no cambia: siempre es la configurada para su modalidad.
+     */
+    public function mover(Cita $cita, string $fecha, string $hora): Cita
+    {
+        return DB::transaction(function () use ($cita, $fecha, $hora) {
+            $this->comprobarHueco($fecha, $hora, $cita->modalidad, $cita->id);
+
+            $cita->update([
+                'fecha' => $fecha,
+                'hora_inicio' => $hora.':00',
+                'hora_fin' => $this->disponibilidad->horaFin($hora, $cita->modalidad).':00',
+            ]);
+
+            return $cita->load('paciente');
+        });
+    }
+
+    /**
+     * Bloquea las citas del dia y comprueba el hueco. Debe llamarse dentro de una transaccion.
+     */
+    private function comprobarHueco(string $fecha, string $hora, string $modalidad, ?int $citaExcluida): void
+    {
+        Cita::query()->whereDate('fecha', $fecha)->lockForUpdate()->get(['id']);
+        $this->disponibilidad->olvidar();
+
+        $motivo = $this->disponibilidad->motivoNoDisponible(
+            Carbon::createFromFormat('Y-m-d', $fecha)->startOfDay(),
+            $hora,
+            $modalidad,
+            $citaExcluida
+        );
+
+        if ($motivo) {
+            throw ValidationException::withMessages(['hora_inicio' => $motivo]);
+        }
     }
 
     public function cambiaHueco(array $datos, ?Cita $cita): bool

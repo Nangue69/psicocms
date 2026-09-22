@@ -343,7 +343,13 @@ Si `requiere_reconfiguracion` está activo, banner ámbar arriba de la página.
 
 ---
 
-## FASE 5 — Calendario
+## FASE 5 — Calendario — ✅ COMPLETADA
+
+> **Desviaciones aplicadas:** 1) las rutas JSON son `api/calendario/citas`, `api/calendario/bloqueos` y
+> `PATCH api/calendario/citas/{cita}/mover` (agrupadas bajo `calendario`). 2) **Redimensionar está
+> desactivado**: la regla 6 del §3 fija `hora_fin = inicio + duración de la modalidad`, así que estirar una
+> cita crearía duraciones que el resto del sistema no conoce. 3) «Ir al paciente» del modal de detalle
+> enlaza de momento a la ficha de la cita (con Llamar/WhatsApp/Email); la ficha del paciente llega en la F7.
 
 - `/panel-psicologa/citas/calendario` con FullCalendar 6 desde `public/vendor/fullcalendar/`, locale `es`, `firstDay: 1`.
 - Vistas Mes / Semana / Día + botón Hoy, como en `calendario-citas-panel-gestion-PsicoCMS.png`.

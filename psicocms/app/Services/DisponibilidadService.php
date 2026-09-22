@@ -92,6 +92,17 @@ class DisponibilidadService
         return $horas;
     }
 
+    /**
+     * Lo que necesita el formulario de cita (pagina de alta/edicion y modal del calendario).
+     */
+    public function datosFormularioCita(): array
+    {
+        return [
+            'duraciones' => collect(self::MODALIDADES)->map(fn ($modalidad) => $this->duracion($modalidad))->all(),
+            'diasConHorario' => collect(self::MODALIDADES)->map(fn ($modalidad) => $this->diasConHorario($modalidad))->all(),
+        ];
+    }
+
     public function horasDelDia(string $modalidad): array
     {
         $config = $this->config($modalidad);
@@ -166,6 +177,46 @@ class DisponibilidadService
         return $resumen;
     }
 
+    /**
+     * Horas con consulta de cada dia de la semana (online y presencial juntas, tramos solapados
+     * fusionados). El calendario sombrea todo lo que queda fuera.
+     *
+     * @return array<int, array{dia: int, inicio: string, fin: string}>
+     */
+    public function franjasSemanales(): array
+    {
+        $franjas = [];
+
+        foreach (array_keys(self::DIAS) as $dia) {
+            $tramos = [];
+
+            foreach (array_keys(self::MODALIDADES) as $modalidad) {
+                foreach ($this->slotsMarcados($modalidad)[$dia] ?? [] as $hora) {
+                    $tramos[] = [self::aMinutos($hora), self::aMinutos($hora) + $this->duracion($modalidad)];
+                }
+            }
+
+            usort($tramos, fn ($a, $b) => $a[0] <=> $b[0]);
+            $fusionados = [];
+
+            foreach ($tramos as [$inicio, $fin]) {
+                $ultimo = count($fusionados) - 1;
+
+                if ($ultimo >= 0 && $inicio <= $fusionados[$ultimo][1]) {
+                    $fusionados[$ultimo][1] = max($fusionados[$ultimo][1], $fin);
+                } else {
+                    $fusionados[] = [$inicio, $fin];
+                }
+            }
+
+            foreach ($fusionados as [$inicio, $fin]) {
+                $franjas[] = ['dia' => $dia, 'inicio' => self::aHora($inicio), 'fin' => self::aHora(min($fin, 24 * 60))];
+            }
+        }
+
+        return $franjas;
+    }
+
     /* --- Vacaciones ----------------------------------------------------------- */
 
     /**
@@ -232,6 +283,47 @@ class DisponibilidadService
     public function periodoEnCurso(): ?PeriodoVacaciones
     {
         return $this->periodoEn(today());
+    }
+
+    /**
+     * Tramos de dias seguidos de vacaciones (modo vacaciones o periodo) dentro de un rango.
+     *
+     * @return array<int, array{inicio: string, fin: string, tipo: string, texto: string}> fin exclusivo
+     */
+    public function tramosDeVacaciones(Carbon $desde, Carbon $hasta): array
+    {
+        $tramos = [];
+        $actual = null;
+
+        for ($dia = $desde->copy()->startOfDay(); $dia->lt($hasta); $dia->addDay()) {
+            $tipo = match (true) {
+                $this->modoVacacionesBloquea($dia) => 'modo_vacaciones',
+                $this->periodoEn($dia) !== null => 'periodo_vacaciones',
+                default => null,
+            };
+
+            if ($actual && $actual['tipo'] === $tipo) {
+                $actual['fin'] = $dia->copy()->addDay()->toDateString();
+                continue;
+            }
+
+            if ($actual) {
+                $tramos[] = $actual;
+            }
+
+            $actual = $tipo ? [
+                'inicio' => $dia->toDateString(),
+                'fin' => $dia->copy()->addDay()->toDateString(),
+                'tipo' => $tipo,
+                'texto' => $tipo === 'modo_vacaciones' ? 'Modo vacaciones' : ($this->periodoEn($dia)->motivo ?: 'Vacaciones'),
+            ] : null;
+        }
+
+        if ($actual) {
+            $tramos[] = $actual;
+        }
+
+        return $tramos;
     }
 
     /* --- Huecos ---------------------------------------------------------------- */

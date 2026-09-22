@@ -85,8 +85,7 @@ class CitaController extends Controller
         $datos = $peticion->validated();
         $cita = $this->citas->guardar($datos);
 
-        return redirect()
-            ->route('panel.citas.index')
+        return $this->volver($peticion, $cita, route('panel.citas.index'))
             ->with('exito', "Cita creada: {$cita->descripcion}.".$this->avisoTitular($datos, $cita));
     }
 
@@ -105,8 +104,7 @@ class CitaController extends Controller
         $datos = $peticion->validated();
         $cita = $this->citas->guardar($datos, $cita);
 
-        return redirect()
-            ->route('panel.citas.ver', $cita)
+        return $this->volver($peticion, $cita, route('panel.citas.ver', $cita))
             ->with('exito', 'Cambios guardados.'.$this->avisoTitular($datos, $cita));
     }
 
@@ -153,25 +151,30 @@ class CitaController extends Controller
         return back()->with('exito', $mensaje);
     }
 
-    public function eliminar(Cita $cita): RedirectResponse
+    public function eliminar(Request $peticion, Cita $cita): RedirectResponse
     {
         $descripcion = $cita->descripcion;
         $cita->delete();
 
-        return redirect()
-            ->route('panel.citas.index')
+        return $this->volver($peticion, $cita, route('panel.citas.index'))
             ->with('exito', "Cita eliminada ({$descripcion}).");
+    }
+
+    /**
+     * Las acciones lanzadas desde el calendario (volver=calendario) regresan a el, en el dia de la cita.
+     */
+    private function volver(Request $peticion, Cita $cita, string $porDefecto): RedirectResponse
+    {
+        if ($peticion->input('volver') === 'calendario') {
+            return redirect()->route('panel.citas.calendario', ['fecha' => $cita->fecha->toDateString()]);
+        }
+
+        return redirect($porDefecto);
     }
 
     private function datosFormulario(Cita $cita): array
     {
-        return [
-            'cita' => $cita,
-            'duraciones' => collect(DisponibilidadService::MODALIDADES)
-                ->map(fn ($modalidad) => $this->disponibilidad->duracion($modalidad))->all(),
-            'diasConHorario' => collect(DisponibilidadService::MODALIDADES)
-                ->map(fn ($modalidad) => $this->disponibilidad->diasConHorario($modalidad))->all(),
-        ];
+        return ['cita' => $cita] + $this->disponibilidad->datosFormularioCita();
     }
 
     private function filtros(Request $peticion): array

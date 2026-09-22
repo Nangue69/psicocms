@@ -95,11 +95,6 @@ class MenuPanel
     public static function pendientes(): array
     {
         return [
-            'calendario' => [
-                'uri' => 'citas/calendario', 'ruta' => 'panel.citas.calendario',
-                'titulo' => 'Calendario', 'icono' => 'fa-regular fa-calendar-days',
-                'descripcion' => 'Un calendario tipo agenda con tus citas por mes, semana o día, donde podrás crear y mover citas con un clic.',
-            ],
             'pacientes' => [
                 'uri' => 'pacientes', 'ruta' => 'panel.pacientes.index',
                 'titulo' => 'Pacientes', 'icono' => 'fa-solid fa-user-group',

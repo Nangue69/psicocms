@@ -63,8 +63,13 @@
             return;
         }
 
+        // Al pasar de un modal a otro, el anterior se oculta ya: si quedara transparente pero sin
+        // ocultar, taparia al nuevo y se quedaria con todos los clics.
         if (modalAbierto && modalAbierto !== modal) {
+            const anterior = modalAbierto;
             cerrar();
+            clearTimeout(temporizadorCierre);
+            anterior.hidden = true;
         }
 
         clearTimeout(temporizadorCierre);

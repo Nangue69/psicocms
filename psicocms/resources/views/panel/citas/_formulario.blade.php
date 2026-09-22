@@ -1,5 +1,5 @@
 {{--
-    Formulario de cita reutilizable (crear y editar; lo usara tambien el calendario de la FASE 5).
+    Formulario de cita reutilizable: paginas de crear y editar y modal del calendario (FASE 5).
     Los huecos se piden a panel.api.disponibilidad: nunca se calculan aqui.
 --}}
 @php
@@ -22,6 +22,9 @@
     @csrf
     @if ($esEdicion)
         @method('PUT')
+    @endif
+    @if (! empty($volver))
+        <input type="hidden" name="volver" value="{{ $volver }}">
     @endif
 
     <x-panel.tarjeta titulo="¿Con quién?" icono="fa-regular fa-user"
@@ -97,7 +100,11 @@
     </x-panel.tarjeta>
 
     <div class="formulario__acciones">
-        <x-panel.boton variante="fantasma" :href="$cancelar">Cancelar</x-panel.boton>
+        @if ($cancelar)
+            <x-panel.boton variante="fantasma" :href="$cancelar">Cancelar</x-panel.boton>
+        @else
+            <x-panel.boton variante="fantasma" data-cerrar-modal>Cancelar</x-panel.boton>
+        @endif
         <x-panel.boton tipo="submit" icono="fa-solid fa-check">{{ $esEdicion ? 'Guardar cambios' : 'Crear cita' }}</x-panel.boton>
     </div>
 </form>

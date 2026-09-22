@@ -334,3 +334,40 @@ Si, dale co ese commit
 ```
 
 **Resultado:** FASE 4 marcada como validada y guardada en git.
+
+---
+
+## Prompt 22 — 2026-09-22
+
+```
+Procede a hacer la FASE 5.
+(+ bloque de contexto, jerarquía de conflicto, reglas de ejecución, reglas SDD, control de consistencia,
+alcance y salida esperada; mismo bloque que en las fases anteriores)
+```
+
+**Resultado:** FASE 5 implementada: calendario FullCalendar 6 en `/panel-psicologa/citas/calendario` con vistas
+Mes/Semana/Día, agenda del día, alta de citas en modal (mismo formulario y validaciones), detalle con cambio de
+estado, arrastrar con revalidación en servidor y sombreado de vacaciones y horas sin consulta. Redimensionar
+queda desactivado (la duración la fija la modalidad). Pendiente de validación manual.
+
+---
+
+## Prompt 23 — 2026-09-22
+
+```
+Todo va bien hasta que llegas a eliminar cita. Cuando pinchas en eliminar sale la ventanilla de eliminar pero cuando pinchas en : Si, eliminar no hace nada y bloquea toda la página, lo unico es que cuando pinchas Cancelar se despliga un mini desplegable dandote la opcion de completa, pendiente, no asistio, etc., pero si escoges alguna tampoco hace nada, sigue bloqueada
+```
+
+**Resultado:** fallo en `modales.js` al pasar de un modal a otro: el modal de detalle quedaba transparente
+pero sin ocultar, encima de la confirmación, y se quedaba con los clics (por eso aparecía el selector de estado
+al pulsar «Cancelar»). Ahora el modal anterior se oculta al instante.
+
+---
+
+## Prompt 24 — 2026-09-22
+
+```
+perfecto. Haz ese commit
+```
+
+**Resultado:** FASE 5 marcada como validada y guardada en git.

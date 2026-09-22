@@ -307,5 +307,32 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+    // Calendario (FASE 5): reutiliza este formulario en un modal con dia, hora y modalidad precargados.
+    formulario.addEventListener('cita:precargar', (evento) => {
+        const { fecha, hora, modalidad } = evento.detail || {};
+
+        formulario.querySelectorAll('.campo__error').forEach((error) => error.remove());
+        formulario.querySelectorAll('.campo__control--error').forEach((control) => {
+            control.classList.remove('campo__control--error');
+            control.removeAttribute('aria-invalid');
+        });
+        formulario.querySelectorAll('input[type="text"], input[type="tel"], textarea').forEach((campo) => {
+            campo.value = '';
+        });
+
+        const estado = formulario.querySelector('select[name="estado"]');
+        if (estado) {
+            estado.value = 'confirmada';
+        }
+
+        pintarAvisoTelefono('');
+        modalidades.forEach((opcion) => {
+            opcion.checked = opcion.value === (modalidad || 'online');
+        });
+        campoFecha.value = fecha || '';
+        seleccionada = hora || '';
+        cargarHuecos();
+    });
+
     cargarHuecos();
 });

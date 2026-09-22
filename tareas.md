@@ -3,7 +3,7 @@
 Estado de cada subtarea del `plan-implementacion.md`.
 Leyenda: `[ ]` pendiente · `[~]` en curso · `[x]` completada · `[!]` bloqueada
 
-**Fases completadas: 0, 1, 2, 3 y 4. Siguiente: FASE 5.**
+**Fases completadas: 0, 1, 2, 3, 4 y 5. Siguiente: FASE 6.**
 
 ---
 
@@ -136,17 +136,19 @@ Leyenda: `[ ]` pendiente · `[~]` en curso · `[x]` completada · `[!]` bloquead
 - [x] Corrección 5: modo vacaciones con fecha de vuelta opcional (solo bloquea hasta la vuelta; sin fecha, pausa total) y «próximo día con horas libres» calculado por el servidor. Reglas 31/31, Chrome real 9/9
 - [x] Validación manual del usuario — **validada el 2026-09-22**
 
-## FASE 5 — Calendario
+## FASE 5 — Calendario ✅
 
-- [ ] Integrar FullCalendar 6 desde `public/vendor/`
-- [ ] Endpoint `api/citas`
-- [ ] Vistas Mes / Semana / Día
-- [ ] Panel "Agenda del día"
-- [ ] Click en hueco libre → nueva cita
-- [ ] Click en cita → modal de detalle
-- [ ] Arrastrar y redimensionar con revalidación
-- [ ] Sombreado de vacaciones y horas no disponibles
-- [ ] `calendario.css` alineado con el panel
+- [x] Integrar FullCalendar 6 desde `public/vendor/` (locale `es`, semana desde el lunes); la sección sale de «En construcción»
+- [x] Endpoints `api/calendario/citas` y `api/calendario/bloqueos` (JSON por rango de fechas)
+- [x] Vistas Mes / Semana / Día + Hoy y flechas, con barra propia y la vista elegida recordada
+- [x] Panel «Agenda del día» (día seleccionado, huecos libres entre citas, aviso de vacaciones y estado vacío)
+- [x] Click en una hora (Semana/Día) → modal de nueva cita con día, hora y modalidad precargados (mismo formulario y mismas validaciones que «Nueva cita»)
+- [x] Click en cita → modal de detalle (contacto, cambio de estado sin recargar, editar, ver ficha, eliminar con confirmación)
+- [x] Arrastrar con revalidación en servidor (`CitaService::mover()`); si no vale se deshace y se explica. **Redimensionar desactivado** (la duración la fija la modalidad)
+- [x] Sombreado de vacaciones (rayado) y de horas fuera de la disponibilidad configurada
+- [x] `calendario.css` alineado con el panel (colores solo desde `variables.css`) y responsive
+- [x] Corrección 1: eliminar desde el detalle del calendario bloqueaba la página (modal anterior sin ocultar en `modales.js`)
+- [x] Validación manual del usuario — **validada el 2026-09-22**
 
 ## FASE 6 — Blog y editor WYSIWYG
 
