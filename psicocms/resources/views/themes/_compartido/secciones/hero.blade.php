@@ -54,7 +54,7 @@
 
         <div class="hero__imagen">
             @if ($web->imagen('hero_retrato'))
-                <img src="{{ $web->imagen('hero_retrato') }}" alt="{{ $nombre }}" width="560" height="700">
+                <img src="{{ $web->imagen('hero_retrato') }}" alt="{{ $web->alt('hero_retrato', $nombre) }}" width="560" height="700">
             @endif
         </div>
     </div>

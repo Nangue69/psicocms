@@ -524,7 +524,16 @@ public/themes/{tema}/preview.jpg
 
 ---
 
-## FASE 13 — Gestión de imágenes
+## FASE 13 — Gestión de imágenes — ✅ COMPLETADA
+
+> **Desviaciones aplicadas:** 1) **no se instala `intervention/image`**: el recorte y la reducción siguen
+> haciéndose con el helper `Imagenes` (GD), que ya usaban el blog y los servicios. Una dependencia menos para
+> lo mismo. 2) El catálogo son **5 huecos, los que las plantillas pintan de verdad** (logo, hero_retrato,
+> sobre_mi_foto, contacto_foto, og_imagen). Los otros cinco que enumeraba el plan (`servicio_fondo`,
+> `experiencia_foto`, `terapia_1..3`, `video_miniatura`) no los usa ninguna sección: aparecerán en la pantalla
+> cuando una sección los pinte, para no ofrecer huecos que no se ven en ningún sitio. 3) Las dimensiones
+> mínimas no bloquean: por debajo del tamaño ideal la imagen se guarda y se avisa de que puede verse borrosa,
+> igual que en la imagen destacada del blog.
 
 - Cada hueco de imagen del tema tiene una **clave** estable: `logo`, `hero_retrato`, `sobre_mi_foto`, `video_miniatura`, `terapia_1..3`, `servicio_fondo`, `experiencia_foto`, `contacto_foto`, `og_imagen`.
 - `/panel-psicologa/web/imagenes`: grid por secciones; cada tarjeta muestra la imagen actual (la subida o, si no hay, la de stock del tema), su tamaño recomendado, botón Subir/Reemplazar y Restaurar la original.

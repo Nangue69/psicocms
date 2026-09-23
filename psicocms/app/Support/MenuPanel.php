@@ -100,11 +100,6 @@ class MenuPanel
                 'titulo' => 'Frases públicas', 'icono' => 'fa-solid fa-quote-left',
                 'descripcion' => 'Cambia cualquier texto que aparece por defecto en tu web para que suene como tú.',
             ],
-            'imagenes' => [
-                'uri' => 'web/imagenes', 'ruta' => 'panel.web.imagenes',
-                'titulo' => 'Imágenes', 'icono' => 'fa-regular fa-images',
-                'descripcion' => 'Sustituye las imágenes de ejemplo de tu web por las tuyas.',
-            ],
             'redes' => [
                 'uri' => 'web/redes', 'ruta' => 'panel.web.redes',
                 'titulo' => 'Redes sociales', 'icono' => 'fa-solid fa-share-nodes',

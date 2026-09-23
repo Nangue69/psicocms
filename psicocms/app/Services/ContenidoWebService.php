@@ -5,10 +5,8 @@ namespace App\Services;
 use App\Models\Articulo;
 use App\Models\Especialidad;
 use App\Models\Faq;
-use App\Models\ImagenWeb;
 use App\Models\Plan;
 use App\Models\Servicio;
-use App\Support\Imagenes;
 use App\Support\Telefono;
 
 /**
@@ -17,23 +15,7 @@ use App\Support\Telefono;
  */
 class ContenidoWebService
 {
-    /** Imagen de stock que se usa cuando la psicologa no ha subido la suya. */
-    private const IMAGENES_POR_DEFECTO = [
-        'logo' => 'img/logo.png',
-        'hero_retrato' => 'img/psicologa.png',
-        'sobre_mi_foto' => 'img/psicologia.jpg',
-        'servicio_fondo' => 'img/bg-services.png',
-        'experiencia_foto' => 'img/exp1.jpg',
-        'contacto_foto' => 'img/terapia1.jpg',
-        'terapia_1' => 'img/terapia1.jpg',
-        'terapia_2' => 'img/terapia2.jpg',
-        'terapia_3' => 'img/terapia3.jpg',
-        'og_imagen' => 'img/psicologa.jpg',
-    ];
-
-    private ?array $imagenes = null;
-
-    public function __construct(private AjustesService $ajustes) {}
+    public function __construct(private AjustesService $ajustes, private ImagenService $imagenes) {}
 
     public function todo(): array
     {
@@ -54,13 +36,15 @@ class ContenidoWebService
 
     public function imagen(string $clave): ?string
     {
-        $this->imagenes ??= ImagenWeb::pluck('ruta', 'clave')->all();
+        return $this->imagenes->url($clave);
+    }
 
-        if (! empty($this->imagenes[$clave])) {
-            return Imagenes::url($this->imagenes[$clave]);
-        }
-
-        return isset(self::IMAGENES_POR_DEFECTO[$clave]) ? asset_v(self::IMAGENES_POR_DEFECTO[$clave]) : null;
+    /**
+     * Texto alternativo de la imagen: el que haya escrito la psicologa, o el que propone la plantilla.
+     */
+    public function alt(string $clave, string $porDefecto = ''): string
+    {
+        return $this->imagenes->alt($clave, $porDefecto);
     }
 
     /**

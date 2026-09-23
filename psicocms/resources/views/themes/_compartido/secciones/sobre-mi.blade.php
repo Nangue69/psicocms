@@ -2,7 +2,7 @@
     <div class="contenedor sobre-mi__interior">
         <div class="sobre-mi__imagen">
             @if ($web->imagen('sobre_mi_foto'))
-                <img src="{{ $web->imagen('sobre_mi_foto') }}" alt="{{ $nombre }} en consulta" width="520" height="600" loading="lazy">
+                <img src="{{ $web->imagen('sobre_mi_foto') }}" alt="{{ $web->alt('sobre_mi_foto', $nombre.' en consulta') }}" width="520" height="600" loading="lazy">
             @endif
 
             @if (! empty($ajustes['anios_experiencia']))

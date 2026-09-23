@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Panel\GuardarInformacionRequest;
 use App\Models\ImagenWeb;
 use App\Services\AjustesService;
+use App\Services\ImagenService;
 use App\Support\HtmlSeguro;
 use App\Support\Imagenes;
 use Illuminate\Http\JsonResponse;
@@ -44,7 +45,7 @@ class InformacionController extends Controller
 
     private const CON_HTML = ['sobre_mi', 'formacion', 'enfoque_terapeutico'];
 
-    public function __construct(private AjustesService $ajustes) {}
+    public function __construct(private AjustesService $ajustes, private ImagenService $imagenes) {}
 
     public function index(Request $peticion): View
     {
@@ -93,17 +94,22 @@ class InformacionController extends Controller
     {
         $anterior = ImagenWeb::where('clave', 'hero_retrato')->first();
         $ruta = Imagenes::guardar($peticion->file('foto'), 'web');
+        $alt = (string) $this->ajustes->obtener('psicologa_nombre_publico');
 
-        foreach (['hero_retrato', 'sobre_mi_foto'] as $clave) {
-            ImagenWeb::updateOrCreate(
-                ['clave' => $clave],
-                ['ruta' => $ruta, 'alt' => (string) $this->ajustes->obtener('psicologa_nombre_publico')]
-            );
+        ImagenWeb::updateOrCreate(['clave' => 'hero_retrato'], ['ruta' => $ruta, 'alt' => $alt]);
+
+        // «Sobre mi» solo la hereda mientras no tenga una foto elegida a proposito en Gestion web › Imagenes
+        $sobreMi = ImagenWeb::where('clave', 'sobre_mi_foto')->first();
+
+        if (! $sobreMi || ! $anterior || $sobreMi->ruta === $anterior->ruta) {
+            ImagenWeb::updateOrCreate(['clave' => 'sobre_mi_foto'], ['ruta' => $ruta, 'alt' => $alt]);
         }
 
         if ($anterior && $anterior->ruta !== $ruta && ImagenWeb::where('ruta', $anterior->ruta)->doesntExist()) {
             Imagenes::borrar($anterior->ruta);
         }
+
+        $this->imagenes->olvidar();
     }
 
     private function fotoActual(): ?string

@@ -56,6 +56,41 @@ class Imagenes
         return $ruta;
     }
 
+    /**
+     * Reduce la imagen si es mas ancha de lo necesario, respetando su forma. Para logotipos y
+     * retratos recortados, donde un recorte a una proporcion fija estropearia la imagen.
+     */
+    public static function guardarAjustada(UploadedFile $archivo, string $carpeta, int $anchoMaximo = 1200): string
+    {
+        $origen = @imagecreatefromstring((string) file_get_contents($archivo->getRealPath()));
+
+        if (! $origen) {
+            return self::guardar($archivo, $carpeta);
+        }
+
+        $ancho = imagesx($origen);
+        $alto = imagesy($origen);
+        $destinoAncho = min($anchoMaximo, $ancho);
+        $destinoAlto = (int) round($alto * ($destinoAncho / $ancho));
+
+        $destino = imagecreatetruecolor($destinoAncho, $destinoAlto);
+        imagealphablending($destino, false);
+        imagesavealpha($destino, true);
+        imagecopyresampled($destino, $origen, 0, 0, 0, 0, $destinoAncho, $destinoAlto, $ancho, $alto);
+
+        ob_start();
+        imagewebp($destino, null, 86);
+        $contenido = ob_get_clean();
+
+        imagedestroy($origen);
+        imagedestroy($destino);
+
+        $ruta = trim($carpeta, '/').'/'.Str::uuid().'.webp';
+        Storage::disk('public')->put($ruta, $contenido);
+
+        return $ruta;
+    }
+
     public static function guardar(UploadedFile $archivo, string $carpeta): string
     {
         $extension = strtolower($archivo->guessExtension() ?: 'jpg');

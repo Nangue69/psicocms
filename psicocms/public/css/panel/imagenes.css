@@ -1,0 +1,95 @@
+/* ==========================================================================
+   Imagenes de la web: un hueco por cada foto que se ve en la parte publica
+   ========================================================================== */
+
+.imagenes__aviso {
+    margin-bottom: 2.4rem;
+}
+
+.imagenes__grupo {
+    margin-bottom: 3.2rem;
+}
+
+.imagenes__seccion {
+    margin-bottom: 1.6rem;
+    color: var(--panel-texto-suave);
+    font-size: 1.3rem;
+    font-weight: 600;
+    letter-spacing: 0.08rem;
+    text-transform: uppercase;
+}
+
+.imagenes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(42rem, 1fr));
+    gap: 2.4rem;
+}
+
+.imagen__cabecera {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1.2rem;
+    margin-bottom: 0.8rem;
+}
+
+.imagen__nombre {
+    font-size: 1.8rem;
+    font-weight: 500;
+}
+
+.imagen__medidas {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 0.4rem;
+    color: var(--panel-texto-suave);
+    font-size: 1.3rem;
+}
+
+.imagen__ayuda {
+    margin-bottom: 1.6rem;
+    color: var(--panel-texto-suave);
+    font-size: 1.4rem;
+}
+
+.imagen__formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+}
+
+/* La foto se ve entera, no recortada: aqui lo que importa es juzgar la imagen */
+.imagen .subida-imagen__caja {
+    background: var(--panel-superficie-alterna);
+}
+
+.imagen .subida-imagen__previa {
+    object-fit: contain;
+}
+
+.imagen__acciones {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.imagen__restaurar {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 1.2rem;
+    padding-top: 1.6rem;
+    border-top: 0.1rem solid var(--panel-borde);
+}
+
+/* --- Responsive --------------------------------------------------------------------- */
+
+@media (max-width: 767.98px) {
+    .imagenes {
+        grid-template-columns: 1fr;
+    }
+
+    .imagen__acciones .boton,
+    .imagen__restaurar .boton {
+        width: 100%;
+    }
+}

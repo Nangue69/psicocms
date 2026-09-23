@@ -8,6 +8,7 @@ use App\Models\Plan;
 use App\Models\Psicologa;
 use App\Models\Servicio;
 use App\Services\AjustesService;
+use App\Services\ImagenService;
 use App\Services\TemaService;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -20,6 +21,7 @@ class InstaladorFinalizador
     public function __construct(
         private AjustesService $ajustes,
         private TemaService $temas,
+        private ImagenService $imagenes,
     ) {}
 
     public function ejecutar(array $datos): Psicologa
@@ -168,6 +170,8 @@ class InstaladorFinalizador
                 ['ruta' => $ruta, 'alt' => 'Foto de la psicóloga']
             );
         }
+
+        $this->imagenes->olvidar();
     }
 
     private function slugUnico(string $modelo, string $titulo): string

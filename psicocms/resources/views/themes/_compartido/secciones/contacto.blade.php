@@ -48,7 +48,7 @@
 
         <div class="contacto__imagen">
             @if ($web->imagen('contacto_foto'))
-                <img src="{{ $web->imagen('contacto_foto') }}" alt="Consulta de {{ $nombre }}"
+                <img src="{{ $web->imagen('contacto_foto') }}" alt="{{ $web->alt('contacto_foto', 'Consulta de '.$nombre) }}"
                      width="520" height="560" loading="lazy">
             @endif
         </div>

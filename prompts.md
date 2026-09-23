@@ -613,3 +613,31 @@ ancho, en lugar de rechazarla se guarda y se avisa con un toast de que puede ver
 Ha quedado muy bien. Sigamos con la fase 13. Sigue exctamente los mismos parámetros indicados en las
 fases anteriores
 ```
+
+**Resultado:** FASE 13 implementada: `ImagenService` como fuente de verdad de los huecos de imagen, pantalla
+`/panel-psicologa/web/imagenes` con subida, restauración y texto alternativo, y las plantillas pidiendo
+siempre la clave al servicio. Pendiente de validación manual.
+
+---
+
+## Prompt 44 — 2026-09-23
+
+```
+Exdplícame bien como compruebo este paso. Estoy un poco confundido: Para probar
+/panel-psicologa/web/imagenes → sube una foto a cualquier hueco, mírala en la vista previa del tema,
+cambia el texto alternativo y usa «Volver a la de ejemplo». Verás que la portada y «Sobre mí» ya
+traen tu foto del asistente.
+```
+
+**Resultado:** explicación paso a paso de la prueba, aclarando que la web pública todavía no existe
+(FASE 16) y que las imágenes se ven en la vista previa del tema, no en «Ver mi web».
+
+---
+
+## Prompt 45 — 2026-09-23
+
+```
+comprobaciones y cambios hechos, hagamos el comit
+```
+
+**Resultado:** FASE 13 validada y guardada en git.

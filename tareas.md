@@ -3,7 +3,7 @@
 Estado de cada subtarea del `plan-implementacion.md`.
 Leyenda: `[ ]` pendiente · `[~]` en curso · `[x]` completada · `[!]` bloqueada
 
-**Fases completadas: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11 y 12. Siguiente: FASE 13.**
+**Fases completadas: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 y 13. Siguiente: FASE 14.**
 
 ---
 
@@ -240,13 +240,17 @@ Leyenda: `[ ]` pendiente · `[~]` en curso · `[x]` completada · `[!]` bloquead
 - [x] Bloque «¿Quieres un diseño personalizado? Pídemelo aquí» → victorroblesweb.es/contacto
 - [x] Validación manual del usuario
 
-## FASE 13 — Gestión de imágenes
+## FASE 13 — Gestión de imágenes ✅
 
-- [ ] Catálogo de claves de imagen por tema
-- [ ] `ImagenService::url()` con prioridad de la subida
-- [ ] Pantalla de gestión con subir / reemplazar / restaurar
-- [ ] Miniaturas con `intervention/image`
-- [ ] Campo `alt` editable
+- [x] `ImagenService`: catálogo de huecos, resolución (subida → de ejemplo), subida, restauración y caché
+- [x] Las plantillas piden la clave al servicio; ninguna escribe una ruta fija
+- [x] Pantalla `/panel-psicologa/web/imagenes` agrupada por sección de la web
+- [x] Cada hueco: imagen actual, tamaño ideal, badge «Tu imagen / De ejemplo», subir y restaurar
+- [x] Texto alternativo editable en las fotos, usado ya por las plantillas
+- [x] Recorte al recuadro de la plantilla, o reducción respetando la forma en logotipo y retrato
+- [x] Imagen pequeña: se acepta y se avisa, en lugar de rechazarla
+- [x] Un fichero compartido por dos huecos no se borra al restaurar solo uno
+- [x] Validación manual del usuario
 
 ## FASE 14 — Tema del panel y secciones activables
 
