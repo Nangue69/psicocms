@@ -1,0 +1,193 @@
+/* ==========================================================================
+   Temas visuales: tarjetas de eleccion y bloque de diseño personalizado
+   ========================================================================== */
+
+.temas__aviso {
+    margin-bottom: 2.4rem;
+}
+
+.temas {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(34rem, 1fr));
+    gap: 2.4rem;
+    margin-bottom: 2.4rem;
+}
+
+.tema {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 0.1rem solid var(--panel-borde);
+    border-radius: var(--panel-radio-grande);
+    background: var(--panel-superficie);
+    box-shadow: var(--panel-sombra-suave);
+    transition: border-color var(--panel-transicion), box-shadow var(--panel-transicion);
+}
+
+.tema:hover {
+    box-shadow: var(--panel-sombra);
+}
+
+.tema--activo {
+    border-color: var(--panel-primario);
+    box-shadow: 0 0 0 0.2rem var(--panel-anillo-foco);
+}
+
+.tema__previa {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: var(--panel-superficie-hover);
+}
+
+.tema__previa img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.tema__activo {
+    position: absolute;
+    top: 1.2rem;
+    right: 1.2rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.4rem 1.2rem;
+    border-radius: 99rem;
+    background: var(--panel-primario);
+    color: var(--panel-primario-texto);
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.tema__cuerpo {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 1.2rem;
+    padding: 2rem;
+}
+
+.tema__cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.2rem;
+}
+
+.tema__nombre {
+    font-size: 1.9rem;
+    font-weight: 500;
+}
+
+.tema__paleta {
+    display: flex;
+    gap: 0.4rem;
+}
+
+/* El color de cada muestra viene del theme.json de su tema, por eso va en linea */
+.tema__color {
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: 50%;
+    background: var(--color);
+    box-shadow: inset 0 0 0 0.1rem rgba(0, 0, 0, 0.08);
+}
+
+.tema__descripcion {
+    color: var(--panel-texto-suave);
+    font-size: 1.4rem;
+}
+
+.tema__formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+    margin-top: auto;
+    padding-top: 1.6rem;
+    border-top: 0.1rem solid var(--panel-borde);
+}
+
+.tema__modo .campo__etiqueta {
+    margin-bottom: 0.8rem;
+}
+
+.tema__modo .segmentos {
+    display: flex;
+    width: 100%;
+}
+
+.tema__opcion {
+    flex: 1;
+    text-align: center;
+    cursor: pointer;
+}
+
+.tema__opcion:has(input:checked) {
+    background: var(--panel-superficie);
+    color: var(--panel-primario);
+    box-shadow: var(--panel-sombra-suave);
+}
+
+.tema__opcion:has(input:focus-visible) {
+    box-shadow: 0 0 0 0.3rem var(--panel-anillo-foco);
+}
+
+.tema__acciones {
+    display: flex;
+    gap: 0.8rem;
+}
+
+.tema__acciones .boton {
+    flex: 1;
+}
+
+/* --- Diseño personalizado --------------------------------------------------------- */
+
+.personalizado {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 2rem;
+}
+
+.personalizado__icono {
+    display: grid;
+    place-items: center;
+    width: 5.6rem;
+    height: 5.6rem;
+    flex-shrink: 0;
+    border-radius: 1.4rem;
+    background: var(--panel-lavanda-suave);
+    color: var(--panel-lavanda);
+    font-size: 2.2rem;
+}
+
+.personalizado__textos {
+    flex: 1;
+    min-width: 24rem;
+}
+
+.personalizado__titulo {
+    font-size: 1.8rem;
+    font-weight: 500;
+}
+
+.personalizado__texto {
+    margin-top: 0.4rem;
+    color: var(--panel-texto-suave);
+    font-size: 1.4rem;
+}
+
+/* --- Responsive --------------------------------------------------------------------- */
+
+@media (max-width: 767.98px) {
+    .temas {
+        grid-template-columns: 1fr;
+    }
+
+    .tema__acciones {
+        flex-direction: column;
+    }
+}

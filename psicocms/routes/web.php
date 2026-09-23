@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Auth\AccesoController;
 use App\Http\Controllers\Instalacion\InstaladorController;
+use App\Http\Controllers\VistaPreviaController;
 use App\Http\Controllers\Panel\Api\DisponibilidadApiController;
 use App\Http\Controllers\Panel\Api\SubirImagenController;
 use App\Http\Controllers\Panel\ArticuloController;
@@ -12,6 +13,7 @@ use App\Http\Controllers\Panel\DisponibilidadController;
 use App\Http\Controllers\Panel\DocumentoController;
 use App\Http\Controllers\Panel\FaqController;
 use App\Http\Controllers\Panel\ServicioController;
+use App\Http\Controllers\Panel\TemaController;
 use App\Http\Controllers\Panel\PlanController;
 use App\Http\Controllers\Panel\InformacionController;
 use App\Http\Controllers\Panel\EspecialidadController;
@@ -108,6 +110,10 @@ Route::middleware('instalado')->group(function () {
         Route::delete('pacientes/{paciente}', [PacienteController::class, 'eliminar'])->whereNumber('paciente')->name('pacientes.eliminar');
         Route::post('pacientes/{paciente}/restaurar', [PacienteController::class, 'restaurar'])->whereNumber('paciente')->name('pacientes.restaurar');
         Route::get('api/pacientes/buscar', [PacienteController::class, 'buscar'])->name('api.pacientes.buscar');
+
+        // FASE 12 — Temas visuales
+        Route::get('web/temas', [TemaController::class, 'index'])->name('web.temas');
+        Route::post('web/temas/activar', [TemaController::class, 'activar'])->name('web.temas.activar');
 
         // FASE 11 — Informacion publica
         Route::get('web/informacion', [InformacionController::class, 'index'])->name('web.informacion');
@@ -206,6 +212,9 @@ Route::middleware('instalado')->group(function () {
     | Web publica (FASES 16 a 18)
     |--------------------------------------------------------------------------
     */
+
+    Route::get('/vista-previa/{tema}', VistaPreviaController::class)
+        ->middleware('auth')->where('tema', '[a-z0-9_-]+')->name('vista.previa');
 
     Route::get('/', fn () => view('publico.provisional'))->name('publico.inicio');
 });

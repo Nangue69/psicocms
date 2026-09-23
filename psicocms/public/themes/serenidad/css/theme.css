@@ -1,0 +1,46 @@
+/* ==========================================================================
+   Tema Serenidad · terracota sobre crema (el de «tema-visual-base»)
+   Un tema solo define variables: la maquetacion vive en css/publico/.
+   ========================================================================== */
+
+:root {
+    /* Color */
+    --tema-primario: #976147;
+    --tema-primario-oscuro: #7e533f;
+    --tema-primario-claro: #c0a090;
+    --tema-primario-suave: #f1ece9;
+    --tema-sobre-primario: #ffffff;
+
+    --tema-fondo: #eee8e5;
+    --tema-superficie: #ffffff;
+    --tema-superficie-alterna: #f6f2f0;
+    --tema-hero-fondo: #eee8e5;
+    --tema-cta-fondo: #5b4034;
+
+    --tema-titulo: #1a1414;
+    --tema-texto: #4a403c;
+    --tema-texto-suave: #736b6b;
+    --tema-borde: #e4e2e2;
+    --tema-borde-fuerte: #d7d7d7;
+
+    --tema-pie-fondo: #2e2626;
+    --tema-pie-titulo: #ffffff;
+    --tema-pie-texto: #c7c3c3;
+    --tema-pie-suave: rgba(255, 255, 255, 0.12);
+
+    /* Forma */
+    --tema-radio: 1.6rem;
+    --tema-radio-pequeno: 1rem;
+    --tema-radio-boton: 99rem;
+    --tema-radio-icono: 1.4rem;
+    --tema-radio-hero: 2.4rem;
+    --tema-sombra: 0 1.6rem 4rem rgba(91, 64, 52, 0.14);
+
+    /* Ritmo */
+    --tema-espacio-seccion: 9rem;
+    --tema-espacio-cabecera: 4.8rem;
+
+    /* Tipografia */
+    --tema-fuente: "lexend", system-ui, sans-serif;
+    --tema-fuente-titulos: "castoro", Georgia, serif;
+}

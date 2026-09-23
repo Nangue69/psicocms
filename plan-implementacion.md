@@ -480,7 +480,16 @@ Cada pestaña es un formulario independiente que guarda sin recargar la página 
 
 ---
 
-## FASE 12 — Sistema de temas
+## FASE 12 — Sistema de temas — ✅ COMPLETADA
+
+> **Desviaciones aplicadas:** 1) el CSS se reparte en tres capas en vez de duplicar la maquetación en cada
+> tema: `css/publico/base.css` (reset y tipografía), `css/publico/secciones.css` (toda la maquetación, escrita
+> solo con variables) y `themes/{tema}/css/theme.css`, que **solo** define variables y cuatro retoques de
+> carácter. Añadir un tema sigue siendo copiar una carpeta, pero ahora ocupa ~60 líneas en vez de ~2.000.
+> 2) La vista previa no necesita token firmado: la ruta ya exige sesión (`auth`), que es la misma garantía y
+> menos piezas. 3) En modo multipágina la vista previa muestra las secciones seguidas, porque las URLs por
+> sección se crean en la F16; el layout ya está separado. 4) Los datos que las plantillas necesitan salen de
+> `ContenidoWebService`, que la F16 reutilizará en su `ViewComposer`.
 
 **Arquitectura plug and play:**
 

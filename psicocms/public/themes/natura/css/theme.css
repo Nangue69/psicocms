@@ -1,0 +1,51 @@
+/* ==========================================================================
+   Tema Natura · verdes tierra, orgánico y cálido
+   ========================================================================== */
+
+:root {
+    --tema-primario: #4f7a45;
+    --tema-primario-oscuro: #3c5d34;
+    --tema-primario-claro: #9dbd94;
+    --tema-primario-suave: #e8f0e4;
+    --tema-sobre-primario: #ffffff;
+
+    --tema-fondo: #faf8f3;
+    --tema-superficie: #ffffff;
+    --tema-superficie-alterna: #f2f0e8;
+    --tema-hero-fondo: #eef2e7;
+    --tema-cta-fondo: #3c5d34;
+
+    --tema-titulo: #22301e;
+    --tema-texto: #46513f;
+    --tema-texto-suave: #6f7a68;
+    --tema-borde: #e5e3d8;
+    --tema-borde-fuerte: #cdcbbc;
+
+    --tema-pie-fondo: #22301e;
+    --tema-pie-titulo: #ffffff;
+    --tema-pie-texto: #c6cdc0;
+    --tema-pie-suave: rgba(255, 255, 255, 0.12);
+
+    --tema-radio: 1.8rem;
+    --tema-radio-pequeno: 1.2rem;
+    --tema-radio-boton: 1.2rem;
+    --tema-radio-icono: 50%;
+    --tema-radio-hero: 2rem 6rem 2rem 6rem;
+    --tema-sombra: 0 1.4rem 3.6rem rgba(34, 48, 30, 0.14);
+
+    --tema-espacio-seccion: 9rem;
+    --tema-espacio-cabecera: 4.8rem;
+
+    --tema-fuente: "lexend", system-ui, sans-serif;
+    --tema-fuente-titulos: "castoro", Georgia, serif;
+}
+
+/* Carácter propio: formas asimétricas y iconos redondos. */
+.tarjeta-servicio__imagen,
+.contacto__imagen img {
+    border-radius: 2rem 6rem 2rem 6rem;
+}
+
+.especialidad {
+    border-left: 0.3rem solid var(--tema-primario-claro);
+}

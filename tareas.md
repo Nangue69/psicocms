@@ -3,7 +3,7 @@
 Estado de cada subtarea del `plan-implementacion.md`.
 Leyenda: `[ ]` pendiente · `[~]` en curso · `[x]` completada · `[!]` bloqueada
 
-**Fases completadas: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 y 11. Siguiente: FASE 12.**
+**Fases completadas: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11 y 12. Siguiente: FASE 13.**
 
 ---
 
@@ -227,19 +227,18 @@ Leyenda: `[ ]` pendiente · `[~]` en curso · `[x]` completada · `[!]` bloquead
 - [x] Componente reutilizable `<x-panel.selector-icono>` con vista previa y sugerencias
 - [x] Validación manual del usuario — **validada el 2026-09-23**
 
-## FASE 12 — Sistema de temas
+## FASE 12 — Sistema de temas ✅
 
-- [ ] `TemaService` con descubrimiento y caché de `theme.json`
-- [ ] Partials compartidos en `themes/_compartido/`
-- [ ] Layouts landing y multipágina
-- [ ] Tema **Serenidad** portado desde `tema-visual-base` con variables semánticas
-- [ ] Tema **Calma**
-- [ ] Tema **Aurora**
-- [ ] Tema **Natura**
-- [ ] Tema **Lumen**
-- [ ] Pantalla de selección con previews
-- [ ] Vista previa en pestaña nueva sin activar
-- [ ] Botón de diseño personalizado
+- [x] Motor de temas: `TemaService` resuelve tema activo, modo, secciones y la vista de cada sección
+- [x] Plantillas compartidas en `themes/_compartido`: 2 layouts, 5 parciales y 12 secciones
+- [x] `ContenidoWebService`: todo lo que necesitan las plantillas (ajustes, servicios, planes, blog, contacto, imágenes)
+- [x] CSS público separado: `base.css` (reset y tipografía) + `secciones.css` (maquetación) y un `theme.css` por tema
+- [x] Los 5 temas: Serenidad (portado de `tema-visual-base`), Calma, Aurora, Natura y Lumen
+- [x] Pantalla `/panel-psicologa/web/temas` con tarjetas, paleta, selector de modo y badge «Activo»
+- [x] Vista previa en pestaña nueva (`/vista-previa/{tema}?modo=`) con datos reales y solo con sesión iniciada
+- [x] Activar el tema con confirmación
+- [x] Bloque «¿Quieres un diseño personalizado? Pídemelo aquí» → victorroblesweb.es/contacto
+- [x] Validación manual del usuario
 
 ## FASE 13 — Gestión de imágenes
 

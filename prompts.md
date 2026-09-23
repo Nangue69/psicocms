@@ -553,3 +553,41 @@ Funciona muy bien. Haz el commit
 ```
 
 **Resultado:** FASE 11 marcada como validada y guardada en git.
+
+---
+
+## Prompt 39 — 2026-09-23
+
+```
+Ok. Procede con la fase 12. Sigue exactamente los mismo lineamientos que te he venido pasando
+```
+
+**Resultado:** FASE 12 implementada: motor de temas (`TemaService` + `ContenidoWebService`), plantillas
+compartidas con doce secciones, cinco temas con su CSS de variables, pantalla de elección con paleta y
+selector de modo, y vista previa en pestaña nueva con los datos reales. Render comprobado en aislado: 5 temas
+× 2 modos, 10/10. Pendiente de validación manual.
+
+---
+
+## Prompt 40 — 2026-09-23
+
+```
+No entiendo estoÑ Un detalle: los preview.jpg de las tarjetas siguen siendo los mockups esquemáticos
+de la FASE 0, no capturas reales de los temas. Queda anotado en la deuda conocida; si quieres, los
+sustituyo por capturas de verdad cuando hayas visto las vistas previas. me lo puedes explicar mejor?
+```
+
+**Resultado:** explicación de la diferencia entre el mockup esquemático (barras grises, sin texto real) y
+una captura real del tema. Sin cambios en el código.
+
+---
+
+## Prompt 41 — 2026-09-23
+
+```
+interesante, siento la tentación de cambiarlas pero creo que es prudente que lo dejemos para después.
+hagamos ese commit y sigamos adelante
+```
+
+**Resultado:** FASE 12 validada y guardada en git. Las miniaturas reales de los temas quedan aplazadas
+(deuda conocida nº 4).

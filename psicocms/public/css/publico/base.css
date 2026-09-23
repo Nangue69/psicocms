@@ -1,0 +1,291 @@
+/* ==========================================================================
+   Web publica · base comun a todos los temas
+   Reset, tipografia y piezas sueltas. Los colores los pone cada tema.
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 62.5%;
+    scroll-behavior: smooth;
+    scroll-padding-top: 9rem;
+}
+
+body {
+    margin: 0;
+    background: var(--tema-fondo);
+    color: var(--tema-texto);
+    font-family: var(--tema-fuente);
+    font-size: 1.6rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+h1, h2, h3, h4 {
+    margin: 0;
+    font-family: var(--tema-fuente-titulos);
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--tema-titulo);
+}
+
+p {
+    margin: 0 0 1.4rem;
+}
+
+a {
+    color: var(--tema-primario);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+ul, ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+}
+
+:focus-visible {
+    outline: 0.3rem solid var(--tema-primario);
+    outline-offset: 0.2rem;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.solo-lectores {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.web__saltar {
+    position: absolute;
+    left: -999rem;
+    z-index: 50;
+    padding: 1rem 2rem;
+    background: var(--tema-primario);
+    color: var(--tema-sobre-primario);
+}
+
+.web__saltar:focus {
+    left: 1rem;
+    top: 1rem;
+}
+
+.contenedor {
+    width: min(100% - 4rem, 120rem);
+    margin: 0 auto;
+}
+
+/* --- Tipografia de seccion ---------------------------------------------------- */
+
+.seccion {
+    padding: var(--tema-espacio-seccion) 0;
+}
+
+.seccion__cabecera {
+    max-width: 68rem;
+    margin: 0 auto var(--tema-espacio-cabecera);
+    text-align: center;
+}
+
+.seccion__cabecera--izquierda {
+    margin-inline: 0;
+    text-align: left;
+}
+
+.seccion__pie {
+    margin-top: 3.2rem;
+    text-align: center;
+}
+
+.subtitulo {
+    margin-bottom: 0.8rem;
+    color: var(--tema-primario);
+    font-size: 1.4rem;
+    font-weight: 600;
+    letter-spacing: 0.12rem;
+    text-transform: uppercase;
+}
+
+.titulo {
+    font-size: clamp(2.6rem, 1.6rem + 2vw, 4rem);
+}
+
+.destacado {
+    color: var(--tema-primario);
+}
+
+.texto-rico > *:last-child {
+    margin-bottom: 0;
+}
+
+.texto-rico ul {
+    margin: 0 0 1.4rem;
+    padding-left: 2.2rem;
+    list-style: disc;
+}
+
+.texto-rico ol {
+    margin: 0 0 1.4rem;
+    padding-left: 2.2rem;
+    list-style: decimal;
+}
+
+.texto-rico h2,
+.texto-rico h3,
+.texto-rico h4 {
+    margin: 2rem 0 0.8rem;
+}
+
+.texto-rico img {
+    border-radius: var(--tema-radio);
+}
+
+.etiqueta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.6rem 1.4rem;
+    border-radius: 99rem;
+    background: var(--tema-primario-suave);
+    color: var(--tema-primario);
+    font-size: 1.35rem;
+    font-weight: 500;
+}
+
+.etiqueta-pequena {
+    padding: 0.2rem 0.9rem;
+    border-radius: 99rem;
+    background: var(--tema-primario-suave);
+    color: var(--tema-primario);
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+/* --- Botones ------------------------------------------------------------------- */
+
+.boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    padding: 1.2rem 2.4rem;
+    border: 0.2rem solid transparent;
+    border-radius: var(--tema-radio-boton);
+    font-size: 1.5rem;
+    font-weight: 600;
+    text-align: center;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.boton:hover {
+    text-decoration: none;
+    transform: translateY(-0.2rem);
+}
+
+.boton--grande {
+    padding: 1.5rem 3rem;
+    font-size: 1.6rem;
+}
+
+.boton--bloque {
+    width: 100%;
+}
+
+.boton--primario {
+    background: var(--tema-primario);
+    color: var(--tema-sobre-primario);
+}
+
+.boton--primario:hover {
+    background: var(--tema-primario-oscuro);
+}
+
+.boton--contorno {
+    border-color: var(--tema-borde-fuerte);
+    color: var(--tema-titulo);
+}
+
+.boton--contorno:hover {
+    border-color: var(--tema-primario);
+    color: var(--tema-primario);
+}
+
+.boton--claro {
+    background: var(--tema-superficie);
+    color: var(--tema-primario);
+}
+
+.boton--contorno-claro {
+    border-color: var(--tema-sobre-primario);
+    color: var(--tema-sobre-primario);
+}
+
+.enlace-flecha {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    color: var(--tema-primario);
+    font-weight: 600;
+}
+
+.enlace-flecha i {
+    transition: transform 0.2s ease;
+}
+
+.enlace-flecha:hover {
+    text-decoration: none;
+}
+
+.enlace-flecha:hover i {
+    transform: translateX(0.4rem);
+}
+
+/* --- Rejillas ------------------------------------------------------------------- */
+
+.rejilla {
+    display: grid;
+    gap: 2.4rem;
+}
+
+.rejilla--tres {
+    grid-template-columns: repeat(auto-fit, minmax(28rem, 1fr));
+}
+
+@media (max-width: 767.98px) {
+    html {
+        scroll-padding-top: 7rem;
+    }
+
+    .contenedor {
+        width: min(100% - 3.2rem, 120rem);
+    }
+}

@@ -105,11 +105,6 @@ class MenuPanel
                 'titulo' => 'Imágenes', 'icono' => 'fa-regular fa-images',
                 'descripcion' => 'Sustituye las imágenes de ejemplo de tu web por las tuyas.',
             ],
-            'temas' => [
-                'uri' => 'web/temas', 'ruta' => 'panel.web.temas',
-                'titulo' => 'Temas visuales', 'icono' => 'fa-solid fa-palette',
-                'descripcion' => 'Elige entre 5 diseños para tu web y previsualízalos con tus datos antes de activarlos.',
-            ],
             'redes' => [
                 'uri' => 'web/redes', 'ruta' => 'panel.web.redes',
                 'titulo' => 'Redes sociales', 'icono' => 'fa-solid fa-share-nodes',

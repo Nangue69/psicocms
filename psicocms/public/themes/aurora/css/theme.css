@@ -1,0 +1,57 @@
+/* ==========================================================================
+   Tema Aurora · lavanda y crema, curvas suaves y aire
+   ========================================================================== */
+
+:root {
+    --tema-primario: #7c6bb0;
+    --tema-primario-oscuro: #635693;
+    --tema-primario-claro: #b7abdb;
+    --tema-primario-suave: #efeafb;
+    --tema-sobre-primario: #ffffff;
+
+    --tema-fondo: #fdfbff;
+    --tema-superficie: #ffffff;
+    --tema-superficie-alterna: #f6f2fd;
+    --tema-hero-fondo: #f3edfd;
+    --tema-cta-fondo: #4f4478;
+
+    --tema-titulo: #2a2340;
+    --tema-texto: #4c4563;
+    --tema-texto-suave: #7b7391;
+    --tema-borde: #eae4f5;
+    --tema-borde-fuerte: #d6cdea;
+
+    --tema-pie-fondo: #2a2340;
+    --tema-pie-titulo: #ffffff;
+    --tema-pie-texto: #c9c2dd;
+    --tema-pie-suave: rgba(255, 255, 255, 0.14);
+
+    --tema-radio: 2.4rem;
+    --tema-radio-pequeno: 1.6rem;
+    --tema-radio-boton: 99rem;
+    --tema-radio-icono: 1.8rem;
+    --tema-radio-hero: 3.2rem;
+    --tema-sombra: 0 2rem 5rem rgba(84, 70, 130, 0.16);
+
+    --tema-espacio-seccion: 10rem;
+    --tema-espacio-cabecera: 5.2rem;
+
+    --tema-fuente: "lexend", system-ui, sans-serif;
+    --tema-fuente-titulos: "castoro", Georgia, serif;
+}
+
+/* Carácter propio: degradados suaves y tarjetas sin borde. */
+.hero {
+    background: linear-gradient(160deg, var(--tema-hero-fondo), var(--tema-fondo) 70%);
+}
+
+.tarjeta-servicio,
+.tarjeta-plan,
+.faq__item {
+    border-color: transparent;
+    box-shadow: 0 0.8rem 2.4rem rgba(84, 70, 130, 0.08);
+}
+
+.estadisticas {
+    background: linear-gradient(120deg, var(--tema-primario), var(--tema-primario-oscuro));
+}

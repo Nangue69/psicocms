@@ -1,0 +1,72 @@
+/* ==========================================================================
+   Tema Lumen · claro y tipográfico, muy sobrio
+   ========================================================================== */
+
+:root {
+    --tema-primario: #1f2933;
+    --tema-primario-oscuro: #0f1720;
+    --tema-primario-claro: #8a97a6;
+    --tema-primario-suave: #f0f2f4;
+    --tema-sobre-primario: #ffffff;
+
+    --tema-fondo: #ffffff;
+    --tema-superficie: #ffffff;
+    --tema-superficie-alterna: #f7f8f9;
+    --tema-hero-fondo: #ffffff;
+    --tema-cta-fondo: #1f2933;
+
+    --tema-titulo: #11181f;
+    --tema-texto: #3d4852;
+    --tema-texto-suave: #6b7680;
+    --tema-borde: #e6e9ec;
+    --tema-borde-fuerte: #cfd5da;
+
+    --tema-pie-fondo: #11181f;
+    --tema-pie-titulo: #ffffff;
+    --tema-pie-texto: #b8c0c8;
+    --tema-pie-suave: rgba(255, 255, 255, 0.1);
+
+    --tema-radio: 0.6rem;
+    --tema-radio-pequeno: 0.4rem;
+    --tema-radio-boton: 0.4rem;
+    --tema-radio-icono: 0.6rem;
+    --tema-radio-hero: 0.8rem;
+    --tema-sombra: 0 1rem 2.4rem rgba(17, 24, 31, 0.08);
+
+    --tema-espacio-seccion: 8.4rem;
+    --tema-espacio-cabecera: 4.4rem;
+
+    --tema-fuente: "lexend", system-ui, sans-serif;
+    --tema-fuente-titulos: "castoro", Georgia, serif;
+}
+
+/* Carácter propio: la tipografía manda; líneas finas y nada de sombras. */
+.titulo,
+.hero__titulo {
+    letter-spacing: -0.06rem;
+}
+
+.subtitulo {
+    color: var(--tema-texto-suave);
+}
+
+.tarjeta-servicio,
+.tarjeta-plan,
+.tarjeta-articulo,
+.reservas__datos {
+    box-shadow: none;
+    border: 0.1rem solid var(--tema-borde);
+}
+
+.tarjeta-servicio:hover,
+.tarjeta-articulo:hover {
+    transform: none;
+    border-color: var(--tema-titulo);
+    box-shadow: none;
+}
+
+.especialidad {
+    background: transparent;
+    border-bottom: 0.1rem solid var(--tema-borde);
+    border-radius: 0;
+}

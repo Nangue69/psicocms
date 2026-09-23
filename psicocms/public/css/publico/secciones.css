@@ -1,0 +1,1016 @@
+/* ==========================================================================
+   Web publica · cabecera, secciones y pie.
+   Todo usa las variables del tema: cambiar de tema no cambia esta hoja.
+   ========================================================================== */
+
+/* --- Cabecera ------------------------------------------------------------------ */
+
+.cabecera {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: var(--tema-superficie);
+    border-bottom: 0.1rem solid var(--tema-borde);
+}
+
+.cabecera__interior {
+    display: flex;
+    align-items: center;
+    gap: 2.4rem;
+    min-height: 8rem;
+}
+
+.marca {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: var(--tema-titulo);
+    font-family: var(--tema-fuente-titulos);
+    font-size: 1.9rem;
+    font-weight: 700;
+}
+
+.marca:hover {
+    text-decoration: none;
+}
+
+.marca__logo {
+    width: 4rem;
+    height: 4rem;
+    object-fit: contain;
+}
+
+.navegacion {
+    margin-right: auto;
+}
+
+.navegacion__lista {
+    display: flex;
+    gap: 2.4rem;
+}
+
+.navegacion__enlace {
+    color: var(--tema-texto);
+    font-size: 1.5rem;
+    font-weight: 500;
+}
+
+.navegacion__enlace:hover,
+.navegacion__enlace--activo {
+    color: var(--tema-primario);
+    text-decoration: none;
+}
+
+.cabecera__acciones {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+}
+
+.cabecera__telefono {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    color: var(--tema-titulo);
+    font-weight: 600;
+}
+
+.cabecera__telefono:hover {
+    color: var(--tema-primario);
+    text-decoration: none;
+}
+
+.cabecera__menu {
+    display: none;
+    padding: 1rem;
+    border: 0.1rem solid var(--tema-borde-fuerte);
+    border-radius: var(--tema-radio-boton);
+    background: transparent;
+    font-size: 1.8rem;
+}
+
+/* --- Menu movil ----------------------------------------------------------------- */
+
+.menu-movil {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+}
+
+.menu-movil__velo {
+    position: absolute;
+    inset: 0;
+    background: rgba(20, 16, 16, 0.5);
+}
+
+.menu-movil__panel {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(32rem, 85vw);
+    padding: 2.4rem;
+    overflow-y: auto;
+    background: var(--tema-superficie);
+    animation: menu-entrar 0.25s ease-out;
+}
+
+@keyframes menu-entrar {
+    from {
+        transform: translateX(100%);
+    }
+}
+
+.menu-movil__cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 2.4rem;
+}
+
+.menu-movil__cerrar {
+    padding: 0.8rem;
+    border: 0;
+    background: transparent;
+    font-size: 2rem;
+}
+
+.menu-movil__lista {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    margin-bottom: 2.4rem;
+}
+
+.menu-movil__lista a {
+    display: block;
+    padding: 1.2rem 0;
+    border-bottom: 0.1rem solid var(--tema-borde);
+    color: var(--tema-titulo);
+    font-size: 1.6rem;
+    font-weight: 500;
+}
+
+.menu-movil__acciones {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+/* --- Hero ------------------------------------------------------------------------ */
+
+.hero {
+    padding-top: calc(var(--tema-espacio-seccion) * 0.7);
+    background: var(--tema-hero-fondo);
+}
+
+.hero__interior {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+    align-items: center;
+    gap: 4rem;
+}
+
+.hero__titulo {
+    margin: 1.6rem 0;
+    font-size: clamp(3.2rem, 2rem + 3vw, 5.4rem);
+}
+
+.hero__descripcion {
+    max-width: 52ch;
+    font-size: 1.8rem;
+}
+
+.hero__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.2rem;
+    margin-top: 2.8rem;
+}
+
+.hero__cifras {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3.2rem;
+    margin-top: 4rem;
+    padding-top: 2.8rem;
+    border-top: 0.1rem solid var(--tema-borde);
+}
+
+.hero__cifras strong {
+    display: block;
+    color: var(--tema-primario);
+    font-family: var(--tema-fuente-titulos);
+    font-size: 3.2rem;
+    line-height: 1;
+}
+
+.hero__cifras span {
+    font-size: 1.4rem;
+}
+
+.hero__imagen img {
+    width: 100%;
+    border-radius: var(--tema-radio-hero);
+}
+
+/* --- Sobre mi ---------------------------------------------------------------------- */
+
+.sobre-mi__interior {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 4.8rem;
+}
+
+.sobre-mi__imagen {
+    position: relative;
+}
+
+.sobre-mi__imagen img {
+    width: 100%;
+    border-radius: var(--tema-radio-hero);
+}
+
+.sobre-mi__sello {
+    position: absolute;
+    right: -1.2rem;
+    bottom: 2.4rem;
+    margin: 0;
+    padding: 1.6rem 2rem;
+    border-radius: var(--tema-radio);
+    background: var(--tema-primario);
+    color: var(--tema-sobre-primario);
+    text-align: center;
+    box-shadow: var(--tema-sombra);
+}
+
+.sobre-mi__sello strong {
+    display: block;
+    font-size: 2.8rem;
+    line-height: 1;
+}
+
+.sobre-mi__sello span {
+    font-size: 1.3rem;
+}
+
+.sobre-mi__detalles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr));
+    gap: 2.4rem;
+    margin-top: 3.2rem;
+}
+
+.detalle__titulo {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 0.8rem;
+    color: var(--tema-primario);
+    font-size: 1.6rem;
+}
+
+/* --- Servicios --------------------------------------------------------------------- */
+
+.servicios {
+    background: var(--tema-superficie-alterna);
+}
+
+.tarjeta-servicio {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    padding: 2.8rem;
+    border: 0.1rem solid var(--tema-borde);
+    border-radius: var(--tema-radio);
+    background: var(--tema-superficie);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tarjeta-servicio:hover {
+    transform: translateY(-0.4rem);
+    box-shadow: var(--tema-sombra);
+}
+
+.tarjeta-servicio__icono {
+    display: grid;
+    place-items: center;
+    width: 5.6rem;
+    height: 5.6rem;
+    border-radius: var(--tema-radio-icono);
+    background: var(--tema-primario-suave);
+    color: var(--tema-primario);
+    font-size: 2.2rem;
+}
+
+.tarjeta-servicio__imagen {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--tema-radio-pequeno);
+}
+
+.tarjeta-servicio__titulo {
+    font-size: 2rem;
+}
+
+.tarjeta-servicio__texto {
+    margin: 0;
+    color: var(--tema-texto-suave);
+}
+
+.tarjeta-servicio .enlace-flecha {
+    margin-top: auto;
+}
+
+/* --- Especialidades ---------------------------------------------------------------- */
+
+.especialidades__lista {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(26rem, 1fr));
+    gap: 2rem;
+}
+
+.especialidad {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.4rem;
+    padding: 2rem;
+    border-radius: var(--tema-radio);
+    background: var(--tema-superficie-alterna);
+}
+
+.especialidad__icono {
+    display: grid;
+    place-items: center;
+    width: 4.4rem;
+    height: 4.4rem;
+    flex-shrink: 0;
+    border-radius: var(--tema-radio-icono);
+    background: var(--tema-primario);
+    color: var(--tema-sobre-primario);
+    font-size: 1.6rem;
+}
+
+.especialidad__nombre {
+    font-size: 1.7rem;
+}
+
+.especialidad__texto {
+    margin: 0.4rem 0 0;
+    color: var(--tema-texto-suave);
+    font-size: 1.45rem;
+}
+
+/* --- Pasos ------------------------------------------------------------------------- */
+
+.pasos {
+    background: var(--tema-superficie-alterna);
+}
+
+.pasos__lista {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(26rem, 1fr));
+    gap: 2.4rem;
+}
+
+.paso {
+    position: relative;
+    padding: 3.2rem 2.4rem 2.4rem;
+    border-radius: var(--tema-radio);
+    background: var(--tema-superficie);
+    text-align: center;
+}
+
+.paso__numero {
+    position: absolute;
+    top: -1.8rem;
+    left: 50%;
+    display: grid;
+    place-items: center;
+    width: 3.6rem;
+    height: 3.6rem;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: var(--tema-primario);
+    color: var(--tema-sobre-primario);
+    font-weight: 700;
+}
+
+.paso__icono {
+    display: block;
+    margin-bottom: 1.2rem;
+    color: var(--tema-primario);
+    font-size: 2.6rem;
+}
+
+.paso__titulo {
+    margin-bottom: 0.8rem;
+    font-size: 1.8rem;
+}
+
+.paso__texto {
+    margin: 0;
+    color: var(--tema-texto-suave);
+}
+
+/* --- Estadisticas ------------------------------------------------------------------- */
+
+.estadisticas {
+    padding: calc(var(--tema-espacio-seccion) * 0.6) 0;
+    background: var(--tema-primario);
+    color: var(--tema-sobre-primario);
+}
+
+.estadisticas__lista {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+    gap: 2.4rem;
+    text-align: center;
+}
+
+.estadistica-web__valor {
+    display: block;
+    font-family: var(--tema-fuente-titulos);
+    font-size: 4rem;
+    line-height: 1;
+}
+
+.estadistica-web__texto {
+    font-size: 1.45rem;
+    opacity: 0.9;
+}
+
+/* --- Planes ------------------------------------------------------------------------- */
+
+.tarjeta-plan {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 3.2rem 2.8rem;
+    border: 0.1rem solid var(--tema-borde);
+    border-radius: var(--tema-radio);
+    background: var(--tema-superficie);
+}
+
+.tarjeta-plan--destacado {
+    border-color: var(--tema-primario);
+    box-shadow: var(--tema-sombra);
+}
+
+.tarjeta-plan__cinta {
+    position: absolute;
+    top: -1.4rem;
+    left: 2.8rem;
+    margin: 0;
+    padding: 0.4rem 1.4rem;
+    border-radius: 99rem;
+    background: var(--tema-primario);
+    color: var(--tema-sobre-primario);
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: 0.06rem;
+    text-transform: uppercase;
+}
+
+.tarjeta-plan__icono {
+    color: var(--tema-primario);
+    font-size: 2.4rem;
+}
+
+.tarjeta-plan__nombre {
+    font-size: 2rem;
+}
+
+.tarjeta-plan__modalidad {
+    margin: 0;
+    color: var(--tema-texto-suave);
+    font-size: 1.4rem;
+}
+
+.tarjeta-plan__precio {
+    margin: 0.8rem 0 1.6rem;
+    color: var(--tema-titulo);
+    font-family: var(--tema-fuente-titulos);
+    font-size: 3.4rem;
+    line-height: 1;
+}
+
+.tarjeta-plan__precio small {
+    color: var(--tema-texto-suave);
+    font-family: var(--tema-fuente);
+    font-size: 1.4rem;
+}
+
+.tarjeta-plan__lista {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    margin-bottom: 2.4rem;
+}
+
+.tarjeta-plan__lista li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+    font-size: 1.45rem;
+}
+
+.tarjeta-plan__lista i {
+    margin-top: 0.4rem;
+    color: var(--tema-primario);
+    font-size: 1.2rem;
+}
+
+.tarjeta-plan .boton {
+    margin-top: auto;
+}
+
+/* --- Blog --------------------------------------------------------------------------- */
+
+.blog {
+    background: var(--tema-superficie-alterna);
+}
+
+.tarjeta-articulo {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: var(--tema-radio);
+    background: var(--tema-superficie);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tarjeta-articulo:hover {
+    transform: translateY(-0.4rem);
+    box-shadow: var(--tema-sombra);
+}
+
+.tarjeta-articulo__imagen {
+    display: block;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: var(--tema-primario-suave);
+}
+
+.tarjeta-articulo__imagen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.tarjeta-articulo__vacia {
+    display: grid;
+    place-items: center;
+    height: 100%;
+    color: var(--tema-primario);
+    font-size: 3rem;
+}
+
+.tarjeta-articulo__cuerpo {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 2.4rem;
+}
+
+.tarjeta-articulo__meta {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 0;
+    color: var(--tema-texto-suave);
+    font-size: 1.3rem;
+}
+
+.tarjeta-articulo__titulo {
+    font-size: 1.9rem;
+}
+
+.tarjeta-articulo__titulo a {
+    color: var(--tema-titulo);
+}
+
+.tarjeta-articulo__titulo a:hover {
+    color: var(--tema-primario);
+    text-decoration: none;
+}
+
+.tarjeta-articulo__texto {
+    margin: 0;
+    color: var(--tema-texto-suave);
+    font-size: 1.45rem;
+}
+
+.tarjeta-articulo .enlace-flecha {
+    margin-top: auto;
+}
+
+/* --- Preguntas frecuentes ------------------------------------------------------------ */
+
+.faq__interior {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    align-items: start;
+    gap: 4rem;
+}
+
+.faq__ayuda {
+    margin-top: 1.6rem;
+    color: var(--tema-texto-suave);
+}
+
+.faq__lista {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.faq__item {
+    border: 0.1rem solid var(--tema-borde);
+    border-radius: var(--tema-radio);
+    background: var(--tema-superficie);
+    overflow: hidden;
+}
+
+.faq__item[open] {
+    border-color: var(--tema-primario);
+}
+
+.faq__pregunta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.6rem;
+    padding: 1.8rem 2.2rem;
+    color: var(--tema-titulo);
+    font-family: var(--tema-fuente-titulos);
+    font-size: 1.65rem;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+}
+
+.faq__pregunta::-webkit-details-marker {
+    display: none;
+}
+
+.faq__pregunta i {
+    color: var(--tema-primario);
+    font-size: 1.3rem;
+    transition: transform 0.2s ease;
+}
+
+.faq__item[open] .faq__pregunta i {
+    transform: rotate(180deg);
+}
+
+.faq__respuesta {
+    padding: 0 2.2rem 2rem;
+    color: var(--tema-texto-suave);
+}
+
+/* --- Reservas y contacto --------------------------------------------------------------- */
+
+.reservas__interior,
+.contacto__interior {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    align-items: center;
+    gap: 4rem;
+}
+
+.reservas {
+    background: var(--tema-superficie-alterna);
+}
+
+.reservas__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.2rem;
+    margin-top: 2.4rem;
+}
+
+.reservas__datos {
+    padding: 3.2rem;
+    border-radius: var(--tema-radio);
+    background: var(--tema-superficie);
+    box-shadow: var(--tema-sombra);
+}
+
+.reservas__titulo {
+    margin-bottom: 1.6rem;
+    font-size: 1.9rem;
+}
+
+.reservas__lista {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    margin-bottom: 1.6rem;
+}
+
+.reservas__lista li {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.reservas__lista i {
+    margin-top: 0.4rem;
+    color: var(--tema-primario);
+}
+
+.contacto__vias {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr));
+    gap: 1.2rem;
+    margin-top: 2.4rem;
+}
+
+.contacto__vias a,
+.contacto__dato {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    padding: 1.4rem 1.6rem;
+    border: 0.1rem solid var(--tema-borde);
+    border-radius: var(--tema-radio);
+    background: var(--tema-superficie);
+    color: var(--tema-texto);
+}
+
+.contacto__vias a:hover {
+    border-color: var(--tema-primario);
+    text-decoration: none;
+}
+
+.contacto__icono {
+    display: grid;
+    place-items: center;
+    width: 4rem;
+    height: 4rem;
+    flex-shrink: 0;
+    border-radius: var(--tema-radio-icono);
+    background: var(--tema-primario-suave);
+    color: var(--tema-primario);
+}
+
+.contacto__vias strong,
+.contacto__dato strong {
+    display: block;
+    color: var(--tema-titulo);
+    font-size: 1.45rem;
+}
+
+.contacto__vias span span,
+.contacto__dato span {
+    font-size: 1.35rem;
+}
+
+.contacto__imagen img {
+    width: 100%;
+    border-radius: var(--tema-radio-hero);
+}
+
+/* --- Llamada final --------------------------------------------------------------------- */
+
+.cta {
+    background: var(--tema-cta-fondo);
+    color: var(--tema-sobre-primario);
+}
+
+.cta__interior {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 2.4rem;
+}
+
+.cta__titulo {
+    max-width: 62rem;
+    color: var(--tema-sobre-primario);
+    font-size: clamp(2.2rem, 1.4rem + 2vw, 3.4rem);
+}
+
+.cta__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.2rem;
+}
+
+/* --- Pie --------------------------------------------------------------------------------- */
+
+.pie {
+    padding-top: calc(var(--tema-espacio-seccion) * 0.8);
+    background: var(--tema-pie-fondo);
+    color: var(--tema-pie-texto);
+}
+
+.pie__interior {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr));
+    gap: 3.2rem;
+    padding-bottom: 3.2rem;
+}
+
+.pie .marca__nombre,
+.pie__titulo {
+    color: var(--tema-pie-titulo);
+}
+
+.pie__descripcion {
+    margin-top: 1.6rem;
+    max-width: 40ch;
+    opacity: 0.85;
+}
+
+.pie__redes {
+    display: flex;
+    gap: 0.8rem;
+}
+
+.pie__redes a {
+    display: grid;
+    place-items: center;
+    width: 4rem;
+    height: 4rem;
+    border-radius: 50%;
+    background: var(--tema-pie-suave);
+    color: var(--tema-pie-titulo);
+}
+
+.pie__redes a:hover {
+    background: var(--tema-primario);
+    color: var(--tema-sobre-primario);
+    text-decoration: none;
+}
+
+.pie__titulo {
+    margin-bottom: 1.6rem;
+    font-size: 1.6rem;
+}
+
+.pie__lista {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.pie__lista a {
+    color: var(--tema-pie-texto);
+}
+
+.pie__lista a:hover {
+    color: var(--tema-primario-claro);
+}
+
+.pie__lista--datos li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+}
+
+.pie__lista--datos i {
+    margin-top: 0.5rem;
+    color: var(--tema-primario-claro);
+    font-size: 1.3rem;
+}
+
+.pie__legal {
+    padding: 2rem 0;
+    border-top: 0.1rem solid var(--tema-pie-suave);
+    font-size: 1.35rem;
+    opacity: 0.8;
+}
+
+.pie__legal p {
+    margin: 0;
+}
+
+/* --- Acciones flotantes del movil ---------------------------------------------------------- */
+
+.acciones-flotantes {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 25;
+    display: none;
+    background: var(--tema-superficie);
+    border-top: 0.1rem solid var(--tema-borde);
+}
+
+.acciones-flotantes__accion {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.9rem 0.4rem;
+    color: var(--tema-texto-suave);
+    font-size: 1.15rem;
+}
+
+.acciones-flotantes__accion:hover {
+    text-decoration: none;
+}
+
+.acciones-flotantes__accion i {
+    font-size: 1.7rem;
+}
+
+.acciones-flotantes__accion--principal {
+    color: var(--tema-primario);
+    font-weight: 600;
+}
+
+/* --- Aviso de vista previa ------------------------------------------------------------------ */
+
+.aviso-previa {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1.6rem;
+    padding: 0.9rem 2rem;
+    background: var(--tema-titulo);
+    color: var(--tema-superficie);
+    font-size: 1.35rem;
+    text-align: center;
+}
+
+.aviso-previa__texto {
+    margin: 0;
+}
+
+.aviso-previa__volver {
+    color: var(--tema-superficie);
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+/* --- Responsive ------------------------------------------------------------------------------ */
+
+@media (max-width: 991.98px) {
+    .hero__interior,
+    .sobre-mi__interior,
+    .faq__interior,
+    .reservas__interior,
+    .contacto__interior {
+        grid-template-columns: 1fr;
+    }
+
+    .hero__imagen,
+    .sobre-mi__imagen,
+    .contacto__imagen {
+        order: -1;
+        max-width: 42rem;
+    }
+
+    .navegacion,
+    .cabecera__telefono {
+        display: none;
+    }
+
+    .cabecera__menu {
+        display: block;
+    }
+
+    .pie__interior {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .cabecera__interior {
+        min-height: 6.4rem;
+    }
+
+    .cabecera__acciones .boton {
+        display: none;
+    }
+
+    .acciones-flotantes {
+        display: flex;
+    }
+
+    body {
+        padding-bottom: 6.4rem;
+    }
+
+    .pie__interior {
+        grid-template-columns: 1fr;
+    }
+
+    .sobre-mi__sello {
+        right: 1.2rem;
+    }
+}
