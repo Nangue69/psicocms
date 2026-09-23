@@ -456,7 +456,16 @@ Si `requiere_reconfiguracion` está activo, banner ámbar arriba de la página.
 
 ---
 
-## FASE 11 — Información pública
+## FASE 11 — Información pública — ✅ COMPLETADA
+
+> **Desviaciones aplicadas:** 1) el plan reunía las 7 pestañas en una pantalla, pero el menú de la F3 ya
+> tenía entradas propias para Servicios, Especialidades y Planes: se respeta el menú, así que
+> «Información pública» agrupa **Identidad, Contacto, Sobre mí y SEO**, y los tres CRUD tienen su página.
+> 2) La foto principal se sube desde Identidad y escribe `imagenes_web` (`hero_retrato` y `sobre_mi_foto`);
+> el resto de huecos de imagen son de la F13. 3) La imagen Open Graph se deja para la F13, que es donde vive
+> la gestión de imágenes; SEO incorpora en su lugar la elección de salir o no en buscadores (`seo_robots`),
+> que es lo que luego alimentará `robots.txt`. 4) Solo puede haber **un plan destacado**: al marcar uno se
+> desmarca el resto.
 
 Agrupa en pestañas todo lo que se rellenó "provisionalmente" en el instalador, ahora ampliable:
 - **Identidad**: nombre, apellidos, eslogan, nº colegiado, descripción corta, foto principal.

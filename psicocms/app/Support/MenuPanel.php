@@ -95,26 +95,6 @@ class MenuPanel
     public static function pendientes(): array
     {
         return [
-            'informacion' => [
-                'uri' => 'web/informacion', 'ruta' => 'panel.web.informacion',
-                'titulo' => 'Información pública', 'icono' => 'fa-regular fa-id-card',
-                'descripcion' => 'Tus datos de contacto, tu presentación, tu dirección y todo lo que rellenaste en la instalación.',
-            ],
-            'servicios' => [
-                'uri' => 'web/servicios', 'ruta' => 'panel.web.servicios',
-                'titulo' => 'Servicios', 'icono' => 'fa-solid fa-hand-holding-heart',
-                'descripcion' => 'Los tipos de terapia que ofreces, con su descripción e imagen.',
-            ],
-            'especialidades' => [
-                'uri' => 'web/especialidades', 'ruta' => 'panel.web.especialidades',
-                'titulo' => 'Especialidades', 'icono' => 'fa-solid fa-star',
-                'descripcion' => 'Los temas en los que estás especializada.',
-            ],
-            'planes' => [
-                'uri' => 'web/planes', 'ruta' => 'panel.web.planes',
-                'titulo' => 'Planes y precios', 'icono' => 'fa-solid fa-euro-sign',
-                'descripcion' => 'Tus tarifas para las sesiones online y presenciales.',
-            ],
             'frases' => [
                 'uri' => 'web/frases', 'ruta' => 'panel.web.frases',
                 'titulo' => 'Frases públicas', 'icono' => 'fa-solid fa-quote-left',

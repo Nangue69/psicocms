@@ -11,6 +11,10 @@ use App\Http\Controllers\Panel\CitaController;
 use App\Http\Controllers\Panel\DisponibilidadController;
 use App\Http\Controllers\Panel\DocumentoController;
 use App\Http\Controllers\Panel\FaqController;
+use App\Http\Controllers\Panel\ServicioController;
+use App\Http\Controllers\Panel\PlanController;
+use App\Http\Controllers\Panel\InformacionController;
+use App\Http\Controllers\Panel\EspecialidadController;
 use App\Http\Controllers\Panel\GuiaComponentesController;
 use App\Http\Controllers\Panel\HistoriaController;
 use App\Http\Controllers\Panel\InicioController;
@@ -104,6 +108,33 @@ Route::middleware('instalado')->group(function () {
         Route::delete('pacientes/{paciente}', [PacienteController::class, 'eliminar'])->whereNumber('paciente')->name('pacientes.eliminar');
         Route::post('pacientes/{paciente}/restaurar', [PacienteController::class, 'restaurar'])->whereNumber('paciente')->name('pacientes.restaurar');
         Route::get('api/pacientes/buscar', [PacienteController::class, 'buscar'])->name('api.pacientes.buscar');
+
+        // FASE 11 — Informacion publica
+        Route::get('web/informacion', [InformacionController::class, 'index'])->name('web.informacion');
+        Route::put('web/informacion/{pestana}', [InformacionController::class, 'guardar'])
+            ->where('pestana', 'identidad|contacto|sobre-mi|seo')->name('web.informacion.guardar');
+
+        Route::get('web/servicios', [ServicioController::class, 'index'])->name('web.servicios');
+        Route::get('web/servicios/nuevo', [ServicioController::class, 'crear'])->name('web.servicios.crear');
+        Route::post('web/servicios', [ServicioController::class, 'guardar'])->name('web.servicios.guardar');
+        Route::get('web/servicios/{servicio}/editar', [ServicioController::class, 'editar'])->whereNumber('servicio')->name('web.servicios.editar');
+        Route::put('web/servicios/{servicio}', [ServicioController::class, 'actualizar'])->whereNumber('servicio')->name('web.servicios.actualizar');
+        Route::delete('web/servicios/{servicio}', [ServicioController::class, 'eliminar'])->whereNumber('servicio')->name('web.servicios.eliminar');
+        Route::patch('api/servicios/orden', [ServicioController::class, 'ordenar'])->name('api.servicios.orden');
+
+        Route::get('web/especialidades', [EspecialidadController::class, 'index'])->name('web.especialidades');
+        Route::post('web/especialidades', [EspecialidadController::class, 'guardar'])->name('web.especialidades.guardar');
+        Route::put('web/especialidades/{especialidad}', [EspecialidadController::class, 'actualizar'])->whereNumber('especialidad')->name('web.especialidades.actualizar');
+        Route::delete('web/especialidades/{especialidad}', [EspecialidadController::class, 'eliminar'])->whereNumber('especialidad')->name('web.especialidades.eliminar');
+        Route::patch('api/especialidades/orden', [EspecialidadController::class, 'ordenar'])->name('api.especialidades.orden');
+
+        Route::get('web/planes', [PlanController::class, 'index'])->name('web.planes');
+        Route::get('web/planes/nuevo', [PlanController::class, 'crear'])->name('web.planes.crear');
+        Route::post('web/planes', [PlanController::class, 'guardar'])->name('web.planes.guardar');
+        Route::get('web/planes/{plan}/editar', [PlanController::class, 'editar'])->whereNumber('plan')->name('web.planes.editar');
+        Route::put('web/planes/{plan}', [PlanController::class, 'actualizar'])->whereNumber('plan')->name('web.planes.actualizar');
+        Route::delete('web/planes/{plan}', [PlanController::class, 'eliminar'])->whereNumber('plan')->name('web.planes.eliminar');
+        Route::patch('api/planes/orden', [PlanController::class, 'ordenar'])->name('api.planes.orden');
 
         // FASE 10 — Preguntas frecuentes
         Route::get('preguntas-frecuentes', [FaqController::class, 'index'])->name('faqs');

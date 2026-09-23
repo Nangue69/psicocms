@@ -529,3 +529,27 @@ Hecho! haz el commit
 ```
 
 **Resultado:** FASE 10 marcada como validada y guardada en git.
+
+---
+
+## Prompt 37 — 2026-09-23
+
+```
+Procede a hacer la FASE 11
+(+ bloque de contexto, jerarquía de conflicto, reglas de ejecución, reglas SDD, control de consistencia,
+alcance y salida esperada; mismo bloque que en las fases anteriores)
+```
+
+**Resultado:** FASE 11 implementada: información pública en cuatro pestañas que guardan sin recargar
+(identidad, contacto, sobre mí y SEO) y CRUD completos de servicios, especialidades y planes, los tres con
+orden arrastrable y selector de icono. Pendiente de validación manual.
+
+---
+
+## Prompt 38 — 2026-09-23
+
+```
+Funciona muy bien. Haz el commit
+```
+
+**Resultado:** FASE 11 marcada como validada y guardada en git.

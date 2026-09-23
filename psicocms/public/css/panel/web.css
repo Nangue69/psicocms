@@ -1,0 +1,245 @@
+/* ==========================================================================
+   Gestion web: informacion publica, servicios, especialidades y planes
+   ========================================================================== */
+
+.web__columnas {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 38rem;
+    align-items: start;
+    gap: 2.4rem;
+}
+
+.web__lateral {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    min-width: 0;
+}
+
+.web__lateral-pegajoso {
+    position: sticky;
+    top: calc(var(--panel-alto-cabecera) + 2rem);
+}
+
+/* --- Fichas ordenables (servicios, especialidades, planes) ------------------------ */
+
+.fichas {
+    display: flex;
+    flex-direction: column;
+}
+
+.ficha {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    padding: 1.4rem 2rem;
+    border-bottom: 0.1rem solid var(--panel-borde);
+    background: var(--panel-superficie);
+    transition: background-color var(--panel-transicion), opacity var(--panel-transicion);
+}
+
+.ficha:last-child {
+    border-bottom: 0;
+}
+
+.ficha:hover {
+    background: var(--panel-superficie-alterna);
+}
+
+.ficha--oculta {
+    opacity: 0.6;
+}
+
+.ficha--editando {
+    background: var(--panel-primario-suave);
+}
+
+.ficha__asa {
+    display: grid;
+    place-items: center;
+    width: 2.8rem;
+    height: 2.8rem;
+    flex-shrink: 0;
+    color: var(--panel-texto-tenue);
+    cursor: grab;
+}
+
+.ficha__icono {
+    display: grid;
+    place-items: center;
+    width: 4.4rem;
+    height: 4.4rem;
+    flex-shrink: 0;
+    border-radius: 1.2rem;
+    background: var(--panel-primario-suave);
+    color: var(--panel-primario);
+    font-size: 1.8rem;
+}
+
+.ficha__imagen {
+    width: 6.4rem;
+    height: 4.8rem;
+    flex-shrink: 0;
+    object-fit: cover;
+    border-radius: var(--panel-radio-pequeno);
+}
+
+.ficha__textos {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.2rem;
+    min-width: 0;
+}
+
+.ficha__titulo {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+    font-weight: 500;
+}
+
+.ficha__detalle {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ficha__acciones {
+    display: flex;
+    align-items: center;
+    gap: 0.2rem;
+    flex-shrink: 0;
+}
+
+.plan__precio {
+    flex-shrink: 0;
+    color: var(--panel-texto);
+    font-size: 1.8rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.plan__precio small {
+    color: var(--panel-texto-suave);
+    font-size: 1.2rem;
+    font-weight: 400;
+}
+
+.planes__grupo {
+    margin-bottom: 2rem;
+}
+
+/* --- Selector de icono ------------------------------------------------------------- */
+
+.selector-icono__actual {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+}
+
+.icono-previa {
+    display: grid;
+    place-items: center;
+    width: 4.8rem;
+    height: 4.8rem;
+    flex-shrink: 0;
+    border-radius: 1.2rem;
+    background: var(--panel-primario-suave);
+    color: var(--panel-primario);
+    font-size: 2rem;
+}
+
+.selector-icono__lista {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1.2rem;
+}
+
+.icono-opcion {
+    display: grid;
+    place-items: center;
+    width: 4rem;
+    height: 4rem;
+    border: 0.1rem solid var(--panel-borde-fuerte);
+    border-radius: var(--panel-radio-pequeno);
+    background: var(--panel-superficie);
+    color: var(--panel-texto-suave);
+    font-size: 1.5rem;
+    transition: border-color var(--panel-transicion), background-color var(--panel-transicion), color var(--panel-transicion);
+}
+
+.icono-opcion:hover {
+    border-color: var(--panel-primario);
+    color: var(--panel-primario);
+}
+
+.icono-opcion--activo {
+    border-color: var(--panel-primario);
+    background: var(--panel-primario);
+    color: var(--panel-primario-texto);
+}
+
+/* --- Ventajas de un plan ------------------------------------------------------------ */
+
+.caracteristicas {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    margin-bottom: 1.2rem;
+}
+
+.caracteristica {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.servicio-imagen {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.servicio-imagen .subida-imagen {
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.servicio-imagen .subida-imagen__caja {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+}
+
+/* --- Responsive ---------------------------------------------------------------------- */
+
+@media (max-width: 1200px) {
+    .web__columnas {
+        grid-template-columns: 1fr;
+    }
+
+    .web__lateral-pegajoso {
+        position: static;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .ficha {
+        flex-wrap: wrap;
+        padding: 1.2rem 1.4rem;
+    }
+
+    .ficha__textos {
+        flex-basis: calc(100% - 9rem);
+    }
+
+    .ficha__detalle {
+        white-space: normal;
+    }
+
+    .ficha__acciones {
+        margin-left: auto;
+    }
+}

@@ -32,6 +32,8 @@ class AjustesSeeder extends Seeder
                 'numero_colegiado' => '',
                 'descripcion_corta' => 'Psicología y asesoramiento',
                 'sobre_mi' => ['', 'html'],
+                'formacion' => ['', 'html'],
+                'enfoque_terapeutico' => ['', 'html'],
                 'anios_experiencia' => ['10', 'numero'],
             ],
             'contacto' => [
@@ -86,6 +88,7 @@ class AjustesSeeder extends Seeder
                 'seo_titulo' => '',
                 'seo_descripcion' => '',
                 'seo_google_verificacion' => '',
+                'seo_robots' => 'indexar',
             ],
             'frases' => [
                 'frase_hero_badge' => '100% resultados positivos',

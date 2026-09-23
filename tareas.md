@@ -3,7 +3,7 @@
 Estado de cada subtarea del `plan-implementacion.md`.
 Leyenda: `[ ]` pendiente · `[~]` en curso · `[x]` completada · `[!]` bloqueada
 
-**Fases completadas: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 y 10. Siguiente: FASE 11.**
+**Fases completadas: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 y 11. Siguiente: FASE 12.**
 
 ---
 
@@ -213,16 +213,19 @@ Leyenda: `[ ]` pendiente · `[~]` en curso · `[x]` completada · `[!]` bloquead
       movido a `componentes.css`
 - [x] Validación manual del usuario — **validada el 2026-09-23**
 
-## FASE 11 — Información pública
+## FASE 11 — Información pública ✅
 
-- [ ] Pestaña Identidad
-- [ ] Pestaña Contacto
-- [ ] Pestaña Sobre mí
-- [ ] CRUD de Servicios
-- [ ] CRUD de Especialidades
-- [ ] CRUD de Planes y precios
-- [ ] Pestaña SEO
-- [ ] Invalidación de caché al guardar
+- [x] Pestañas de información pública: Identidad · Contacto · Sobre mí · Google y SEO
+- [x] Cada pestaña guarda **sin recargar la página** (`formulario-ajax.js`), con los errores en su campo
+- [x] Identidad: nombre público, frase de bienvenida con palabra destacada, descripción corta, nº de colegiada y foto principal
+- [x] Contacto: teléfono, WhatsApp, email, horario, dirección, ciudad, código postal y enlace del mapa
+- [x] Sobre mí: presentación, formación y enfoque terapéutico con el editor, más años de experiencia
+- [x] SEO: título y descripción para Google, código de verificación y elección de aparecer o no en buscadores
+- [x] CRUD de servicios (frase corta, descripción con editor, icono, imagen 4:3, visible) con orden arrastrable
+- [x] CRUD de especialidades (nombre, descripción, icono, visible) con orden arrastrable y alta en la misma página
+- [x] CRUD de planes por modalidad (precio, periodo, lista de ventajas, icono, destacado, visible) con orden arrastrable
+- [x] Componente reutilizable `<x-panel.selector-icono>` con vista previa y sugerencias
+- [x] Validación manual del usuario — **validada el 2026-09-23**
 
 ## FASE 12 — Sistema de temas
 
