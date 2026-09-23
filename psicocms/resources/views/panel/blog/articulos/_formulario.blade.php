@@ -110,7 +110,7 @@
             <x-panel.tarjeta titulo="Imagen destacada" icono="fa-regular fa-image">
                 <div class="articulo-imagen">
                     <x-panel.subida-imagen name="imagen" etiqueta="Imagen del artículo" :actual="$articulo->imagen_url"
-                        ayuda="Se recorta en formato panorámico (16:9). Mejor de 1600 × 900 píxeles. JPG, PNG o WEBP de hasta 4 MB." />
+                        ayuda="Se recorta en formato panorámico (16:9). Lo ideal son 1600 × 900 píxeles; si es más pequeña también vale, pero puede verse algo borrosa. JPG, PNG o WEBP de hasta 4 MB." />
                     @if ($articulo->imagen)
                         <label class="casilla">
                             <input type="checkbox" name="quitar_imagen" value="1" @checked(old('quitar_imagen'))>

@@ -760,9 +760,11 @@ de artículos sin categoría.
 
 **Validada por el usuario el 2026-09-22:** dos artículos creados con imágenes dentro del texto, sin correcciones.
 
-**Anotado para más adelante:** la imagen destacada exige al menos 600 × 300 px (`GuardarArticuloRequest`) y la
-usuaria se topó con ese aviso al subir una foto pequeña. Si vuelve a molestar, basta con bajar o quitar esa
-regla de dimensiones: el recorte a 16:9 funciona con cualquier tamaño.
+**Ajuste posterior (2026-09-23):** el mínimo de la imagen destacada era de 600 × 300 px y dejaba fuera fotos
+pequeñas que la usuaria quería usar. Ahora el mínimo es **320 × 180 px** y, cuando la imagen subida mide menos
+de 1200 px de ancho (`ArticuloController::ANCHO_RECOMENDADO`), en lugar de rechazarla se guarda y se muestra un
+toast de atención diciendo cuánto mide y que puede verse borrosa. El recorte a 16:9 nunca amplía la imagen, así
+que una foto pequeña se guarda pequeña; el aviso es la única consecuencia.
 
 ---
 

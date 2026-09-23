@@ -35,7 +35,7 @@ class GuardarArticuloRequest extends FormRequest
             'categoria_id' => ['nullable', 'integer', 'exists:categorias_blog,id'],
             'estado' => ['required', Rule::in(['borrador', 'publicado'])],
             'publicado_en' => ['nullable', 'date_format:Y-m-d\TH:i'],
-            'imagen' => ['nullable', 'file', 'mimes:jpg,jpeg,png,webp', 'max:4096', 'dimensions:min_width=600,min_height=300'],
+            'imagen' => ['nullable', 'file', 'mimes:jpg,jpeg,png,webp', 'max:4096', 'dimensions:min_width=320,min_height=180'],
             'quitar_imagen' => ['nullable', 'boolean'],
             'meta_titulo' => ['nullable', 'string', 'max:70'],
             'meta_descripcion' => ['nullable', 'string', 'max:160'],
@@ -54,7 +54,7 @@ class GuardarArticuloRequest extends FormRequest
             'publicado_en.date_format' => 'La fecha de publicación no es válida.',
             'imagen.mimes' => 'La imagen debe ser JPG, PNG o WEBP.',
             'imagen.max' => 'La imagen puede pesar como mucho 4 MB.',
-            'imagen.dimensions' => 'La imagen es demasiado pequeña: usa una de al menos 600 × 300 píxeles (mejor 1600 × 900).',
+            'imagen.dimensions' => 'La imagen es demasiado pequeña: necesita al menos 320 × 180 píxeles.',
             'meta_titulo.max' => 'El título para Google puede tener como mucho 70 caracteres.',
             'meta_descripcion.max' => 'La descripción para Google puede tener como mucho 160 caracteres.',
         ];

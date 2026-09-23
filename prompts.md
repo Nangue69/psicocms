@@ -591,3 +591,25 @@ hagamos ese commit y sigamos adelante
 
 **Resultado:** FASE 12 validada y guardada en git. Las miniaturas reales de los temas quedan aplazadas
 (deuda conocida nº 4).
+
+---
+
+## Prompt 42 — 2026-09-23
+
+```
+primero me gustaria rellenar un hueco pendiente referente a las imagenes destacadas de los artículos.
+No las pude subir por ser muy pequeñas y no cumplir con el requisito de tamaño. Podriamos ajustarlo
+para insertarlas?
+```
+
+**Resultado:** el mínimo de la imagen destacada baja de 600 × 300 a 320 × 180 px y, por debajo de 1200 px de
+ancho, en lugar de rechazarla se guarda y se avisa con un toast de que puede verse borrosa.
+
+---
+
+## Prompt 43 — 2026-09-23
+
+```
+Ha quedado muy bien. Sigamos con la fase 13. Sigue exctamente los mismos parámetros indicados en las
+fases anteriores
+```

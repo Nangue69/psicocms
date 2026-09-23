@@ -11,11 +11,14 @@ use App\Support\Slug;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\UploadedFile;
 use Illuminate\View\View;
 
 class ArticuloController extends Controller
 {
     private const POR_PAGINA = 10;
+
+    private const ANCHO_RECOMENDADO = 1200;
 
     public function __construct(private BlogService $blog) {}
 
@@ -67,7 +70,8 @@ class ArticuloController extends Controller
 
         return redirect()
             ->route('panel.blog.articulos.editar', $articulo)
-            ->with('exito', $this->mensajeGuardado($articulo, 'creado'));
+            ->with('exito', $this->mensajeGuardado($articulo, 'creado'))
+            ->with('aviso', $this->avisoImagenPequena($peticion->file('imagen')));
     }
 
     public function editar(Articulo $articulo): View
@@ -81,7 +85,8 @@ class ArticuloController extends Controller
 
         return redirect()
             ->route('panel.blog.articulos.editar', $articulo)
-            ->with('exito', $this->mensajeGuardado($articulo, 'guardado'));
+            ->with('exito', $this->mensajeGuardado($articulo, 'guardado'))
+            ->with('aviso', $this->avisoImagenPequena($peticion->file('imagen')));
     }
 
     public function eliminar(Articulo $articulo): RedirectResponse
@@ -111,6 +116,25 @@ class ArticuloController extends Controller
             'articulo' => $articulo,
             'categorias' => CategoriaBlog::ordenadas()->pluck('nombre', 'id')->all(),
         ];
+    }
+
+    /**
+     * La imagen se acepta aunque sea pequeña, pero se avisa de que puede verse borrosa.
+     */
+    private function avisoImagenPequena(?UploadedFile $imagen): ?string
+    {
+        if (! $imagen) {
+            return null;
+        }
+
+        $medidas = @getimagesize($imagen->getRealPath());
+
+        if (! $medidas || $medidas[0] >= self::ANCHO_RECOMENDADO) {
+            return null;
+        }
+
+        return "La imagen se ha guardado, pero mide {$medidas[0]} px de ancho: en pantallas grandes puede verse borrosa. "
+            .'Lo ideal son '.self::ANCHO_RECOMENDADO.' px o más.';
     }
 
     private function mensajeGuardado(Articulo $articulo, string $accion): string
