@@ -5,8 +5,8 @@ actualiza tras cada cambio relevante. Si hay discrepancia entre el código y est
 código y el mapa se corrige.
 
 **Última actualización:** 2026-09-23
-**Fases completadas:** FASE 0 (andamiaje) · FASE 1 (asistente de instalación) · FASE 2 (autenticación) · FASE 3 (layout y menú) · FASE 4 (inicio, disponibilidad y citas) · FASE 5 (calendario) · FASE 6 (blog y editor WYSIWYG) · FASE 7 (pacientes) · FASE 8 (historias clínicas) · FASE 9 (documentos de protección de datos)
-**Siguiente fase:** FASE 10 (preguntas frecuentes)
+**Fases completadas:** FASE 0 (andamiaje) · FASE 1 (asistente de instalación) · FASE 2 (autenticación) · FASE 3 (layout y menú) · FASE 4 (inicio, disponibilidad y citas) · FASE 5 (calendario) · FASE 6 (blog y editor WYSIWYG) · FASE 7 (pacientes) · FASE 8 (historias clínicas) · FASE 9 (documentos de protección de datos) · FASE 10 (preguntas frecuentes)
+**Siguiente fase:** FASE 11 (información pública)
 
 ---
 
@@ -29,6 +29,7 @@ código y el mapa se corrige.
 | Pacientes (FASE 7) | ✅ Listado con filtros, ficha con pestañas, alta y edición manual, borrado suave con recuperación y autocompletado en las citas |
 | Historias clínicas (FASE 8) | ✅ Línea de tiempo por paciente, anotaciones con editor y adjuntos privados servidos solo con sesión |
 | Documentos legales (FASE 9) | ✅ Plantilla editable del consentimiento y PDF descargable, vacío o relleno con los datos del paciente |
+| Preguntas frecuentes (FASE 10) | ✅ CRUD con respuesta con formato, orden arrastrable, interruptor de visibilidad y vista previa en acordeón |
 | Web pública | ⬜ FASE 16 |
 | Temas | ⚙️ `TemaService` + 5 `theme.json` + previews. Las plantillas Blade llegan en la FASE 12 |
 
@@ -67,7 +68,7 @@ Spec-D-D/
     │   ├── Http/Controllers/Panel/{InicioController, SeccionPendienteController, GuiaComponentesController,
     │   │                          DisponibilidadController, PeriodoVacacionesController, CitaController,
     │   │                          CalendarioController, ArticuloController, CategoriaBlogController,
-    │   │                          PacienteController, HistoriaController, DocumentoController}
+    │   │                          PacienteController, HistoriaController, DocumentoController, FaqController}
     │   ├── Http/Controllers/Panel/Api/{DisponibilidadApiController, SubirImagenController}.php
     │   ├── Http/Middleware/{VerificarInstalacion, BloquearSiInstalado, RedirigirSiAutenticada}
     │   ├── Http/Requests/Instalacion/{BaseDatos, Cuenta, InformacionPublica, Foto, Tema}Request
@@ -75,7 +76,8 @@ Spec-D-D/
     │   ├── Http/Requests/Panel/{GuardarDisponibilidad, Modalidad, ModoVacaciones, PeriodoVacaciones,
     │   │                        GuardarCita, CambiarEstadoCita, ConsultarHuecos, RangoCalendario, MoverCita,
     │   │                        GuardarArticulo, GuardarCategoria, EliminarCategoria, OrdenarCategorias,
-    │   │                        SubirImagenEditor, GuardarPaciente, GuardarSesion, GuardarPlantilla,
+    │   │                        SubirImagenEditor, GuardarPaciente, GuardarSesion, GuardarPlantilla, GuardarFaq,
+    │   │                        OrdenarFaqs,
     │   │                        Consentimiento}Request
     │   ├── Rules/HuecoDisponible.php
     │   ├── Console/Commands/DatosPrueba.php   (psicocms:datos-prueba [--borrar])
@@ -99,6 +101,7 @@ Spec-D-D/
     │   ├── panel/blog/categorias/index.blade.php
     │   ├── panel/pacientes/{index, crear, editar, ver, _formulario}.blade.php
     │   ├── panel/historias/{index, crear, editar, _formulario, _linea-tiempo}.blade.php
+    │   ├── panel/faqs/{index, crear, editar, _formulario}.blade.php
     │   ├── panel/config/documentos.blade.php · panel/pacientes/_documentos.blade.php
     │   ├── pdf/documento.blade.php   (hoja de estilos propia para DomPDF)
     │   ├── publico/provisional.blade.php
@@ -107,12 +110,12 @@ Spec-D-D/
     │   ├── css/{instalacion.css, fuentes.css, acceso.css}
     │   ├── css/panel/{variables, base, layout, componentes, formularios, tablas, modales, inicio, guia-componentes,
     │   │              disponibilidad, citas, calendario, blog, editor, pacientes,
-    │   │              historias, documentos}.css
+    │   │              historias, documentos, faqs}.css
     │   ├── js/instalacion/{paso1,paso2,paso3,paso4,paso5}.js
     │   ├── js/acceso.js
     │   ├── js/panel/{preferencias-iniciales, sesion-navegador, sidebar, modales, toasts, confirmar, interfaz, subida-imagen,
     │   │             disponibilidad, citas-formulario, citas-listado, calendario, editor, blog-articulo, blog-categorias,
-    │   │             historias, documentos}.js
+    │   │             historias, documentos, faqs, ordenable}.js
     │   ├── fonts/           7 WOFF2 (lexend 300-700, castoro regular+italic)
     │   ├── img/             34 imágenes de stock optimizadas
     │   ├── themes/<tema>/preview.jpg
@@ -171,6 +174,14 @@ Coinciden con `plan-implementacion.md` §2. Detalles relevantes implementados:
 | DELETE | `/panel-psicologa/citas/{cita}` | `panel.citas.eliminar` | `instalado`, `auth` (soft delete) |
 | GET | `/panel-psicologa/api/disponibilidad` | `panel.api.disponibilidad` | `instalado`, `auth` (`?fecha=&modalidad=&cita_id=` → JSON) |
 | GET | `/panel-psicologa/api/pacientes/por-telefono` | `panel.api.pacientes.telefono` | `instalado`, `auth` (`?telefono=` → `{existe, nombre, apellidos, nombre_completo}`) |
+| GET | `/panel-psicologa/preguntas-frecuentes` | `panel.faqs` | `instalado`, `auth` (`?q=`) |
+| GET | `/panel-psicologa/preguntas-frecuentes/nueva` | `panel.faqs.crear` | `instalado`, `auth` |
+| POST | `/panel-psicologa/preguntas-frecuentes` | `panel.faqs.guardar` | `instalado`, `auth` |
+| GET | `/panel-psicologa/preguntas-frecuentes/{faq}/editar` | `panel.faqs.editar` | `instalado`, `auth` |
+| PUT | `/panel-psicologa/preguntas-frecuentes/{faq}` | `panel.faqs.actualizar` | `instalado`, `auth` |
+| DELETE | `/panel-psicologa/preguntas-frecuentes/{faq}` | `panel.faqs.eliminar` | `instalado`, `auth` |
+| PATCH | `/panel-psicologa/api/faqs/orden` | `panel.api.faqs.orden` | `instalado`, `auth` (`orden[]` → JSON) |
+| PATCH | `/panel-psicologa/api/faqs/{faq}/activa` | `panel.api.faqs.activa` | `instalado`, `auth` (alterna visible → JSON) |
 | GET | `/panel-psicologa/config/documentos` | `panel.config.documentos` | `instalado`, `auth` |
 | PUT | `/panel-psicologa/config/documentos` | `panel.config.documentos.guardar` | `instalado`, `auth` |
 | GET | `/panel-psicologa/config/documentos/pdf` | `panel.config.documentos.pdf` | `instalado`, `auth` (plantilla vacía en PDF) |
@@ -210,7 +221,7 @@ Coinciden con `plan-implementacion.md` §2. Detalles relevantes implementados:
 | GET | `/panel-psicologa/api/calendario/citas` | `panel.api.calendario.citas` | `instalado`, `auth` (`?desde=&hasta=` exclusivo, máx. 100 días → eventos de FullCalendar) |
 | GET | `/panel-psicologa/api/calendario/bloqueos` | `panel.api.calendario.bloqueos` | `instalado`, `auth` (`?desde=&hasta=` → tramos de vacaciones como eventos de fondo) |
 | PATCH | `/panel-psicologa/api/calendario/citas/{cita}/mover` | `panel.api.calendario.mover` | `instalado`, `auth` (`fecha`, `hora_inicio` → JSON; 422 con el motivo si el hueco no vale) |
-| GET | 14 URIs de `MenuPanel::pendientes()` | ver tabla siguiente | `instalado`, `auth` → `SeccionPendienteController` |
+| GET | 13 URIs de `MenuPanel::pendientes()` | ver tabla siguiente | `instalado`, `auth` → `SeccionPendienteController` |
 | GET | `/` | `publico.inicio` | `instalado` (vista provisional) |
 
 Alias de middleware registrados en `bootstrap/app.php`: `instalado` → `VerificarInstalacion`,
@@ -225,7 +236,6 @@ sección, borra su entrada de `pendientes()` y crea la ruta real con el mismo no
 
 | URI (`/panel-psicologa/…`) | Nombre de ruta | Fase |
 |---|---|---|
-| `preguntas-frecuentes` | `panel.faqs` | 10 |
 | `web/informacion` · `web/servicios` · `web/especialidades` · `web/planes` | `panel.web.*` | 11 |
 | `web/temas` | `panel.web.temas` | 12 |
 | `web/imagenes` | `panel.web.imagenes` | 13 |
@@ -327,6 +337,10 @@ sección, borra su entrada de `pendientes()` y crea la ruta real con el mismo no
 | 65 | Los datos se **escapan** al sustituirlos (`e()`) | Un nombre o una dirección con `<` o `&` no puede romper el documento ni colar etiquetas |
 | 66 | La ficha avisa de los datos que faltan antes de descargar (`datosQueFaltan()`) | Compara los huecos que usa la plantilla con lo que hay en la ficha y enlaza a editarla, para no imprimir un documento a medias |
 | 68 | El formulario de cita recoge un **email opcional** que solo rellena la ficha si estaba vacía | Los pacientes creados al apuntar una cita se quedaban sin email y el consentimiento lo necesita. Igual que con el nombre (decisión 33), el dato guardado nunca se sobrescribe desde una cita: para cambiarlo se edita su ficha |
+| 69 | El arrastrar para ordenar se extrae a `ordenable.js` y lo usan categorías del blog y preguntas frecuentes | Es la segunda lista ordenable: se aplica la regla del plan («si algo se repite dos veces, se extrae»). Basta con `data-lista-ordenable` + `data-url-orden` en la lista y `data-orden-id` en cada fila; el guardado por AJAX y las flechas vienen incluidos. También pasan a `componentes.css` el bloque `.contenido-html` (historias y FAQ) y la clase de arrastre |
+| 70 | La vista previa es un acordeón nativo `<details>`/`<summary>` | Sin una línea de JavaScript: funciona con teclado, se puede imprimir y se comporta igual que el que llevará la web pública |
+| 71 | Mostrar u ocultar una pregunta se hace desde su propia fila (AJAX) | Es el cambio más frecuente y no merece entrar a editar; la fila se atenúa al instante y la vista previa refleja el estado al recargar |
+| 72 | La lista de preguntas **no se pagina** | Para ordenarlas hay que verlas todas a la vez: arrastrar entre páginas no funcionaría. Son pocas por naturaleza |
 | 67 | El consentimiento se marca desde la pestaña «Documentos» (interruptor + fecha) | Es donde se descarga el papel para firmar. Sigue siendo el mismo dato de la ficha (`pacientes.consentimiento_datos` y `fecha_consentimiento`), editable también desde el formulario del paciente; si se marca sin fecha, se guarda la de hoy |
 
 ---
@@ -822,6 +836,36 @@ buscador de pacientes y el aviso de teléfono conocido lo rellenan solos.
 
 **Validada por el usuario el 2026-09-23**, con una corrección y dos ajustes (arriba). Descartado, por no
 verlo necesario, un botón de «ver un ejemplo relleno» en la pantalla de la plantilla.
+
+---
+
+## FASE 10 — Preguntas frecuentes (completada y validada el 2026-09-23)
+
+**Pantalla** `/panel-psicologa/preguntas-frecuentes` (`panel/faqs/index.blade.php` + `faqs.js` + `faqs.css`),
+en dos columnas:
+- **Tus preguntas**: contador «N de M visibles», buscador por pregunta o respuesta y lista ordenable. Cada
+  fila lleva el asa de arrastre, la pregunta, el principio de la respuesta en texto plano, el interruptor de
+  visibilidad (AJAX) y los botones de subir, bajar, editar y eliminar (con confirmación). Estados vacíos
+  distintos para «sin preguntas» y «sin resultados».
+- **Así se verán en tu web**: acordeón con las preguntas visibles, en el mismo orden, con su respuesta con
+  formato. Si no hay ninguna visible, lo dice.
+
+**Alta y edición** (`_formulario.blade.php` + `GuardarFaqRequest`): pregunta, respuesta con el editor de la
+F6 (el HTML se limpia con `HtmlSeguro`) e interruptor de visibilidad. Al crear, la pregunta se coloca la
+última del orden.
+
+**Datos**: las 5 preguntas de ejemplo que sembró la instalación ya aparecen aquí.
+
+### Comprobado en este estado (solo estático, sin pruebas funcionales por indicación de la usuaria)
+
+- `php -l` limpio en todo lo nuevo, `route:list` muestra las 8 rutas nuevas y las **126 vistas compiladas
+  pasan `php -l`** (la comprobación que se añadió tras el error de la F9).
+- `node --check` en `faqs.js`, `ordenable.js` y `blog-categorias.js` (recortado).
+- Sin sesión, `/preguntas-frecuentes` → 302 al login.
+- Auditoría de `CLAUDE.md` en lo nuevo: sin `innerHTML`, `var`, `alert/confirm/prompt` ni colores fuera de
+  `variables.css`.
+
+**Validada por el usuario el 2026-09-23:** todo correcto, sin correcciones.
 
 ---
 

@@ -10,6 +10,7 @@ use App\Http\Controllers\Panel\CategoriaBlogController;
 use App\Http\Controllers\Panel\CitaController;
 use App\Http\Controllers\Panel\DisponibilidadController;
 use App\Http\Controllers\Panel\DocumentoController;
+use App\Http\Controllers\Panel\FaqController;
 use App\Http\Controllers\Panel\GuiaComponentesController;
 use App\Http\Controllers\Panel\HistoriaController;
 use App\Http\Controllers\Panel\InicioController;
@@ -103,6 +104,16 @@ Route::middleware('instalado')->group(function () {
         Route::delete('pacientes/{paciente}', [PacienteController::class, 'eliminar'])->whereNumber('paciente')->name('pacientes.eliminar');
         Route::post('pacientes/{paciente}/restaurar', [PacienteController::class, 'restaurar'])->whereNumber('paciente')->name('pacientes.restaurar');
         Route::get('api/pacientes/buscar', [PacienteController::class, 'buscar'])->name('api.pacientes.buscar');
+
+        // FASE 10 — Preguntas frecuentes
+        Route::get('preguntas-frecuentes', [FaqController::class, 'index'])->name('faqs');
+        Route::get('preguntas-frecuentes/nueva', [FaqController::class, 'crear'])->name('faqs.crear');
+        Route::post('preguntas-frecuentes', [FaqController::class, 'guardar'])->name('faqs.guardar');
+        Route::get('preguntas-frecuentes/{faq}/editar', [FaqController::class, 'editar'])->whereNumber('faq')->name('faqs.editar');
+        Route::put('preguntas-frecuentes/{faq}', [FaqController::class, 'actualizar'])->whereNumber('faq')->name('faqs.actualizar');
+        Route::delete('preguntas-frecuentes/{faq}', [FaqController::class, 'eliminar'])->whereNumber('faq')->name('faqs.eliminar');
+        Route::patch('api/faqs/orden', [FaqController::class, 'ordenar'])->name('api.faqs.orden');
+        Route::patch('api/faqs/{faq}/activa', [FaqController::class, 'activa'])->whereNumber('faq')->name('api.faqs.activa');
 
         // FASE 9 — Documentos de proteccion de datos
         Route::get('config/documentos', [DocumentoController::class, 'editar'])->name('config.documentos');

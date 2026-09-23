@@ -3,7 +3,7 @@
 Estado de cada subtarea del `plan-implementacion.md`.
 Leyenda: `[ ]` pendiente · `[~]` en curso · `[x]` completada · `[!]` bloqueada
 
-**Fases completadas: 0, 1, 2, 3, 4, 5, 6, 7, 8 y 9. Siguiente: FASE 10.**
+**Fases completadas: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 y 10. Siguiente: FASE 11.**
 
 ---
 
@@ -202,12 +202,16 @@ Leyenda: `[ ]` pendiente · `[~]` en curso · `[x]` completada · `[!]` bloquead
 - [x] Ajuste: campo de email opcional en el formulario de cita (se guarda en la ficha solo si estaba vacía)
 - [x] Validación manual del usuario — **validada el 2026-09-23**
 
-## FASE 10 — Preguntas frecuentes
+## FASE 10 — Preguntas frecuentes ✅
 
-- [ ] CRUD con respuesta en Jodit
-- [ ] Orden arrastrable por AJAX
-- [ ] Toggle activa/inactiva
-- [ ] Vista previa en acordeón
+- [x] CRUD completo con la respuesta en el editor de texto
+- [x] Orden arrastrable (o con flechas) guardado solo por AJAX
+- [x] Interruptor «visible en mi web» en cada fila, sin recargar
+- [x] Buscador en preguntas y respuestas, contador de visibles y estados vacíos
+- [x] Vista previa en acordeón dentro del panel, con solo las preguntas visibles y en su orden
+- [x] Reutilización: `ordenable.js` genérico (lo usan categorías del blog y preguntas) y `.contenido-html`
+      movido a `componentes.css`
+- [x] Validación manual del usuario — **validada el 2026-09-23**
 
 ## FASE 11 — Información pública
 

@@ -343,10 +343,6 @@
     background: var(--panel-primario-suave);
 }
 
-.categoria--arrastrando {
-    opacity: 0.45;
-}
-
 .categoria__asa {
     display: grid;
     place-items: center;

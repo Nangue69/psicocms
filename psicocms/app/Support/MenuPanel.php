@@ -95,11 +95,6 @@ class MenuPanel
     public static function pendientes(): array
     {
         return [
-            'faqs' => [
-                'uri' => 'preguntas-frecuentes', 'ruta' => 'panel.faqs',
-                'titulo' => 'Preguntas frecuentes', 'icono' => 'fa-regular fa-circle-question',
-                'descripcion' => 'Las dudas habituales de tus pacientes, con sus respuestas, para mostrarlas en tu web.',
-            ],
             'informacion' => [
                 'uri' => 'web/informacion', 'ruta' => 'panel.web.informacion',
                 'titulo' => 'Información pública', 'icono' => 'fa-regular fa-id-card',

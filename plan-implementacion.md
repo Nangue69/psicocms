@@ -443,7 +443,13 @@ Si `requiere_reconfiguracion` está activo, banner ámbar arriba de la página.
 
 ---
 
-## FASE 10 — Preguntas frecuentes
+## FASE 10 — Preguntas frecuentes — ✅ COMPLETADA
+
+> **Desviaciones aplicadas:** 1) al ser la segunda lista ordenable del panel, el arrastrar se extrae a
+> `public/js/panel/ordenable.js` y las categorías del blog pasan a usarlo (misma conducta, la mitad de
+> código). 2) El acordeón de la vista previa usa `<details>`/`<summary>` nativos: sin JavaScript, accesible
+> con teclado y con el mismo aspecto que la web. 3) La lista **no se pagina**: hacen falta todas a la vez
+> para poder ordenarlas, y son pocas por definición.
 
 - CRUD simple con orden arrastrable (`orden` actualizado por AJAX), toggle de activa/inactiva, respuesta con Jodit, empty state y buscador.
 - Vista previa de acordeón dentro del propio panel para que se vea cómo quedará en la web.

@@ -7,6 +7,7 @@
 @endpush
 
 @push('scripts')
+    <script src="{{ asset_v('js/panel/ordenable.js') }}" defer></script>
     <script src="{{ asset_v('js/panel/blog-categorias.js') }}" defer></script>
 @endpush
 
@@ -28,10 +29,10 @@
                 <x-panel.estado-vacio icono="fa-solid fa-tags" titulo="Todavía no tienes categorías"
                     texto="Crea la primera con el formulario de al lado. Por ejemplo: «Ansiedad y estrés»." />
             @else
-                <ol class="categorias__lista" data-lista-categorias data-url-orden="{{ route('panel.api.blog.categorias.orden') }}">
+                <ol class="categorias__lista" data-lista-ordenable data-url-orden="{{ route('panel.api.blog.categorias.orden') }}">
                     @foreach ($categorias as $categoria)
                         <li @class(['categoria', 'categoria--editando' => $editando?->id === $categoria->id])
-                            data-categoria-id="{{ $categoria->id }}" draggable="true">
+                            data-orden-id="{{ $categoria->id }}" draggable="true">
                             <span class="categoria__asa" aria-hidden="true" title="Arrastra para ordenar">
                                 <i class="fa-solid fa-grip-vertical"></i>
                             </span>

@@ -504,3 +504,28 @@ haz ese commit
 
 **Resultado:** FASE 9 marcada como validada y guardada en git. Se descarta el botón de «ver un ejemplo
 relleno» que se había ofrecido.
+
+---
+
+## Prompt 35 — 2026-09-23
+
+```
+Procede a hacer la FASE 10
+(+ bloque de contexto, jerarquía de conflicto, reglas de ejecución, reglas SDD, control de consistencia,
+alcance y salida esperada; mismo bloque que en las fases anteriores)
+```
+
+**Resultado:** FASE 10 implementada: gestión de preguntas frecuentes con respuesta con formato, orden
+arrastrable guardado solo, interruptor de visibilidad sin recargar, buscador y vista previa en acordeón.
+De paso se extrajo `ordenable.js` (lo comparten ahora las categorías del blog y las preguntas) y los estilos
+del texto con formato pasaron a la hoja compartida. Pendiente de validación manual.
+
+---
+
+## Prompt 36 — 2026-09-23
+
+```
+Hecho! haz el commit
+```
+
+**Resultado:** FASE 10 marcada como validada y guardada en git.
