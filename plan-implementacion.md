@@ -542,7 +542,20 @@ public/themes/{tema}/preview.jpg
 
 ---
 
-## FASE 14 — Tema del panel y secciones activables
+## FASE 14 — Tema del panel y secciones activables — ✅ COMPLETADA
+
+> **Desviaciones aplicadas:** 1) los ocho colores se usan **algo más oscuros** que los hexadecimales del
+> plan (salvia `#4f7a68` en vez de `#6b9080`, ocre `#8d6f35` en vez de `#b59152`…): con los originales el
+> texto blanco encima no llegaba al contraste mínimo. La muestra del selector enseña el tono real, así que lo
+> que se elige es lo que se ve. 2) Los tonos suaves salen de `--panel-primario-rgb` con `rgba()`, así que un
+> color son **cuatro líneas** en vez de una paleta entera; sigue siendo CSS, no se calcula nada en JS.
+> 3) En modo oscuro el color principal se **aclara** y el texto que va encima pasa a ser oscuro: un azul
+> oscuro sobre fondo oscuro no se lee. 4) El `<html>` lo escribe el servidor desde la base de datos, que es
+> la fuente de verdad; `localStorage` queda como espejo para las pantallas que aún no lo traen.
+> 5) `SeccionActiva` queda **registrado y listo** (`->middleware('seccion:blog')`), pero no se engancha a
+> ninguna ruta pública porque todavía no existen: se aplican en la F16. 6) Se corrige de paso un fallo de la
+> F12: ningún `theme.json` declaraba la sección `reservas`, así que su interruptor no controlaba nada y el
+> botón «Pide tu cita» no aparecía en ningún sitio.
 
 ### Claro/oscuro + color primario
 - Botón en el header → modal con: selector Claro/Oscuro (dos tarjetas ilustradas) y **8 colores** con nombre: Azul sereno `#3a5a80` (el actual), Verde salvia `#6b9080`, Lavanda `#7c6bb0`, Terracota `#b07d62`, Turquesa `#3f8f9d`, Ciruela `#8a5a7a`, Ocre suave `#b59152`, Grafito `#4a5568`.

@@ -92,7 +92,7 @@
     height: 1.6rem;
     border-radius: 50%;
     background: var(--color);
-    box-shadow: inset 0 0 0 0.1rem rgba(0, 0, 0, 0.08);
+    box-shadow: inset 0 0 0 0.1rem var(--panel-borde);
 }
 
 .tema__descripcion {

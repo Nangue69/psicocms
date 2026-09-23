@@ -1,0 +1,81 @@
+/* ==========================================================================
+   Secciones activas: interruptores de las partes de la web publica
+   ========================================================================== */
+
+.secciones {
+    display: flex;
+    flex-direction: column;
+    gap: 2.4rem;
+}
+
+.secciones__lista {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    list-style: none;
+}
+
+.seccion {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.6rem;
+    padding: 1.6rem 0;
+    border-bottom: 0.1rem solid var(--panel-borde);
+}
+
+.seccion:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+}
+
+.seccion:first-child {
+    padding-top: 0;
+}
+
+.seccion__icono {
+    display: grid;
+    place-items: center;
+    width: 4rem;
+    height: 4rem;
+    flex-shrink: 0;
+    border-radius: var(--panel-radio-pequeno);
+    background: var(--panel-primario-suave);
+    color: var(--panel-primario);
+    font-size: 1.6rem;
+}
+
+.seccion__textos {
+    flex: 1;
+    min-width: 0;
+}
+
+.seccion__consecuencia {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+    margin-top: 0.8rem;
+    padding-left: 6rem;
+    color: var(--panel-texto-suave);
+    font-size: 1.3rem;
+}
+
+.secciones__acciones {
+    display: flex;
+    justify-content: flex-end;
+}
+
+/* --- Responsive ---------------------------------------------------------------------- */
+
+@media (max-width: 767.98px) {
+    .seccion__icono {
+        display: none;
+    }
+
+    .seccion__consecuencia {
+        padding-left: 0;
+    }
+
+    .secciones__acciones .boton {
+        width: 100%;
+    }
+}

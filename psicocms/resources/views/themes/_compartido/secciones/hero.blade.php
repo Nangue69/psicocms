@@ -27,13 +27,17 @@
             @endif
 
             <div class="hero__acciones">
-                @if (in_array('reservas', $secciones, true))
-                    <a class="boton boton--primario boton--grande" href="{{ $web->enlace('reservas', $modo) }}">
-                        {{ $ajustes['frase_hero_boton'] ?? 'Pide tu cita' }}
+                @php $accion = $web->accionPrincipal($modo, $ajustes['frase_hero_boton'] ?? null); @endphp
+
+                @if ($accion)
+                    <a class="boton boton--primario boton--grande" href="{{ $accion['url'] }}"
+                       @if ($accion['externo']) target="_blank" rel="noopener" @endif>
+                        @if ($accion['icono'])<i class="{{ $accion['icono'] }}" aria-hidden="true"></i>@endif
+                        {{ $accion['texto'] }}
                     </a>
                 @endif
 
-                @if ($contacto['whatsapp_enlace'])
+                @if ($contacto['whatsapp_enlace'] && ($accion['url'] ?? null) !== $contacto['whatsapp_enlace'])
                     <a class="boton boton--contorno boton--grande" href="{{ $contacto['whatsapp_enlace'] }}" target="_blank" rel="noopener">
                         <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Escríbeme
                     </a>

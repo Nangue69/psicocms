@@ -2,6 +2,7 @@
 
 use App\Http\Middleware\BloquearSiInstalado;
 use App\Http\Middleware\RedirigirSiAutenticada;
+use App\Http\Middleware\SeccionActiva;
 use App\Http\Middleware\VerificarInstalacion;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -20,6 +21,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'instalado' => VerificarInstalacion::class,
             'sin.instalar' => BloquearSiInstalado::class,
             'invitada' => RedirigirSiAutenticada::class,
+            'seccion' => SeccionActiva::class,
         ]);
 
         $middleware->redirectGuestsTo(fn () => route('acceso.formulario'));

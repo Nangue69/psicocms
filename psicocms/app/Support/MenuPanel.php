@@ -105,11 +105,6 @@ class MenuPanel
                 'titulo' => 'Redes sociales', 'icono' => 'fa-solid fa-share-nodes',
                 'descripcion' => 'Los enlaces a tus redes para que aparezcan en tu web.',
             ],
-            'secciones' => [
-                'uri' => 'config/secciones', 'ruta' => 'panel.config.secciones',
-                'titulo' => 'Secciones activas', 'icono' => 'fa-solid fa-toggle-on',
-                'descripcion' => 'Activa o desactiva partes de tu web, como el blog o las reservas online.',
-            ],
             'email' => [
                 'uri' => 'config/email', 'ruta' => 'panel.config.email',
                 'titulo' => 'Email y notificaciones', 'icono' => 'fa-regular fa-envelope',

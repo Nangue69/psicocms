@@ -1,16 +1,23 @@
 /* ==========================================================================
    Variables del panel (roles semanticos)
-   UNICO archivo del panel con colores. El resto de hojas solo usa estas variables:
-   asi la FASE 14 (claro/oscuro + 8 colores primarios) solo tiene que redefinirlas.
+   UNICO archivo del panel con colores. El resto de hojas solo usa estas variables.
+
+   Se combinan dos ejes, ambos en el <html>:
+     data-tema  = claro | oscuro
+     data-color = azul | salvia | lavanda | terracota | turquesa | ciruela | ocre | grafito
+
+   Los tonos suaves salen de --panel-primario-rgb, asi que un color nuevo son cuatro lineas
+   y nunca hay que calcular colores en JavaScript.
    ========================================================================== */
 
 :root {
-    /* Marca */
+    /* Marca: el color concreto lo pone el bloque [data-color] correspondiente */
     --panel-primario: #3a5a80;
     --panel-primario-hover: #2f4a6b;
-    --panel-primario-suave: #e8eff7;
+    --panel-primario-rgb: 58, 90, 128;
     --panel-primario-texto: #ffffff;
-    --panel-anillo-foco: rgba(58, 90, 128, 0.22);
+    --panel-primario-suave: rgba(var(--panel-primario-rgb), 0.12);
+    --panel-anillo-foco: rgba(var(--panel-primario-rgb), 0.22);
 
     /* Superficies */
     --panel-fondo: #f6f8fb;
@@ -43,8 +50,8 @@
     --panel-peligro: #c0392b;
     --panel-peligro-hover: #a53024;
     --panel-peligro-suave: #fdecea;
-    --panel-info: #3a5a80;
-    --panel-info-suave: #e8eff7;
+    --panel-info: var(--panel-primario);
+    --panel-info-suave: var(--panel-primario-suave);
 
     /* Acentos (badges de modalidad y etiquetas) */
     --panel-salvia: #4f7a45;
@@ -67,4 +74,183 @@
 
     /* Tipografia */
     --panel-fuente: "lexend", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* ==========================================================================
+   Los 8 colores principales
+   Tonos escogidos para que el texto blanco encima se lea con holgura.
+   ========================================================================== */
+
+[data-color="azul"] {
+    --panel-primario: #3a5a80;
+    --panel-primario-hover: #2f4a6b;
+    --panel-primario-rgb: 58, 90, 128;
+}
+
+[data-color="salvia"] {
+    --panel-primario: #4f7a68;
+    --panel-primario-hover: #416353;
+    --panel-primario-rgb: 79, 122, 104;
+}
+
+[data-color="lavanda"] {
+    --panel-primario: #6b58a8;
+    --panel-primario-hover: #5a4890;
+    --panel-primario-rgb: 107, 88, 168;
+}
+
+[data-color="terracota"] {
+    --panel-primario: #9a6448;
+    --panel-primario-hover: #82523a;
+    --panel-primario-rgb: 154, 100, 72;
+}
+
+[data-color="turquesa"] {
+    --panel-primario: #2f7684;
+    --panel-primario-hover: #26616d;
+    --panel-primario-rgb: 47, 118, 132;
+}
+
+[data-color="ciruela"] {
+    --panel-primario: #7a4c6a;
+    --panel-primario-hover: #653e58;
+    --panel-primario-rgb: 122, 76, 106;
+}
+
+[data-color="ocre"] {
+    --panel-primario: #8d6f35;
+    --panel-primario-hover: #755c2b;
+    --panel-primario-rgb: 141, 111, 53;
+}
+
+[data-color="grafito"] {
+    --panel-primario: #414b5c;
+    --panel-primario-hover: #343c4a;
+    --panel-primario-rgb: 65, 75, 92;
+}
+
+/* ==========================================================================
+   Tema oscuro
+   ========================================================================== */
+
+[data-tema="oscuro"] {
+    /* Superficies */
+    --panel-fondo: #131a22;
+    --panel-superficie: #1b242e;
+    --panel-superficie-alterna: #202b36;
+    --panel-superficie-hover: #273341;
+    --panel-menu: #1b242e;
+    --panel-cabecera: rgba(27, 36, 46, 0.92);
+    --panel-velo: rgba(5, 9, 14, 0.62);
+
+    /* Texto */
+    --panel-texto: #e8edf3;
+    --panel-texto-suave: #a9b6c4;
+    --panel-texto-tenue: #7d8b9a;
+    --panel-texto-invertido: #131a22;
+
+    /* Bordes y sombras */
+    --panel-borde: #2c3845;
+    --panel-borde-fuerte: #3b4a5a;
+    --panel-sombra-suave: 0 0.1rem 0.3rem rgba(0, 0, 0, 0.3), 0 0.4rem 1.2rem rgba(0, 0, 0, 0.22);
+    --panel-sombra: 0 0.2rem 0.6rem rgba(0, 0, 0, 0.34), 0 0.8rem 2.4rem rgba(0, 0, 0, 0.28);
+    --panel-sombra-alta: 0 1.2rem 4rem rgba(0, 0, 0, 0.5);
+    --panel-sombra-perilla: 0 0.1rem 0.3rem rgba(0, 0, 0, 0.5);
+
+    /* Estados: tonos mas claros para que se lean sobre fondo oscuro */
+    --panel-exito: #63c295;
+    --panel-exito-suave: rgba(99, 194, 149, 0.16);
+    --panel-aviso: #e0b45c;
+    --panel-aviso-suave: rgba(224, 180, 92, 0.16);
+    --panel-peligro: #f08379;
+    --panel-peligro-hover: #f59a92;
+    --panel-peligro-suave: rgba(240, 131, 121, 0.16);
+
+    /* Acentos */
+    --panel-salvia: #8cc07f;
+    --panel-salvia-suave: rgba(140, 192, 127, 0.16);
+    --panel-lavanda: #a394e0;
+    --panel-lavanda-suave: rgba(163, 148, 224, 0.16);
+
+    /* Calendario */
+    --panel-calendario-fuera: rgba(255, 255, 255, 0.05);
+    --panel-calendario-vacaciones: rgba(224, 180, 92, 0.16);
+}
+
+/* El tono suave del color principal necesita algo mas de cuerpo sobre fondo oscuro */
+[data-tema="oscuro"] {
+    --panel-primario-suave: rgba(var(--panel-primario-rgb), 0.2);
+}
+
+/*
+ * En oscuro el color principal se aclara (si no, un azul oscuro sobre fondo oscuro no se lee)
+ * y el texto que va encima pasa a ser oscuro.
+ */
+[data-tema="oscuro"] {
+    --panel-primario-texto: #101820;
+}
+
+[data-tema="oscuro"][data-color="azul"] {
+    --panel-primario: #7ea6d6;
+    --panel-primario-hover: #92b4de;
+    --panel-primario-rgb: 126, 166, 214;
+}
+
+[data-tema="oscuro"][data-color="salvia"] {
+    --panel-primario: #7fb79f;
+    --panel-primario-hover: #92c4ad;
+    --panel-primario-rgb: 127, 183, 159;
+}
+
+[data-tema="oscuro"][data-color="lavanda"] {
+    --panel-primario: #a394e0;
+    --panel-primario-hover: #b3a6e8;
+    --panel-primario-rgb: 163, 148, 224;
+}
+
+[data-tema="oscuro"][data-color="terracota"] {
+    --panel-primario: #d09a7c;
+    --panel-primario-hover: #dbab90;
+    --panel-primario-rgb: 208, 154, 124;
+}
+
+[data-tema="oscuro"][data-color="turquesa"] {
+    --panel-primario: #6bb9c7;
+    --panel-primario-hover: #83c7d3;
+    --panel-primario-rgb: 107, 185, 199;
+}
+
+[data-tema="oscuro"][data-color="ciruela"] {
+    --panel-primario: #c089aa;
+    --panel-primario-hover: #cd9cb9;
+    --panel-primario-rgb: 192, 137, 170;
+}
+
+[data-tema="oscuro"][data-color="ocre"] {
+    --panel-primario: #cfae6b;
+    --panel-primario-hover: #dbbd82;
+    --panel-primario-rgb: 207, 174, 107;
+}
+
+[data-tema="oscuro"][data-color="grafito"] {
+    --panel-primario: #94a3b8;
+    --panel-primario-hover: #a6b3c6;
+    --panel-primario-rgb: 148, 163, 184;
+}
+
+/*
+ * Miniaturas del selector de apariencia: ilustran como es cada tema, asi que sus tonos
+ * son fijos en los dos (una vista previa del tema claro se ve clara tambien en oscuro).
+ */
+:root {
+    --panel-muestra-claro-fondo: #f6f8fb;
+    --panel-muestra-claro-superficie: #ffffff;
+    --panel-muestra-claro-borde: #dbe3ec;
+    --panel-muestra-oscuro-fondo: #131a22;
+    --panel-muestra-oscuro-superficie: #232e3a;
+    --panel-muestra-oscuro-borde: #35424f;
+
+    /* La palomita y el brillo sobre un circulo de color son siempre claros */
+    --panel-muestra-marca: #ffffff;
+    --panel-muestra-brillo: rgba(255, 255, 255, 0.25);
 }

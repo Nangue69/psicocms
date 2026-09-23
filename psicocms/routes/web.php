@@ -12,9 +12,11 @@ use App\Http\Controllers\Panel\CitaController;
 use App\Http\Controllers\Panel\DisponibilidadController;
 use App\Http\Controllers\Panel\DocumentoController;
 use App\Http\Controllers\Panel\FaqController;
+use App\Http\Controllers\Panel\SeccionesController;
 use App\Http\Controllers\Panel\ServicioController;
 use App\Http\Controllers\Panel\TemaController;
 use App\Http\Controllers\Panel\PlanController;
+use App\Http\Controllers\Panel\AparienciaController;
 use App\Http\Controllers\Panel\ImagenWebController;
 use App\Http\Controllers\Panel\InformacionController;
 use App\Http\Controllers\Panel\EspecialidadController;
@@ -111,6 +113,11 @@ Route::middleware('instalado')->group(function () {
         Route::delete('pacientes/{paciente}', [PacienteController::class, 'eliminar'])->whereNumber('paciente')->name('pacientes.eliminar');
         Route::post('pacientes/{paciente}/restaurar', [PacienteController::class, 'restaurar'])->whereNumber('paciente')->name('pacientes.restaurar');
         Route::get('api/pacientes/buscar', [PacienteController::class, 'buscar'])->name('api.pacientes.buscar');
+
+        // FASE 14 — Apariencia del panel y secciones activas
+        Route::post('api/apariencia', [AparienciaController::class, 'guardar'])->name('apariencia.guardar');
+        Route::get('config/secciones', [SeccionesController::class, 'index'])->name('config.secciones');
+        Route::put('config/secciones', [SeccionesController::class, 'guardar'])->name('config.secciones.guardar');
 
         // FASE 13 — Imagenes de la web
         Route::get('web/imagenes', [ImagenWebController::class, 'index'])->name('web.imagenes');

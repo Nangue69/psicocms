@@ -4,7 +4,10 @@
     "autor": "PsicoCMS",
     "version": "1.0.0",
     "orden": 5,
-    "modos": ["landing", "multipagina"],
+    "modos": [
+        "landing",
+        "multipagina"
+    ],
     "paleta": {
         "primario": "#2f3640",
         "secundario": "#57606f",
@@ -20,6 +23,7 @@
         "planes",
         "blog",
         "faq",
+        "reservas",
         "cta",
         "contacto"
     ],

@@ -7,6 +7,10 @@
         'tiktok' => ['red_tiktok', 'fa-brands fa-tiktok', 'TikTok'],
         'youtube' => ['red_youtube', 'fa-brands fa-youtube', 'YouTube'],
     ])->filter(fn ($red) => ! empty($ajustes[$red[0]]));
+
+    if (! $web->seccionActiva('redes')) {
+        $redes = collect();
+    }
 @endphp
 
 <footer class="pie">

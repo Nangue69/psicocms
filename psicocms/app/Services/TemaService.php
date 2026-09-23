@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Support\SeccionesWeb;
 use Illuminate\Support\Facades\File;
 
 class TemaService
@@ -97,19 +98,11 @@ class TemaService
         $datos = $this->datos($tema ?? $this->activo());
         $secciones = $datos['secciones'] ?: ['hero', 'sobre-mi', 'contacto'];
 
-        $interruptores = [
-            'servicios' => 'seccion_servicios',
-            'especialidades' => 'seccion_especialidades',
-            'planes' => 'seccion_planes',
-            'blog' => 'seccion_blog',
-            'faq' => 'seccion_faq',
-            'reservas' => 'seccion_reservas',
-        ];
+        return array_values(array_filter($secciones, function (string $seccion) {
+            $clave = SeccionesWeb::clave($seccion);
 
-        return array_values(array_filter(
-            $secciones,
-            fn ($seccion) => ! isset($interruptores[$seccion]) || $this->ajustes->booleano($interruptores[$seccion], true)
-        ));
+            return ! $clave || $this->ajustes->booleano($clave, true);
+        }));
     }
 
     /**

@@ -3,7 +3,7 @@
 Estado de cada subtarea del `plan-implementacion.md`.
 Leyenda: `[ ]` pendiente · `[~]` en curso · `[x]` completada · `[!]` bloqueada
 
-**Fases completadas: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 y 13. Siguiente: FASE 14.**
+**Fases completadas: 0 a 14. Siguiente: FASE 15.**
 
 ---
 
@@ -252,15 +252,16 @@ Leyenda: `[ ]` pendiente · `[~]` en curso · `[x]` completada · `[!]` bloquead
 - [x] Un fichero compartido por dos huecos no se borra al restaurar solo uno
 - [x] Validación manual del usuario
 
-## FASE 14 — Tema del panel y secciones activables
+## FASE 14 — Tema del panel y secciones activables ✅
 
-- [ ] Modal claro/oscuro con 8 colores
-- [ ] Paletas derivadas en CSS por color
-- [ ] Persistencia en BD + espejo en `localStorage` sin destello
-- [ ] Auditoría de colores fijos en los CSS ya escritos
-- [ ] Pantalla de secciones activas
-- [ ] Middleware `SeccionActiva`
-- [ ] Ocultado en menú, footer y sitemap
+- [x] Modal claro/oscuro con 8 colores, con miniatura de cada tema y palomita en el color elegido
+- [x] Paletas derivadas en CSS por color (claro y oscuro), sin calcular tonos en JavaScript
+- [x] Persistencia en `psicologas.tema_panel` / `color_panel` + espejo en `localStorage` sin destello
+- [x] Auditoría de colores fijos: todo el CSS del panel usa solo variables
+- [x] Pantalla `/panel-psicologa/config/secciones` con los 10 interruptores agrupados
+- [x] Middleware `SeccionActiva` registrado como alias `seccion`
+- [x] Ocultado en la web: menú, secciones, redes del pie y botón «Pedir cita» con respaldo
+- [x] Validación manual del usuario
 
 ## FASE 15 — Configuración avanzada y utilidades
 

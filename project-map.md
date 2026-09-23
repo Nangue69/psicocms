@@ -5,8 +5,8 @@ actualiza tras cada cambio relevante. Si hay discrepancia entre el código y est
 código y el mapa se corrige.
 
 **Última actualización:** 2026-09-23
-**Fases completadas:** FASE 0 (andamiaje) · FASE 1 (asistente de instalación) · FASE 2 (autenticación) · FASE 3 (layout y menú) · FASE 4 (inicio, disponibilidad y citas) · FASE 5 (calendario) · FASE 6 (blog y editor WYSIWYG) · FASE 7 (pacientes) · FASE 8 (historias clínicas) · FASE 9 (documentos de protección de datos) · FASE 10 (preguntas frecuentes) · FASE 11 (información pública) · FASE 12 (sistema de temas) · FASE 13 (gestión de imágenes)
-**Siguiente fase:** FASE 14 (tema del panel y secciones activables)
+**Fases completadas:** FASE 0 (andamiaje) · FASE 1 (asistente de instalación) · FASE 2 (autenticación) · FASE 3 (layout y menú) · FASE 4 (inicio, disponibilidad y citas) · FASE 5 (calendario) · FASE 6 (blog y editor WYSIWYG) · FASE 7 (pacientes) · FASE 8 (historias clínicas) · FASE 9 (documentos de protección de datos) · FASE 10 (preguntas frecuentes) · FASE 11 (información pública) · FASE 12 (sistema de temas) · FASE 13 (gestión de imágenes) · FASE 14 (tema del panel y secciones activables)
+**Siguiente fase:** FASE 15 (configuración avanzada y utilidades)
 
 ---
 
@@ -32,6 +32,7 @@ código y el mapa se corrige.
 | Preguntas frecuentes (FASE 10) | ✅ CRUD con respuesta con formato, orden arrastrable, interruptor de visibilidad y vista previa en acordeón |
 | Información pública (FASE 11) | ✅ Identidad, contacto, sobre mí y SEO en pestañas que guardan sin recargar, más los CRUD de servicios, especialidades y planes |
 | Imágenes (FASE 13) | ✅ Los huecos de imagen de la web se administran desde el panel: subir la propia, volver a la de ejemplo y editar su texto alternativo |
+| Apariencia y secciones (FASE 14) | ✅ Panel en claro u oscuro con 8 colores principales, guardado en la cuenta; 10 interruptores que encienden y apagan partes de la web |
 | Web pública | ⚙️ Las plantillas ya existen y se ven en la vista previa; las URLs públicas, el SEO y el rendimiento son de la FASE 16 |
 | Temas (FASE 12) | ✅ Motor de temas, plantillas compartidas de las 12 secciones, 5 temas con su CSS, pantalla de elección y vista previa con datos reales |
 
@@ -72,10 +73,12 @@ Spec-D-D/
     │   │                          CalendarioController, ArticuloController, CategoriaBlogController,
     │   │                          PacienteController, HistoriaController, DocumentoController, FaqController,
     │   │                          InformacionController, ServicioController, EspecialidadController, PlanController,
-    │   │                          TemaController, ImagenWebController}
+    │   │                          TemaController, ImagenWebController, AparienciaController,
+    │   │                          SeccionesController}
     │   ├── Http/Controllers/VistaPreviaController.php
     │   ├── Http/Controllers/Panel/Api/{DisponibilidadApiController, SubirImagenController}.php
-    │   ├── Http/Middleware/{VerificarInstalacion, BloquearSiInstalado, RedirigirSiAutenticada}
+    │   ├── Http/Middleware/{VerificarInstalacion, BloquearSiInstalado, RedirigirSiAutenticada,
+    │   │                     SeccionActiva}
     │   ├── Http/Requests/Instalacion/{BaseDatos, Cuenta, InformacionPublica, Foto, Tema}Request
     │   ├── Http/Requests/Auth/AccesoRequest.php
     │   ├── Http/Requests/Panel/{GuardarDisponibilidad, Modalidad, ModoVacaciones, PeriodoVacaciones,
@@ -84,6 +87,7 @@ Spec-D-D/
     │   │                        SubirImagenEditor, GuardarPaciente, GuardarSesion, GuardarPlantilla, GuardarFaq,
     │   │                        OrdenarFaqs, GuardarInformacion, GuardarServicio, GuardarEspecialidad,
     │   │                        GuardarPlan, Ordenar, ActivarTema, GuardarImagenWeb,
+    │   │                        GuardarApariencia, GuardarSecciones,
     │   │                        Consentimiento}Request
     │   ├── Rules/HuecoDisponible.php
     │   ├── Console/Commands/DatosPrueba.php   (psicocms:datos-prueba [--borrar])
@@ -115,6 +119,8 @@ Spec-D-D/
     │   ├── pdf/documento.blade.php   (hoja de estilos propia para DomPDF)
     │   ├── publico/provisional.blade.php
     │   ├── panel/web/{temas, imagenes}.blade.php
+    │   ├── panel/config/secciones.blade.php
+    │   ├── panel/parciales/modal-apariencia.blade.php
     │   └── themes/
     │       ├── _compartido/layouts/{landing, multipagina}.blade.php
     │       ├── _compartido/parciales/{seo, cabecera, menu-movil, pie, boton-flotante, aviso-vista-previa}.blade.php
@@ -125,13 +131,13 @@ Spec-D-D/
     │   ├── css/{instalacion.css, fuentes.css, acceso.css}
     │   ├── css/panel/{variables, base, layout, componentes, formularios, tablas, modales, inicio, guia-componentes,
     │   │              disponibilidad, citas, calendario, blog, editor, pacientes,
-    │   │              historias, documentos, faqs, web, temas, imagenes}.css
+    │   │              historias, documentos, faqs, web, temas, imagenes, apariencia, secciones}.css
     │   ├── css/publico/{base, secciones}.css
     │   ├── js/instalacion/{paso1,paso2,paso3,paso4,paso5}.js
     │   ├── js/acceso.js
     │   ├── js/panel/{preferencias-iniciales, sesion-navegador, sidebar, modales, toasts, confirmar, interfaz, subida-imagen,
     │   │             disponibilidad, citas-formulario, citas-listado, calendario, editor, blog-articulo, blog-categorias,
-    │   │             historias, documentos, faqs, ordenable, formulario-ajax, web, temas}.js
+    │   │             historias, documentos, faqs, ordenable, formulario-ajax, web, temas, apariencia}.js
     │   ├── js/publico/web.js
     │   ├── fonts/           7 WOFF2 (lexend 300-700, castoro regular+italic)
     │   ├── img/             34 imágenes de stock optimizadas
@@ -191,6 +197,9 @@ Coinciden con `plan-implementacion.md` §2. Detalles relevantes implementados:
 | DELETE | `/panel-psicologa/citas/{cita}` | `panel.citas.eliminar` | `instalado`, `auth` (soft delete) |
 | GET | `/panel-psicologa/api/disponibilidad` | `panel.api.disponibilidad` | `instalado`, `auth` (`?fecha=&modalidad=&cita_id=` → JSON) |
 | GET | `/panel-psicologa/api/pacientes/por-telefono` | `panel.api.pacientes.telefono` | `instalado`, `auth` (`?telefono=` → `{existe, nombre, apellidos, nombre_completo}`) |
+| POST | `/panel-psicologa/api/apariencia` | `panel.apariencia.guardar` | `instalado`, `auth` (JSON) |
+| GET | `/panel-psicologa/config/secciones` | `panel.config.secciones` | `instalado`, `auth` |
+| PUT | `/panel-psicologa/config/secciones` | `panel.config.secciones.guardar` | `instalado`, `auth` |
 | GET | `/panel-psicologa/web/imagenes` | `panel.web.imagenes` | `instalado`, `auth` |
 | POST | `/panel-psicologa/web/imagenes/{clave}` | `panel.web.imagenes.guardar` | `instalado`, `auth` |
 | DELETE | `/panel-psicologa/web/imagenes/{clave}` | `panel.web.imagenes.restaurar` | `instalado`, `auth` (vuelve a la de ejemplo) |
@@ -265,7 +274,7 @@ Coinciden con `plan-implementacion.md` §2. Detalles relevantes implementados:
 | GET | `/panel-psicologa/api/calendario/citas` | `panel.api.calendario.citas` | `instalado`, `auth` (`?desde=&hasta=` exclusivo, máx. 100 días → eventos de FullCalendar) |
 | GET | `/panel-psicologa/api/calendario/bloqueos` | `panel.api.calendario.bloqueos` | `instalado`, `auth` (`?desde=&hasta=` → tramos de vacaciones como eventos de fondo) |
 | PATCH | `/panel-psicologa/api/calendario/citas/{cita}/mover` | `panel.api.calendario.mover` | `instalado`, `auth` (`fecha`, `hora_inicio` → JSON; 422 con el motivo si el hueco no vale) |
-| GET | 7 URIs de `MenuPanel::pendientes()` | ver tabla siguiente | `instalado`, `auth` → `SeccionPendienteController` |
+| GET | 6 URIs de `MenuPanel::pendientes()` | ver tabla siguiente | `instalado`, `auth` → `SeccionPendienteController` |
 | GET | `/` | `publico.inicio` | `instalado` (vista provisional) |
 
 Alias de middleware registrados en `bootstrap/app.php`: `instalado` → `VerificarInstalacion`,
@@ -280,7 +289,6 @@ sección, borra su entrada de `pendientes()` y crea la ruta real con el mismo no
 
 | URI (`/panel-psicologa/…`) | Nombre de ruta | Fase |
 |---|---|---|
-| `config/secciones` | `panel.config.secciones` | 14 |
 | `web/frases` · `web/redes` · `config/email` · `perfil` · `buscar` · `ayuda` | `panel.web.frases` · `panel.web.redes` · `panel.config.email` · `panel.perfil` · `panel.buscar` · `panel.ayuda` | 15 |
 
 ---
@@ -304,6 +312,8 @@ sección, borra su entrada de `pendientes()` y crea la ruta real con el mismo no
 | `PdfService` | ✅ | Genera los PDF con DomPDF (A4, DejaVu Sans para tildes y ñ, sin ejecución de PHP ni recursos remotos) y nombra el archivo con un slug |
 | `DocumentoService` | ✅ | La plantilla del consentimiento, la lista de huecos (`PLACEHOLDERS`), su sustitución con los datos reales (escapados) y el aviso de qué datos faltan en la ficha |
 | `ContenidoWebService` | ✅ | Lo que necesitan las plantillas públicas: ajustes, servicios, especialidades, planes, FAQ, últimos artículos, datos de contacto listos para enlazar, estadísticas reales, imágenes (subida o de stock) y el enlace de cada sección según el modo |
+| `AparienciaPanel` (Support) | ✅ | Los dos temas del panel y los 8 colores con su nombre y su muestra; resuelve la preferencia de la psicóloga con su valor por defecto |
+| `SeccionesWeb` (Support) | ✅ | Las 10 partes de la web que se pueden apagar, agrupadas, con su descripción y su consecuencia; traduce el nombre corto de plantilla a su clave de `ajustes`. Lo leen la pantalla, el middleware `SeccionActiva`, `TemaService` y `ContenidoWebService` |
 | `ImagenService` | ✅ | Los huecos de imagen de la web: catálogo (nombre, sección, tamaño ideal, forma del recorte), qué se ve en cada uno (la subida o la de ejemplo), texto alternativo, subida, restauración y caché propia |
 | `CorreoService` · `BuscadorService` | ⬜ | Fase 15 |
 
@@ -354,6 +364,13 @@ sección, borra su entrada de `pendientes()` y crea la ruta real con el mismo no
 | 39 | Campo oculto `volver=calendario` | Crear, editar y eliminar desde el calendario regresan a él, en el día de la cita (`CitaController::volver()`). Sin ese campo, todo redirige igual que en la F4 |
 | 40 | Sombreado «fuera de horario» = unión de los huecos marcados online y presencial | `DisponibilidadService::franjasSemanales()` fusiona los tramos [inicio, inicio + duración] de ambas modalidades por día y se pasan a `businessHours` de FullCalendar. Las vacaciones (modo vacaciones vigente y periodos) llegan como eventos de fondo rayados desde `tramosDeVacaciones()` |
 | 41 | Horas visibles en Semana/Día = franja configurada más amplia ± 1 h, ampliada con la primera y la última cita existentes | Ninguna cita puede quedar fuera de la vista aunque se haya cambiado el horario después |
+| 89 | Dos ejes independientes en el `<html>`: `data-tema` (claro/oscuro) y `data-color` (8 paletas) | Son 2 + 8 bloques CSS en vez de 16 combinaciones. El tono suave sale de `--panel-primario-rgb` con `rgba()`, así que añadir un color son cuatro líneas |
+| 90 | Los ocho colores se oscurecen respecto a los hexadecimales del plan (*desviación §F14*) | Con los tonos originales, el texto blanco sobre el botón no llegaba al contraste mínimo legible. La muestra del selector enseña el tono real que se va a aplicar |
+| 91 | En oscuro el color principal se aclara y su texto pasa a ser oscuro | Un azul oscuro sobre fondo oscuro no se lee. Es el patrón habitual de los temas oscuros |
+| 92 | El `<html>` lo escribe el servidor desde la base de datos; `localStorage` es solo un espejo | La cuenta es la fuente de verdad (persiste entre navegadores). El espejo evita el destello donde el servidor todavía no escribe los atributos, como el acceso |
+| 93 | `SeccionesWeb` es la única lista de interruptores | La pantalla, el middleware, `TemaService` y las plantillas leen de ahí: no pueden discrepar |
+| 94 | El botón «Pedir cita» **cambia**, no desaparece, cuando las reservas están apagadas | Si no se puede reservar, lo útil es llamar o escribir por WhatsApp. `ContenidoWebService::accionPrincipal()` decide una sola vez y lo usan cabecera, portada, llamada final y barra del móvil |
+| 95 | Apagar una sección **no borra nada** | Los artículos, las FAQ o los planes siguen en el panel; solo dejan de publicarse. Así se puede volver a encenderlos sin perder trabajo |
 | 85 | El catálogo de imágenes vive en `ImagenService::CATALOGO`, con la forma del recorte por hueco | Añadir un hueco es añadir una entrada: la pantalla del panel, la validación y la resolución salen de ahí. El logotipo y el retrato se reducen respetando su forma (recortarlos a una proporción fija estropearía un PNG sin fondo); el resto se recorta al recuadro que tiene la plantilla |
 | 86 | Se descarta `intervention/image` (*desviación del plan §F13*) | El helper `Imagenes` (GD) ya hacía recorte, reducción y WebP para el blog y los servicios. Añadir la dependencia no aportaba nada |
 | 87 | Un fichero referenciado por dos huecos no se borra al restaurar uno solo | El asistente de instalación guarda la misma foto en la portada y en «Sobre mí»: sin esta comprobación, restaurar una dejaría la otra rota |
@@ -1030,6 +1047,54 @@ instalación y la pestaña de Identidad invalidan la caché al cambiar la foto.
 - Auditoría de `CLAUDE.md`: sin `innerHTML`, `var`, `alert/confirm/prompt` ni colores fuera de `variables.css`.
 
 **Validada manualmente por la usuaria el 2026-09-23.**
+
+---
+
+## FASE 14 — Tema del panel y secciones activables (completada y validada)
+
+### Apariencia del panel
+
+El `<html>` lleva `data-tema` (claro/oscuro) y `data-color` (azul, salvia, lavanda, terracota, turquesa,
+ciruela, ocre, grafito), que escribe el servidor leyendo `psicologas.tema_panel` y `color_panel`.
+`variables.css` define los dos temas y las ocho paletas; el resto de hojas no tiene ni un color suelto.
+
+El botón de la barra superior abre el modal: dos tarjetas con una **miniatura** de cómo queda el panel en
+claro y en oscuro, y ocho círculos de color con su nombre. Al elegir, el cambio se ve **al momento** (sin
+recargar) y se guarda en la cuenta por `POST /panel-psicologa/api/apariencia`; también queda copiado en
+`localStorage` para que no haya destello al abrir otra página.
+
+### Secciones activables
+
+`SeccionesWeb` reúne las diez partes que se pueden apagar, agrupadas en «Lo principal», «Contenido» y
+«Contacto», cada una con su descripción y, cuando toca, un aviso de qué pasa al apagarla. La pantalla
+`/panel-psicologa/config/secciones` las pinta con el interruptor ya existente y guarda de una vez.
+
+Al apagar una sección: desaparece de la página, de la navegación y del menú del móvil; las redes se quitan
+del pie; y el botón **«Pedir cita» pasa a llamar por teléfono** (o WhatsApp, o email) en cabecera, portada,
+llamada final y barra del móvil. Nada de esto borra contenido.
+
+`SeccionActiva` queda registrado como alias `seccion` y se engancha a las rutas públicas en la F16, que es
+cuando existen (`->middleware('seccion:blog')`).
+
+### Corrección de la F12 detectada aquí
+
+Ningún `theme.json` declaraba la sección `reservas`, así que el interruptor no controlaba nada y el botón
+«Pide tu cita» no llegaba a pintarse en ningún tema. Se añade `reservas` a los cinco temas, justo antes de
+la llamada final.
+
+### Comprobado en este estado (solo estático, sin pruebas funcionales por indicación de la usuaria)
+
+- `php -l` limpio, `node --check` limpio y las **160 vistas compiladas** pasan `php -l`.
+- Las 8 paletas existen en sus dos versiones (clara y oscura) y el modal pinta las 8 muestras.
+- El `<html>` del panel sale con `data-tema="claro" data-color="azul"` leídos de la base de datos.
+- `/panel-psicologa/config/secciones` renderiza con sesión iniciada (200).
+- Apagar el blog lo quita de las secciones de la web y apagar las reservas cambia el botón principal a
+  «Llámame»; comprobado en aislado y **dejando los interruptores como estaban**.
+- Render de los 5 temas × 2 modos: **10/10**.
+- Auditoría de `CLAUDE.md`: ni un color fijo fuera de `variables.css`, sin `innerHTML`, `var` ni
+  `alert/confirm/prompt`.
+
+**Validada manualmente por la usuaria el 2026-09-24.**
 
 ---
 

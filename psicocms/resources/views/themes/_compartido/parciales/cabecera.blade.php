@@ -37,9 +37,13 @@
                 </a>
             @endif
 
-            @if (in_array('reservas', $secciones, true))
-                <a class="boton boton--primario" href="{{ $web->enlace('reservas', $modo) }}">
-                    {{ $ajustes['frase_hero_boton'] ?? 'Pide tu cita' }}
+            @php $accion = $web->accionPrincipal($modo, $ajustes['frase_hero_boton'] ?? null); @endphp
+
+            @if ($accion)
+                <a class="boton boton--primario" href="{{ $accion['url'] }}"
+                   @if ($accion['externo']) target="_blank" rel="noopener" @endif>
+                    @if ($accion['icono'])<i class="{{ $accion['icono'] }}" aria-hidden="true"></i>@endif
+                    {{ $accion['texto'] }}
                 </a>
             @endif
 

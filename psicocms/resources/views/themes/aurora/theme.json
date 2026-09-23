@@ -4,7 +4,10 @@
     "autor": "PsicoCMS",
     "version": "1.0.0",
     "orden": 3,
-    "modos": ["landing", "multipagina"],
+    "modos": [
+        "landing",
+        "multipagina"
+    ],
     "paleta": {
         "primario": "#7c6bb0",
         "secundario": "#4e4177",
@@ -20,6 +23,7 @@
         "pasos",
         "blog",
         "faq",
+        "reservas",
         "cta",
         "contacto"
     ],

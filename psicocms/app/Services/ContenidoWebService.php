@@ -7,6 +7,7 @@ use App\Models\Especialidad;
 use App\Models\Faq;
 use App\Models\Plan;
 use App\Models\Servicio;
+use App\Support\SeccionesWeb;
 use App\Support\Telefono;
 
 /**
@@ -45,6 +46,63 @@ class ContenidoWebService
     public function alt(string $clave, string $porDefecto = ''): string
     {
         return $this->imagenes->alt($clave, $porDefecto);
+    }
+
+    /**
+     * Interruptor de una parte de la web que no es una seccion de la pagina (redes, mapa...).
+     */
+    public function seccionActiva(string $seccion): bool
+    {
+        $clave = SeccionesWeb::clave($seccion);
+
+        return $clave ? $this->ajustes->booleano($clave, true) : true;
+    }
+
+    /**
+     * La accion principal de la web. Normalmente es reservar cita; si la psicologa ha apagado
+     * las reservas, pasa a ser llamarla, escribirle por WhatsApp o mandarle un email.
+     */
+    public function accionPrincipal(string $modo, ?string $textoReserva = null): ?array
+    {
+        if ($this->seccionActiva('reservas')) {
+            return [
+                'url' => $this->enlace('reservas', $modo),
+                'texto' => $textoReserva ?: 'Pide tu cita',
+                'icono' => null,
+                'externo' => false,
+            ];
+        }
+
+        $contacto = $this->contacto();
+
+        if ($contacto['telefono_enlace']) {
+            return [
+                'url' => $contacto['telefono_enlace'],
+                'texto' => 'Llámame',
+                'icono' => 'fa-solid fa-phone',
+                'externo' => false,
+            ];
+        }
+
+        if ($contacto['whatsapp_enlace']) {
+            return [
+                'url' => $contacto['whatsapp_enlace'],
+                'texto' => 'Escríbeme por WhatsApp',
+                'icono' => 'fa-brands fa-whatsapp',
+                'externo' => true,
+            ];
+        }
+
+        if ($contacto['email_enlace']) {
+            return [
+                'url' => $contacto['email_enlace'],
+                'texto' => 'Escríbeme un email',
+                'icono' => 'fa-regular fa-envelope',
+                'externo' => false,
+            ];
+        }
+
+        return null;
     }
 
     /**

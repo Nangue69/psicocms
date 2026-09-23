@@ -1,5 +1,9 @@
 <!DOCTYPE html>
-<html lang="es">
+@php
+    $temaPanel = App\Support\AparienciaPanel::tema(auth()->user());
+    $colorPanel = App\Support\AparienciaPanel::color(auth()->user());
+@endphp
+<html lang="es" data-tema="{{ $temaPanel }}" data-color="{{ $colorPanel }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -20,6 +24,7 @@
     <link rel="stylesheet" href="{{ asset_v('css/panel/formularios.css') }}">
     <link rel="stylesheet" href="{{ asset_v('css/panel/tablas.css') }}">
     <link rel="stylesheet" href="{{ asset_v('css/panel/modales.css') }}">
+    <link rel="stylesheet" href="{{ asset_v('css/panel/apariencia.css') }}">
     @stack('estilos')
 
     <script src="{{ asset_v('js/panel/modales.js') }}" defer></script>
@@ -28,6 +33,7 @@
     <script src="{{ asset_v('js/panel/sidebar.js') }}" defer></script>
     <script src="{{ asset_v('js/panel/interfaz.js') }}" defer></script>
     <script src="{{ asset_v('js/panel/subida-imagen.js') }}" defer></script>
+    <script src="{{ asset_v('js/panel/apariencia.js') }}" defer></script>
     @stack('scripts')
 </head>
 <body class="panel">

@@ -641,3 +641,28 @@ comprobaciones y cambios hechos, hagamos el comit
 ```
 
 **Resultado:** FASE 13 validada y guardada en git.
+
+---
+
+## Prompt 46 — 2026-09-23
+
+```
+Procede a hacer la FASE 14.
+(+ bloque de contexto, jerarquía de conflicto, reglas de ejecución, reglas SDD, control de consistencia,
+alcance y salida esperada; mismo bloque que en las fases anteriores)
+```
+
+**Resultado:** FASE 14 implementada: panel en claro u oscuro con ocho colores principales (guardado en la
+cuenta, sin destello al cargar) y pantalla de secciones activas con diez interruptores que apagan partes de
+la web sin borrar nada, incluido el botón «Pedir cita», que pasa a llamar por teléfono. Pendiente de
+validación manual.
+
+---
+
+## Prompt 47 — 2026-09-24
+
+```
+Listo!! hagamos el commit
+```
+
+**Resultado:** FASE 14 validada y guardada en git.
