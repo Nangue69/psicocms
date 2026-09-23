@@ -1,0 +1,131 @@
+/* ==========================================================================
+   Documentos legales: plantilla, huecos que se rellenan solos y ficha del paciente
+   ========================================================================== */
+
+.documentos {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 36rem;
+    align-items: start;
+    gap: 2.4rem;
+}
+
+.documentos__principal,
+.documentos__lateral {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    min-width: 0;
+}
+
+.documentos__lateral {
+    position: sticky;
+    top: calc(var(--panel-alto-cabecera) + 2rem);
+}
+
+/* --- Huecos que se rellenan solos --------------------------------------------- */
+
+.placeholders {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.placeholders__titulo {
+    margin-bottom: 0.8rem;
+    color: var(--panel-texto-suave);
+    font-size: 1.25rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06rem;
+}
+
+.placeholders__lista {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+}
+
+.placeholder {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 0.8rem 1.2rem;
+    border: 0.1rem solid var(--panel-borde-fuerte);
+    border-radius: var(--panel-radio-pequeno);
+    background: var(--panel-superficie);
+    text-align: left;
+    transition: border-color var(--panel-transicion), background-color var(--panel-transicion);
+}
+
+.placeholder:hover {
+    border-color: var(--panel-primario);
+    background: var(--panel-primario-suave);
+}
+
+.placeholder:focus-visible {
+    border-color: var(--panel-primario);
+    box-shadow: 0 0 0 0.3rem var(--panel-anillo-foco);
+}
+
+.placeholder__etiqueta {
+    color: var(--panel-texto);
+    font-size: 1.35rem;
+    font-weight: 500;
+}
+
+.placeholder__codigo {
+    color: var(--panel-texto-tenue);
+    font-size: 1.2rem;
+}
+
+/* --- Documento en la ficha del paciente ----------------------------------------- */
+
+.documento {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.6rem;
+}
+
+.documento__icono {
+    display: grid;
+    place-items: center;
+    width: 4.8rem;
+    height: 4.8rem;
+    flex-shrink: 0;
+    border-radius: 1.2rem;
+    background: var(--panel-primario-suave);
+    color: var(--panel-primario);
+    font-size: 2rem;
+}
+
+.documento__textos {
+    flex: 1;
+    min-width: 18rem;
+}
+
+.documento__titulo {
+    font-size: 1.6rem;
+    font-weight: 500;
+}
+
+.documento__faltan {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    margin-top: 0.8rem;
+    color: var(--panel-aviso);
+    font-size: 1.3rem;
+}
+
+/* --- Responsive ------------------------------------------------------------------- */
+
+@media (max-width: 1200px) {
+    .documentos {
+        grid-template-columns: 1fr;
+    }
+
+    .documentos__lateral {
+        position: static;
+    }
+}

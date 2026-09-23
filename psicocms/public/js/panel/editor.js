@@ -85,6 +85,11 @@ document.addEventListener('DOMContentLoaded', () => {
             },
         });
 
+        // Registro por nombre de campo: otras pantallas (documentos legales) insertan texto en el editor.
+        const PsicoCMS = (window.PsicoCMS = window.PsicoCMS || {});
+        PsicoCMS.editores = PsicoCMS.editores || {};
+        PsicoCMS.editores[textarea.name] = editor;
+
         // El formulario siempre envia el HTML actualizado, aunque se pulse Enter en otro campo.
         const formulario = textarea.closest('form');
         if (formulario) {

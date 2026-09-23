@@ -176,7 +176,7 @@ class PacienteController extends Controller
             })
             ->orderBy('nombre')
             ->limit(8)
-            ->get(['id', 'nombre', 'apellidos', 'telefono', 'motivo_principal']);
+            ->get(['id', 'nombre', 'apellidos', 'telefono', 'email', 'motivo_principal']);
 
         return response()->json([
             'pacientes' => $pacientes->map(fn (Paciente $paciente) => [
@@ -187,6 +187,7 @@ class PacienteController extends Controller
                 'iniciales' => $paciente->iniciales,
                 'telefono' => $paciente->telefono,
                 'telefono_texto' => Telefono::formatear($paciente->telefono),
+                'email' => $paciente->email,
                 'motivo' => $paciente->motivo_principal,
             ])->all(),
         ]);

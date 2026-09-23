@@ -150,11 +150,6 @@ class MenuPanel
                 'titulo' => 'Email y notificaciones', 'icono' => 'fa-regular fa-envelope',
                 'descripcion' => 'Recibe un email cada vez que alguien reserve una cita desde tu web.',
             ],
-            'documentos' => [
-                'uri' => 'config/documentos', 'ruta' => 'panel.config.documentos',
-                'titulo' => 'Documentos legales', 'icono' => 'fa-solid fa-file-signature',
-                'descripcion' => 'La plantilla del consentimiento de protección de datos, lista para descargar rellena con los datos de cada paciente.',
-            ],
             'perfil' => [
                 'uri' => 'perfil', 'ruta' => 'panel.perfil',
                 'titulo' => 'Mi perfil', 'icono' => 'fa-regular fa-user',

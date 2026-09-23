@@ -40,6 +40,9 @@
                 :valor="$cita->paciente?->telefono" inputmode="numeric" autocomplete="off"
                 ayuda="Solo números. Los espacios se quitan solos." />
             <p class="aviso-telefono" data-aviso-telefono hidden aria-live="polite"></p>
+            <x-panel.campo name="email" etiqueta="Email" type="email" icono="fa-regular fa-envelope"
+                :valor="$cita->paciente?->email" maxlength="190" autocomplete="off"
+                ayuda="Opcional. Se guarda en su ficha y sirve para los documentos." />
             <div class="formulario__ancho">
                 <x-panel.campo name="motivo" etiqueta="Motivo de la consulta" type="textarea" :valor="$cita->motivo"
                     rows="3" placeholder="Opcional. Por ejemplo: primera visita, seguimiento…" />

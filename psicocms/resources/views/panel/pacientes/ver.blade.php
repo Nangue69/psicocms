@@ -53,6 +53,28 @@
                     @endif
                     <span class="ficha-paciente__dato">{{ $paciente->citas_count }} {{ $paciente->citas_count === 1 ? 'cita' : 'citas' }}</span>
                 </div>
+
+                <ul class="ficha-paciente__contactos">
+                    <li>
+                        <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                        <a href="{{ 'tel:'.Telefono::paraEnlace($paciente->telefono) }}">{{ Telefono::formatear($paciente->telefono) }}</a>
+                    </li>
+                    <li>
+                        <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+                        @if ($paciente->email)
+                            <a href="{{ 'mailto:'.$paciente->email }}">{{ $paciente->email }}</a>
+                        @else
+                            <span class="ficha-paciente__sin-dato">Sin email</span>
+                            <a href="{{ route('panel.pacientes.editar', $paciente) }}">Añadir</a>
+                        @endif
+                    </li>
+                    @if ($paciente->dni)
+                        <li>
+                            <i class="fa-regular fa-address-card" aria-hidden="true"></i>
+                            {{ $paciente->dni }}
+                        </li>
+                    @endif
+                </ul>
             </div>
 
             <div class="ficha-paciente__contacto">
@@ -96,7 +118,13 @@
                         </div>
                         <div class="datos__fila">
                             <dt>Email</dt>
-                            <dd>{{ $paciente->email ?: '—' }}</dd>
+                            <dd>
+                                @if ($paciente->email)
+                                    <a href="{{ 'mailto:'.$paciente->email }}">{{ $paciente->email }}</a>
+                                @else
+                                    —
+                                @endif
+                            </dd>
                         </div>
                         <div class="datos__fila">
                             <dt>Fecha de nacimiento</dt>
@@ -257,10 +285,7 @@
         @elseif ($pestana === 'historia')
             @include('panel.historias._linea-tiempo')
         @else
-            <x-panel.tarjeta>
-                <x-panel.estado-vacio icono="fa-solid fa-file-signature" titulo="Los documentos llegan en una fase posterior"
-                    texto="Podrás descargar el consentimiento de protección de datos ya relleno con los datos de {{ $paciente->nombre }}." />
-            </x-panel.tarjeta>
+            @include('panel.pacientes._documentos')
         @endif
     </section>
 @endsection

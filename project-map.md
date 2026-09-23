@@ -5,8 +5,8 @@ actualiza tras cada cambio relevante. Si hay discrepancia entre el código y est
 código y el mapa se corrige.
 
 **Última actualización:** 2026-09-23
-**Fases completadas:** FASE 0 (andamiaje) · FASE 1 (asistente de instalación) · FASE 2 (autenticación) · FASE 3 (layout y menú) · FASE 4 (inicio, disponibilidad y citas) · FASE 5 (calendario) · FASE 6 (blog y editor WYSIWYG) · FASE 7 (pacientes) · FASE 8 (historias clínicas)
-**Siguiente fase:** FASE 9 (documentos de protección de datos)
+**Fases completadas:** FASE 0 (andamiaje) · FASE 1 (asistente de instalación) · FASE 2 (autenticación) · FASE 3 (layout y menú) · FASE 4 (inicio, disponibilidad y citas) · FASE 5 (calendario) · FASE 6 (blog y editor WYSIWYG) · FASE 7 (pacientes) · FASE 8 (historias clínicas) · FASE 9 (documentos de protección de datos)
+**Siguiente fase:** FASE 10 (preguntas frecuentes)
 
 ---
 
@@ -28,6 +28,7 @@ código y el mapa se corrige.
 | Blog y editor (FASE 6) | ✅ Editor Jodit en español reutilizable, CRUD de artículos con imagen, SEO y categorías ordenables |
 | Pacientes (FASE 7) | ✅ Listado con filtros, ficha con pestañas, alta y edición manual, borrado suave con recuperación y autocompletado en las citas |
 | Historias clínicas (FASE 8) | ✅ Línea de tiempo por paciente, anotaciones con editor y adjuntos privados servidos solo con sesión |
+| Documentos legales (FASE 9) | ✅ Plantilla editable del consentimiento y PDF descargable, vacío o relleno con los datos del paciente |
 | Web pública | ⬜ FASE 16 |
 | Temas | ⚙️ `TemaService` + 5 `theme.json` + previews. Las plantillas Blade llegan en la FASE 12 |
 
@@ -66,7 +67,7 @@ Spec-D-D/
     │   ├── Http/Controllers/Panel/{InicioController, SeccionPendienteController, GuiaComponentesController,
     │   │                          DisponibilidadController, PeriodoVacacionesController, CitaController,
     │   │                          CalendarioController, ArticuloController, CategoriaBlogController,
-    │   │                          PacienteController, HistoriaController}
+    │   │                          PacienteController, HistoriaController, DocumentoController}
     │   ├── Http/Controllers/Panel/Api/{DisponibilidadApiController, SubirImagenController}.php
     │   ├── Http/Middleware/{VerificarInstalacion, BloquearSiInstalado, RedirigirSiAutenticada}
     │   ├── Http/Requests/Instalacion/{BaseDatos, Cuenta, InformacionPublica, Foto, Tema}Request
@@ -74,12 +75,13 @@ Spec-D-D/
     │   ├── Http/Requests/Panel/{GuardarDisponibilidad, Modalidad, ModoVacaciones, PeriodoVacaciones,
     │   │                        GuardarCita, CambiarEstadoCita, ConsultarHuecos, RangoCalendario, MoverCita,
     │   │                        GuardarArticulo, GuardarCategoria, EliminarCategoria, OrdenarCategorias,
-    │   │                        SubirImagenEditor, GuardarPaciente, GuardarSesion}Request
+    │   │                        SubirImagenEditor, GuardarPaciente, GuardarSesion, GuardarPlantilla,
+    │   │                        Consentimiento}Request
     │   ├── Rules/HuecoDisponible.php
     │   ├── Console/Commands/DatosPrueba.php   (psicocms:datos-prueba [--borrar])
     │   ├── Models/          17 modelos + Concerns/NormalizaTelefono.php
     │   ├── Services/{AjustesService, InstalacionService, TemaService, DisponibilidadService, CitaService, BlogService,
-    │   │                 HistoriaService}
+    │   │                 HistoriaService, PdfService, DocumentoService}
     │   ├── Support/{Telefono, MenuPanel, HtmlSeguro, Imagenes, Slug}.php
     │   └── helpers.php      asset_v() · ajuste() · ajuste_activo()
     ├── database/migrations/ 17 + cache + jobs
@@ -97,18 +99,20 @@ Spec-D-D/
     │   ├── panel/blog/categorias/index.blade.php
     │   ├── panel/pacientes/{index, crear, editar, ver, _formulario}.blade.php
     │   ├── panel/historias/{index, crear, editar, _formulario, _linea-tiempo}.blade.php
+    │   ├── panel/config/documentos.blade.php · panel/pacientes/_documentos.blade.php
+    │   ├── pdf/documento.blade.php   (hoja de estilos propia para DomPDF)
     │   ├── publico/provisional.blade.php
     │   └── themes/{serenidad,calma,aurora,natura,lumen}/theme.json
     ├── public/
     │   ├── css/{instalacion.css, fuentes.css, acceso.css}
     │   ├── css/panel/{variables, base, layout, componentes, formularios, tablas, modales, inicio, guia-componentes,
     │   │              disponibilidad, citas, calendario, blog, editor, pacientes,
-    │   │              historias}.css
+    │   │              historias, documentos}.css
     │   ├── js/instalacion/{paso1,paso2,paso3,paso4,paso5}.js
     │   ├── js/acceso.js
     │   ├── js/panel/{preferencias-iniciales, sesion-navegador, sidebar, modales, toasts, confirmar, interfaz, subida-imagen,
     │   │             disponibilidad, citas-formulario, citas-listado, calendario, editor, blog-articulo, blog-categorias,
-    │   │             historias}.js
+    │   │             historias, documentos}.js
     │   ├── fonts/           7 WOFF2 (lexend 300-700, castoro regular+italic)
     │   ├── img/             34 imágenes de stock optimizadas
     │   ├── themes/<tema>/preview.jpg
@@ -167,6 +171,11 @@ Coinciden con `plan-implementacion.md` §2. Detalles relevantes implementados:
 | DELETE | `/panel-psicologa/citas/{cita}` | `panel.citas.eliminar` | `instalado`, `auth` (soft delete) |
 | GET | `/panel-psicologa/api/disponibilidad` | `panel.api.disponibilidad` | `instalado`, `auth` (`?fecha=&modalidad=&cita_id=` → JSON) |
 | GET | `/panel-psicologa/api/pacientes/por-telefono` | `panel.api.pacientes.telefono` | `instalado`, `auth` (`?telefono=` → `{existe, nombre, apellidos, nombre_completo}`) |
+| GET | `/panel-psicologa/config/documentos` | `panel.config.documentos` | `instalado`, `auth` |
+| PUT | `/panel-psicologa/config/documentos` | `panel.config.documentos.guardar` | `instalado`, `auth` |
+| GET | `/panel-psicologa/config/documentos/pdf` | `panel.config.documentos.pdf` | `instalado`, `auth` (plantilla vacía en PDF) |
+| GET | `/panel-psicologa/pacientes/{paciente}/documento/{tipo}` | `panel.pacientes.documento` | `instalado`, `auth` (PDF relleno) |
+| POST | `/panel-psicologa/pacientes/{paciente}/consentimiento` | `panel.pacientes.consentimiento` | `instalado`, `auth` |
 | GET | `/panel-psicologa/historias` | `panel.historias.index` | `instalado`, `auth` (`?q=`) |
 | GET | `/panel-psicologa/pacientes/{paciente}/historia` | `panel.pacientes.historia` | `instalado`, `auth` (pestaña de la ficha) |
 | GET | `/panel-psicologa/pacientes/{paciente}/historia/nueva` | `panel.historias.crear` | `instalado`, `auth` (acepta `?cita=`) |
@@ -201,7 +210,7 @@ Coinciden con `plan-implementacion.md` §2. Detalles relevantes implementados:
 | GET | `/panel-psicologa/api/calendario/citas` | `panel.api.calendario.citas` | `instalado`, `auth` (`?desde=&hasta=` exclusivo, máx. 100 días → eventos de FullCalendar) |
 | GET | `/panel-psicologa/api/calendario/bloqueos` | `panel.api.calendario.bloqueos` | `instalado`, `auth` (`?desde=&hasta=` → tramos de vacaciones como eventos de fondo) |
 | PATCH | `/panel-psicologa/api/calendario/citas/{cita}/mover` | `panel.api.calendario.mover` | `instalado`, `auth` (`fecha`, `hora_inicio` → JSON; 422 con el motivo si el hueco no vale) |
-| GET | 15 URIs de `MenuPanel::pendientes()` | ver tabla siguiente | `instalado`, `auth` → `SeccionPendienteController` |
+| GET | 14 URIs de `MenuPanel::pendientes()` | ver tabla siguiente | `instalado`, `auth` → `SeccionPendienteController` |
 | GET | `/` | `publico.inicio` | `instalado` (vista provisional) |
 
 Alias de middleware registrados en `bootstrap/app.php`: `instalado` → `VerificarInstalacion`,
@@ -216,7 +225,6 @@ sección, borra su entrada de `pendientes()` y crea la ruta real con el mismo no
 
 | URI (`/panel-psicologa/…`) | Nombre de ruta | Fase |
 |---|---|---|
-| `config/documentos` | `panel.config.documentos` | 9 |
 | `preguntas-frecuentes` | `panel.faqs` | 10 |
 | `web/informacion` · `web/servicios` · `web/especialidades` · `web/planes` | `panel.web.*` | 11 |
 | `web/temas` | `panel.web.temas` | 12 |
@@ -242,7 +250,9 @@ sección, borra su entrada de `pendientes()` y crea la ruta real con el mismo no
 | `Imagenes` (Support) | ✅ | `guardarRecortada()` (recorte centrado 16:9 y WebP con GD), `guardar()`, `borrar()` y `url()` (relativa `/storage/...`). Nombre siempre generado con UUID |
 | `Slug` (Support) | ✅ | `unico()`: slug libre en la tabla del modelo, añadiendo `-2`, `-3`… |
 | `HistoriaService` | ✅ | Guarda anotaciones (limpiando el HTML) y sus adjuntos en el disco `privado` con nombre UUID; borra anotaciones y adjuntos junto con sus ficheros. `DISCO = 'privado'` es la única referencia al disco |
-| `ImagenService` · `CorreoService` · `BuscadorService` · `PdfService` | ⬜ | Fases 13, 15, 15 y 9 |
+| `PdfService` | ✅ | Genera los PDF con DomPDF (A4, DejaVu Sans para tildes y ñ, sin ejecución de PHP ni recursos remotos) y nombra el archivo con un slug |
+| `DocumentoService` | ✅ | La plantilla del consentimiento, la lista de huecos (`PLACEHOLDERS`), su sustitución con los datos reales (escapados) y el aviso de qué datos faltan en la ficha |
+| `ImagenService` · `CorreoService` · `BuscadorService` | ⬜ | Fases 13, 15 y 15 |
 
 ---
 
@@ -311,6 +321,13 @@ sección, borra su entrada de `pendientes()` y crea la ruta real con el mismo no
 | 59 | La historia clínica tiene URL propia (`/pacientes/{id}/historia`) **y** se ve como pestaña de la ficha | Es lo que pide el plan §F8 sin romper la ficha de la F7: `?pestana=historia` redirige a la URL propia, así que solo hay una dirección para cada historia |
 | 60 | Una anotación necesita texto **o** al menos un archivo | Evita anotaciones vacías por un guardado accidental; el aviso lo explica en el propio campo |
 | 61 | El nombre del fichero subido nunca se usa en la ruta | Se guarda con UUID y el nombre original solo queda en la base de datos, para mostrarlo y para la descarga |
+| 62 | `barryvdh/laravel-dompdf` 3.1 (paquete que el plan ya permitía) con **DejaVu Sans** | Es la fuente que trae DomPDF y cubre tildes, ñ y el símbolo del euro sin incrustar nada más |
+| 63 | Numeración de páginas con **contadores CSS**, no con el bloque `<script type="text/php">` de DomPDF | Esa alternativa obliga a activar `isPhpEnabled`, que ejecutaría PHP incrustado en el HTML del documento. Con `counter(page)` se consigue lo mismo sin abrir esa puerta. También quedan desactivados los recursos remotos |
+| 64 | Un hueco sin dato se sustituye por una **línea para rellenar a mano**, nunca por su código | El PDF nunca enseña `{{dni}}`: o sale el dato, o sale la línea. La «plantilla vacía» del plan es exactamente eso, el mismo documento sin paciente |
+| 65 | Los datos se **escapan** al sustituirlos (`e()`) | Un nombre o una dirección con `<` o `&` no puede romper el documento ni colar etiquetas |
+| 66 | La ficha avisa de los datos que faltan antes de descargar (`datosQueFaltan()`) | Compara los huecos que usa la plantilla con lo que hay en la ficha y enlaza a editarla, para no imprimir un documento a medias |
+| 68 | El formulario de cita recoge un **email opcional** que solo rellena la ficha si estaba vacía | Los pacientes creados al apuntar una cita se quedaban sin email y el consentimiento lo necesita. Igual que con el nombre (decisión 33), el dato guardado nunca se sobrescribe desde una cita: para cambiarlo se edita su ficha |
+| 67 | El consentimiento se marca desde la pestaña «Documentos» (interruptor + fecha) | Es donde se descarga el papel para firmar. Sigue siendo el mismo dato de la ficha (`pacientes.consentimiento_datos` y `fecha_consentimiento`), editable también desde el formulario del paciente; si se marca sin fecha, se guarda la de hoy |
 
 ---
 
@@ -761,6 +778,53 @@ contenido; `PacienteController::ver` redirige `?pestana=historia` a la URL propi
 
 ---
 
+## FASE 9 — Documentos de protección de datos (completada y validada el 2026-09-23)
+
+**Plantilla** (`/panel-psicologa/config/documentos`, en el menú «Configuración › Documentos legales»):
+título del documento y su texto con el editor de la F6 (viene ya redactado desde la instalación, con la
+información del RGPD y la Ley 41/2002). A la derecha, los **datos que se rellenan solos** agrupados en
+«Datos del paciente», «Tus datos» y «Otros»: al pulsar uno se inserta donde esté el cursor. Botones para
+guardar y para **descargar la plantilla vacía** en PDF.
+
+**PDF** (`resources/views/pdf/documento.blade.php`): A4 con márgenes, cabecera fija con tu nombre y tu
+número de colegiada, pie con el título y «Página N de M», y estilos propios para títulos, listas, citas y
+tablas. `DocumentoService` sustituye los huecos y `PdfService` genera el archivo.
+
+**Ficha del paciente, pestaña «Documentos»**: tarjeta del consentimiento con el botón «Descargar relleno»,
+aviso de los datos que le faltan (con enlace a editar su ficha) y, al lado, el interruptor «Ya lo ha
+firmado» con su fecha, más un recordatorio de guardar la hoja escaneada en su historia clínica.
+
+### Comprobado en este estado (solo estático, sin pruebas funcionales por indicación de la usuaria)
+
+- `php -l` limpio en todo lo nuevo, `view:cache` compila, `route:list` muestra las 5 rutas nuevas.
+- `node --check` en `documentos.js` y `editor.js`.
+- **Criterio de aceptación del plan, comprobado en aislado** (con un paciente de mentira, sin tocar la base
+  de datos): el PDF se genera (26 KB, empieza por `%PDF`), no queda ningún `{{hueco}}`, los datos con tildes
+  y ñ aparecen bien, sin paciente los huecos salen como líneas y el archivo se nombra con un slug.
+- Auditoría de `CLAUDE.md` en lo nuevo: sin `innerHTML`, `var`, `alert/confirm/prompt` ni colores fuera de
+  `variables.css` (el PDF es la excepción razonada: DomPDF no entiende las variables CSS del panel, así que
+  `pdf/documento.blade.php` lleva sus propios colores embebidos).
+
+### Ajuste durante la validación (2026-09-23): el email a la vista en la ficha
+
+Al descargar un consentimiento, la usuaria vio que le faltaba el email y comprobó que en la ficha solo
+aparecía dentro de la pestaña «Datos personales» (y como botón «Email», que abre el gestor de correo).
+Ahora la **cabecera de la ficha** muestra teléfono, email y DNI como texto, con enlaces para llamar o
+escribir; si no hay email, sale «Sin email» con un enlace para añadirlo. En la pestaña de datos el email
+también es un enlace.
+
+### Ajuste durante la validación (2026-09-23): email opcional al apuntar una cita
+
+Como los pacientes creados desde una cita se quedaban sin email (y el consentimiento lo pide), el formulario
+de cita tiene ahora un campo **Email** opcional. `CitaService` lo guarda en la ficha **solo si estaba
+vacía**: nunca sobrescribe un email ya guardado, igual que nunca renombra al paciente (decisión 33). El
+buscador de pacientes y el aviso de teléfono conocido lo rellenan solos.
+
+**Validada por el usuario el 2026-09-23**, con una corrección y dos ajustes (arriba). Descartado, por no
+verlo necesario, un botón de «ver un ejemplo relleno» en la pantalla de la plantilla.
+
+---
+
 ## Deuda conocida y avisos para fases siguientes
 
 1. ~~`redirectGuestsTo` pendiente~~ → **resuelto en la FASE 2**.
@@ -784,7 +848,7 @@ contenido; `PacienteController::ver` redirige `?pestana=historia` a la URL propi
 5. El paso 3 del **instalador** sigue usando `<textarea>` para «sobre mí» (no carga el CSS ni el JS del
    panel). La FASE 11 lo editará con `<x-panel.editor>` desde «Información pública».
 6. ~~FASE 8: pestaña «Historia clínica» y sección del menú~~ → **resuelto en la FASE 8**.
-7. **FASE 9**: la tarjeta «Protección de datos» de la ficha ya muestra el estado del consentimiento y la
-   pestaña «Documentos» tiene su estado vacío; falta la plantilla editable y el PDF relleno.
+7. ~~FASE 9: plantilla editable y PDF relleno~~ → **resuelto en la FASE 9**. `PdfService` queda disponible
+   para cualquier otro PDF que haga falta más adelante.
 8. **FASE 18**: el blog público usará `Articulo::publicados()`, `estado_visible`, `imagen_url` y las rutas
    `/blog/{slug}` y `/blog/categoria/{slug}` que ya se muestran como vista previa en el panel.

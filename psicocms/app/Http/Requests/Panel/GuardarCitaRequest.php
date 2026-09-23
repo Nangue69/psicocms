@@ -18,6 +18,7 @@ class GuardarCitaRequest extends FormRequest
             'nombre' => trim((string) $this->input('nombre')),
             'apellidos' => trim((string) $this->input('apellidos')) ?: null,
             'telefono' => Telefono::normalizar($this->input('telefono')),
+            'email' => trim((string) $this->input('email')) ?: null,
             'hora_inicio' => $this->filled('hora_inicio') ? substr((string) $this->input('hora_inicio'), 0, 5) : null,
         ]);
     }
@@ -38,6 +39,7 @@ class GuardarCitaRequest extends FormRequest
             'nombre' => ['required', 'string', 'max:120'],
             'apellidos' => ['nullable', 'string', 'max:160'],
             'telefono' => ['required', 'digits_between:9,15'],
+            'email' => ['nullable', 'email:rfc', 'max:190'],
             'paciente_id' => ['nullable', 'integer', 'exists:pacientes,id'],
             'motivo' => ['nullable', 'string', 'max:2000'],
             'modalidad' => ['required', Rule::in(array_keys(DisponibilidadService::MODALIDADES))],
@@ -54,6 +56,7 @@ class GuardarCitaRequest extends FormRequest
             'nombre.required' => 'Escribe el nombre del paciente.',
             'telefono.required' => 'El teléfono es obligatorio: sirve para identificar al paciente.',
             'telefono.digits_between' => 'El teléfono debe tener solo números (entre 9 y 15).',
+            'email.email' => 'Ese correo no parece válido.',
             'modalidad.required' => 'Elige si la cita es online o presencial.',
             'fecha.required' => 'Elige el día de la cita.',
             'fecha.date_format' => 'La fecha no tiene un formato válido.',

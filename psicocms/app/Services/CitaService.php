@@ -132,6 +132,7 @@ class CitaService
                 'telefono' => $telefono,
                 'nombre' => $datos['nombre'],
                 'apellidos' => $datos['apellidos'] ?? null,
+                'email' => $datos['email'] ?? null,
                 'motivo_principal' => $datos['motivo'] ?? null,
                 'estado' => 'activo',
             ]);
@@ -139,6 +140,11 @@ class CitaService
 
         if ($paciente->trashed()) {
             $paciente->restore();
+        }
+
+        // El email solo se rellena si la ficha no tenia ninguno: nunca se sobrescribe el guardado.
+        if (! $paciente->email && ! empty($datos['email'])) {
+            $paciente->update(['email' => $datos['email']]);
         }
 
         return $paciente;

@@ -121,6 +121,41 @@
     margin-right: 0.8rem;
 }
 
+.ficha-paciente__contactos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 2rem;
+    margin-top: 1rem;
+    color: var(--panel-texto-suave);
+    font-size: 1.4rem;
+}
+
+.ficha-paciente__contactos li {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.ficha-paciente__contactos i {
+    color: var(--panel-texto-tenue);
+    font-size: 1.3rem;
+}
+
+.ficha-paciente__contactos a {
+    color: var(--panel-texto);
+}
+
+.ficha-paciente__contactos a:hover {
+    color: var(--panel-primario);
+}
+
+.ficha-paciente__sin-dato {
+    color: var(--panel-texto-tenue);
+    font-style: italic;
+}
+
 .ficha-paciente__contacto {
     display: flex;
     flex-wrap: wrap;

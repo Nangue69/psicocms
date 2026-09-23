@@ -425,7 +425,14 @@ Si `requiere_reconfiguracion` está activo, banner ámbar arriba de la página.
 
 ---
 
-## FASE 9 — Documentos de protección de datos
+## FASE 9 — Documentos de protección de datos — ✅ COMPLETADA
+
+> **Desviaciones aplicadas:** 1) la numeración de páginas se hace con **contadores CSS**
+> (`counter(page)`), no con el bloque `<script type="text/php">` de DomPDF: así no hace falta activar
+> `isPhpEnabled`, que permitiría ejecutar PHP incrustado en el HTML. 2) Los huecos sin dato se sustituyen por
+> una **línea para rellenar a mano** (`__________`), nunca por el código `{{campo}}`; esa es también la
+> «plantilla vacía». 3) La lógica se reparte en dos servicios: `PdfService` (DomPDF) y `DocumentoService`
+> (plantilla, huecos y datos), para que las fases siguientes puedan generar otros PDF sin duplicar nada.
 
 - `/panel-psicologa/config/documentos`: editor Jodit con la plantilla, panel lateral con la lista de placeholders disponibles (click para insertar) y botón "Descargar plantilla vacía en PDF".
 - Seed con una plantilla de consentimiento informado / protección de datos razonable y editable.

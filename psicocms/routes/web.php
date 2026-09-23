@@ -9,6 +9,7 @@ use App\Http\Controllers\Panel\CalendarioController;
 use App\Http\Controllers\Panel\CategoriaBlogController;
 use App\Http\Controllers\Panel\CitaController;
 use App\Http\Controllers\Panel\DisponibilidadController;
+use App\Http\Controllers\Panel\DocumentoController;
 use App\Http\Controllers\Panel\GuiaComponentesController;
 use App\Http\Controllers\Panel\HistoriaController;
 use App\Http\Controllers\Panel\InicioController;
@@ -102,6 +103,15 @@ Route::middleware('instalado')->group(function () {
         Route::delete('pacientes/{paciente}', [PacienteController::class, 'eliminar'])->whereNumber('paciente')->name('pacientes.eliminar');
         Route::post('pacientes/{paciente}/restaurar', [PacienteController::class, 'restaurar'])->whereNumber('paciente')->name('pacientes.restaurar');
         Route::get('api/pacientes/buscar', [PacienteController::class, 'buscar'])->name('api.pacientes.buscar');
+
+        // FASE 9 — Documentos de proteccion de datos
+        Route::get('config/documentos', [DocumentoController::class, 'editar'])->name('config.documentos');
+        Route::put('config/documentos', [DocumentoController::class, 'guardar'])->name('config.documentos.guardar');
+        Route::get('config/documentos/pdf', [DocumentoController::class, 'vacia'])->name('config.documentos.pdf');
+        Route::get('pacientes/{paciente}/documento/{tipo}', [DocumentoController::class, 'dePaciente'])
+            ->whereNumber('paciente')->where('tipo', '[a-z_]+')->name('pacientes.documento');
+        Route::post('pacientes/{paciente}/consentimiento', [DocumentoController::class, 'consentimiento'])
+            ->whereNumber('paciente')->name('pacientes.consentimiento');
 
         // FASE 8 — Historias clinicas (datos de salud: adjuntos fuera de public/)
         Route::get('historias', [HistoriaController::class, 'index'])->name('historias.index');

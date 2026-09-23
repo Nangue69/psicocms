@@ -238,6 +238,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const avisoTelefono = formulario.querySelector('[data-aviso-telefono]');
     const campoNombre = formulario.querySelector('input[name="nombre"]');
     const campoApellidos = formulario.querySelector('input[name="apellidos"]');
+    const campoEmail = formulario.querySelector('input[name="email"]');
     let esperaTelefono = null;
     let consultaTelefono = 0;
 
@@ -282,6 +283,10 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!campoNombre.value.trim()) {
                 campoNombre.value = paciente.nombre || '';
                 campoApellidos.value = paciente.apellidos || '';
+            }
+
+            if (campoEmail && !campoEmail.value.trim() && paciente.email) {
+                campoEmail.value = paciente.email;
             }
 
             pintarAvisoTelefono(`Este teléfono ya es de ${paciente.nombre_completo}: la cita se añadirá a su ficha. `
@@ -348,6 +353,9 @@ document.addEventListener('DOMContentLoaded', () => {
             campoNombre.value = paciente.nombre || '';
             campoApellidos.value = paciente.apellidos || '';
             telefono.value = paciente.telefono || '';
+            if (campoEmail) {
+                campoEmail.value = paciente.email || '';
+            }
             campoPacienteId.value = paciente.id;
             cerrarSugerencias();
             pintarAvisoTelefono('');
@@ -452,7 +460,7 @@ document.addEventListener('DOMContentLoaded', () => {
             control.classList.remove('campo__control--error');
             control.removeAttribute('aria-invalid');
         });
-        formulario.querySelectorAll('input[type="text"], input[type="tel"], textarea').forEach((campo) => {
+        formulario.querySelectorAll('input[type="text"], input[type="tel"], input[type="email"], textarea').forEach((campo) => {
             campo.value = '';
         });
 

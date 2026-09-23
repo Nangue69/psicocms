@@ -120,13 +120,14 @@ class CitaController extends Controller
         $telefono = Telefono::normalizar((string) $peticion->query('telefono'));
 
         $paciente = strlen($telefono) >= 9
-            ? Paciente::withTrashed()->where('telefono', $telefono)->first(['id', 'nombre', 'apellidos', 'deleted_at'])
+            ? Paciente::withTrashed()->where('telefono', $telefono)->first(['id', 'nombre', 'apellidos', 'email', 'deleted_at'])
             : null;
 
         return response()->json($paciente ? [
             'existe' => true,
             'nombre' => $paciente->nombre,
             'apellidos' => $paciente->apellidos,
+            'email' => $paciente->email,
             'nombre_completo' => $paciente->nombre_completo,
         ] : ['existe' => false]);
     }

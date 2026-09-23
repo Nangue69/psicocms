@@ -3,7 +3,7 @@
 Estado de cada subtarea del `plan-implementacion.md`.
 Leyenda: `[ ]` pendiente · `[~]` en curso · `[x]` completada · `[!]` bloqueada
 
-**Fases completadas: 0, 1, 2, 3, 4, 5, 6, 7 y 8. Siguiente: FASE 9.**
+**Fases completadas: 0, 1, 2, 3, 4, 5, 6, 7, 8 y 9. Siguiente: FASE 10.**
 
 ---
 
@@ -186,15 +186,21 @@ Leyenda: `[ ]` pendiente · `[~]` en curso · `[x]` completada · `[!]` bloquead
 - [x] Verificación: la URL directa de un adjunto sin sesión devuelve 302 al login
 - [x] Validación manual del usuario — **validada el 2026-09-23**
 
-## FASE 9 — Documentos de protección de datos
+## FASE 9 — Documentos de protección de datos ✅
 
-- [ ] Instalar `barryvdh/laravel-dompdf`
-- [ ] Pantalla de plantilla con Jodit y lista de placeholders
-- [ ] Seed de la plantilla por defecto
-- [ ] `PdfService` con sustitución de placeholders
-- [ ] Descarga de plantilla vacía
-- [ ] Descarga del documento relleno desde la ficha del paciente
-- [ ] Registro de consentimiento firmado
+- [x] Paquete `barryvdh/laravel-dompdf` 3.1 instalado (el que ya preveía el plan)
+- [x] Página `/panel-psicologa/config/documentos` con el editor de la plantilla y su título
+- [x] Panel lateral con los datos que se rellenan solos; al pulsarlos se insertan donde está el cursor
+- [x] Botón «Descargar plantilla vacía» en PDF (los huecos salen como líneas para rellenar a mano)
+- [x] `PdfService` + `DocumentoService`: sustitución de huecos, hoja de estilos propia, cabecera con tu
+      nombre y número de colegiada y pie con la numeración de páginas
+- [x] Pestaña «Documentos» de la ficha con el botón «Descargar relleno» y aviso de los datos que faltan
+- [x] Marca de consentimiento firmado (interruptor + fecha) guardada en la ficha del paciente
+- [x] Verificación aislada: el PDF se genera, no queda ningún `{{hueco}}` y las tildes y la ñ salen bien
+- [x] Corrección 1: Blade se comía las llaves dobles en la lista de huecos (error 500 en Documentos legales); además ahora se comprueba la sintaxis de **todas** las vistas compiladas
+- [x] Ajuste: teléfono, email y DNI visibles en la cabecera de la ficha del paciente
+- [x] Ajuste: campo de email opcional en el formulario de cita (se guarda en la ficha solo si estaba vacía)
+- [x] Validación manual del usuario — **validada el 2026-09-23**
 
 ## FASE 10 — Preguntas frecuentes
 

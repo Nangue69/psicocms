@@ -438,3 +438,69 @@ todo funciona bien. Haz el commit
 ```
 
 **Resultado:** FASE 8 marcada como validada y guardada en git.
+
+---
+
+## Prompt 30 — 2026-09-23
+
+```
+Procede a hacer la FASE 9
+(+ bloque de contexto, jerarquía de conflicto, reglas de ejecución, reglas SDD, control de consistencia,
+alcance y salida esperada; mismo bloque que en las fases anteriores)
+```
+
+**Resultado:** FASE 9 implementada: plantilla del consentimiento editable con el editor y con los datos que se
+rellenan solos insertables a un clic, descarga de la plantilla vacía en PDF, y en la ficha de cada paciente el
+botón para descargar su consentimiento ya relleno más la marca de firma con su fecha. Se instaló
+`barryvdh/laravel-dompdf` (previsto en el plan). Pendiente de validación manual.
+
+---
+
+## Prompt 31 — 2026-09-23
+
+```
+algo que me he dado cuenta y que me parece poco práctico y es que para rellenar el documento me pide tambien el email. El caso es que si voy a la ficha no aparece el email a menos que pinches en email para enviarle uno y eso te lleva a tu bandeja de envio de correos. Me gustaria que se viera a primera vista tambien en la ficha sin tanto rodeo.
+```
+
+**Resultado:** la cabecera de la ficha muestra ahora teléfono, email y DNI como texto a la vista (el email
+antes solo estaba dentro de la pestaña «Datos personales» y como botón de escribir). Si no hay email, sale
+«Sin email» con un enlace para añadirlo.
+
+---
+
+## Prompt 32 — 2026-09-23
+
+```
+si, si me parece util
+```
+
+**Resultado:** el formulario de cita tiene ahora un campo de email opcional. Se guarda en la ficha del
+paciente solo si no tenía ninguno (nunca sobrescribe el guardado), y se rellena solo al elegir un paciente
+del buscador o al escribir un teléfono conocido.
+
+---
+
+## Prompt 33 — 2026-09-23
+
+```
+explícame como funciona esto: En la parte derecha tengo el lateral con datos del paciente, cuando pincho
+inmediatamente aparece en el documento lo que está dentro del recuadro que pincho [...] La cuestión es que
+solo sale el título del dato y no el dato. Probé rellenarlo directamente desde la ficha y funciona
+fantástico, solo vas al documento, lo llamas y se rellena solo.
+```
+
+**Resultado:** explicación (sin cambios de código): la plantilla es un molde común a todos los pacientes, por
+eso guarda huecos con nombre; el dato entra al generar el PDF desde la ficha de cada paciente. Los botones
+del lateral solo evitan escribir el código a mano con erratas.
+
+---
+
+## Prompt 34 — 2026-09-23
+
+```
+No me parece relevante, creo que está bastante explícito tal cual. Asi que demos esta fase por terminada y
+haz ese commit
+```
+
+**Resultado:** FASE 9 marcada como validada y guardada en git. Se descarta el botón de «ver un ejemplo
+relleno» que se había ofrecido.
