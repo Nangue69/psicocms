@@ -654,13 +654,52 @@ public/themes/{tema}/preview.jpg
 
 ---
 
-## FASE 18 — Blog público y redes en el footer
+## FASE 18 — Blog público y redes en el footer — ✅ COMPLETADA
+
+> **Desviaciones aplicadas:** 1) el **filtro por categorías solo lista las que tienen artículos
+> publicados**: un filtro que lleva a una página vacía no ayuda a nadie (la URL directa sigue existiendo y
+> muestra su empty state). 2) La **paginación es anterior/siguiente con el número de página**, en vez de la
+> lista de números: con 9 artículos por página y un blog de una persona, la lista de números sobra y se ve
+> peor en el móvil. 3) El **contador de visitas suma una por persona y artículo mientras dure su sesión**,
+> así que recargar no infla la cifra; se guarda con `incrementQuietly` para no tocar `updated_at` (y con
+> ello el `lastmod` del sitemap). 4) **Copiar el enlace** usa el portapapeles del navegador y, si no hay
+> permiso, lo dice en pantalla en vez de fallar en silencio. 5) Los **iconos de redes del pie ya estaban**
+> desde la F15, con su `rel` y su `aria-label`; aquí solo se comprueban. 6) Se añaden a la hoja común los
+> estilos de `.etiqueta-pequena` y `.seccion--alterna`, que la sección de blog de la portada usaba desde la
+> F12 sin tenerlos definidos.
 
 - `/blog`: rejilla de artículos publicados, paginada (9/pág), con imagen, categoría, fecha, extracto y tiempo estimado de lectura. Empty state si no hay artículos.
 - `/blog/categoria/{slug}`: mismo listado filtrado, con las categorías como pestañas o chips y la activa destacada.
 - `/blog/{slug}`: artículo completo con imagen destacada, contenido, fecha, categoría, botones de compartir (WhatsApp, X, LinkedIn, copiar enlace), 3 artículos relacionados de la misma categoría, CTA de pedir cita y JSON-LD `BlogPosting`. Contador de visitas.
 - Toda la sección respeta el toggle "Blog" de la Fase 14 (404 + oculta del menú y del sitemap si está desactivada).
 - Footer: iconos de las redes configuradas (solo las rellenas), con `rel="noopener noreferrer"` y `aria-label`.
+
+---
+
+## Mejoras posteriores a las 18 fases
+
+Acordadas con la usuaria una vez visto el proyecto terminado. No estaban en el plan original.
+
+### M1 — Página propia por especialidad — ✅ COMPLETADA
+
+La usuaria planteó dos opciones para «Mis especialidades»: convertir cada una en una tarjeta que lleve a una
+página con la explicación y la hoja de ruta del tratamiento, o simplemente añadir una descripción breve bajo
+cada nombre. **La descripción breve ya estaba construida** (el campo existía en el panel y la web lo pintaba;
+solo estaba sin rellenar), así que se hace lo primero, que es lo que de verdad faltaba.
+
+- `especialidades` gana `slug`, `contenido` (HTML del editor), `meta_titulo` y `meta_descripcion`.
+- En el panel, al editar una especialidad el formulario pasa a ocupar el ancho y aparece el editor de su
+  página, con la dirección que tendrá y un enlace para verla.
+- `/especialidades/{slug}`: icono, nombre como `h1`, la descripción como entradilla, el contenido y una
+  llamada a pedir cita. Debajo, el resto de especialidades que ya tengan página.
+- **La tarjeta solo enlaza si hay contenido escrito**, el mismo criterio que se usó con el blog: así se
+  pueden ir rellenando a su ritmo sin publicar páginas vacías.
+- Se corrige de paso una incoherencia de la F16: `/servicios/{slug}` mostraba la portada cuando la web está
+  en modo «una sola página». Ahora las páginas de detalle existen en los dos modos, y el `sitemap.xml` las
+  lista también en landing (donde las secciones no tienen URL, pero los detalles sí).
+
+**Queda pendiente de la usuaria** decidir si renombra las especialidades («Terapia de ansiedad» → «Ansiedad»)
+para separarlas de los servicios, con los que hoy se solapan.
 
 ---
 

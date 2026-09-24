@@ -75,6 +75,18 @@ class ImagenService
             'alt' => true,
             'stock' => 'img/terapia1.jpg',
         ],
+        'reservas_foto' => [
+            'nombre' => 'Foto junto al formulario de citas',
+            'seccion' => 'Pedir cita',
+            'ayuda' => 'Acompaña a los datos de contacto, al lado del formulario de reserva. Algo que transmita calma.',
+            'medidas' => '560 × 420 px',
+            'proporcion' => 4 / 3,
+            'ancho_maximo' => 1120,
+            'ancho_minimo' => 320,
+            'ancho_recomendado' => 560,
+            'alt' => true,
+            'stock' => 'img/terapia2.jpg',
+        ],
         'og_imagen' => [
             'nombre' => 'Imagen al compartir',
             'seccion' => 'Redes y buscadores',
@@ -94,7 +106,6 @@ class ImagenService
         'servicio_fondo' => 'img/bg-services.png',
         'experiencia_foto' => 'img/exp1.jpg',
         'terapia_1' => 'img/terapia1.jpg',
-        'terapia_2' => 'img/terapia2.jpg',
         'terapia_3' => 'img/terapia3.jpg',
     ];
 

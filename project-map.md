@@ -5,8 +5,9 @@ actualiza tras cada cambio relevante. Si hay discrepancia entre el código y est
 código y el mapa se corrige.
 
 **Última actualización:** 2026-09-23
-**Fases completadas:** FASE 0 (andamiaje) · FASE 1 (asistente de instalación) · FASE 2 (autenticación) · FASE 3 (layout y menú) · FASE 4 (inicio, disponibilidad y citas) · FASE 5 (calendario) · FASE 6 (blog y editor WYSIWYG) · FASE 7 (pacientes) · FASE 8 (historias clínicas) · FASE 9 (documentos de protección de datos) · FASE 10 (preguntas frecuentes) · FASE 11 (información pública) · FASE 12 (sistema de temas) · FASE 13 (gestión de imágenes) · FASE 14 (tema del panel y secciones activables) · FASE 15 (configuración avanzada y utilidades) · FASE 16 (web pública) · FASE 17 (reservas públicas)
-**Siguiente fase:** FASE 18 (blog público y redes)
+**Fases completadas:** FASE 0 (andamiaje) · FASE 1 (asistente de instalación) · FASE 2 (autenticación) · FASE 3 (layout y menú) · FASE 4 (inicio, disponibilidad y citas) · FASE 5 (calendario) · FASE 6 (blog y editor WYSIWYG) · FASE 7 (pacientes) · FASE 8 (historias clínicas) · FASE 9 (documentos de protección de datos) · FASE 10 (preguntas frecuentes) · FASE 11 (información pública) · FASE 12 (sistema de temas) · FASE 13 (gestión de imágenes) · FASE 14 (tema del panel y secciones activables) · FASE 15 (configuración avanzada y utilidades) · FASE 16 (web pública) · FASE 17 (reservas públicas) · FASE 18 (blog público y redes)
+**Siguiente fase:** ninguna. **Las 18 fases están implementadas.**
+**Mejoras posteriores:** M1 página propia por especialidad.
 
 ---
 
@@ -31,10 +32,11 @@ código y el mapa se corrige.
 | Documentos legales (FASE 9) | ✅ Plantilla editable del consentimiento y PDF descargable, vacío o relleno con los datos del paciente |
 | Preguntas frecuentes (FASE 10) | ✅ CRUD con respuesta con formato, orden arrastrable, interruptor de visibilidad y vista previa en acordeón |
 | Información pública (FASE 11) | ✅ Identidad, contacto, sobre mí y SEO en pestañas que guardan sin recargar, más los CRUD de servicios, especialidades y planes |
-| Imágenes (FASE 13) | ✅ Los huecos de imagen de la web se administran desde el panel: subir la propia, volver a la de ejemplo y editar su texto alternativo |
+| Imágenes (FASE 13) | ✅ **6 huecos** de imagen de la web se administran desde el panel: subir la propia, volver a la de ejemplo y editar su texto alternativo |
 | Configuración avanzada (FASE 15) | ✅ Frases públicas, redes sociales, email y notificaciones, Mi perfil, buscador general y Ayuda. **El panel queda completo: ninguna sección del menú está ya «en construcción»** |
 | Apariencia y secciones (FASE 14) | ✅ Panel en claro u oscuro con 8 colores principales, guardado en la cuenta; 10 interruptores que encienden y apagan partes de la web |
 | Web pública (FASE 16) | ✅ Publicada en sus URLs reales, en los dos modos, con SEO completo, `sitemap.xml` y `robots.txt` |
+| Blog público (FASE 18) | ✅ Listado paginado, filtro por categoría y página de cada artículo, con compartir, relacionados, visitas y `BlogPosting` |
 | Reservas públicas (FASE 17) | ✅ Flujo de tres pasos en `/pedir-cita` con calendario propio, bloqueo contra dobles reservas, alta automática del paciente, confirmación con Google Calendar y `.ics`, y aviso por correo |
 | Temas (FASE 12) | ✅ Motor de temas, plantillas compartidas de las 12 secciones, 5 temas con su CSS, pantalla de elección y vista previa con datos reales |
 
@@ -79,7 +81,8 @@ Spec-D-D/
     │   │                          SeccionesController, FraseController, RedController, EmailController,
     │   │                          PerfilController, BuscadorController, AyudaController}
     │   ├── Http/Controllers/VistaPreviaController.php
-    │   ├── Http/Controllers/Publico/{PublicoController, SitemapController, ReservaController}.php
+    │   ├── Http/Controllers/Publico/{PublicoController, SitemapController, ReservaController,
+    │   │                              BlogController}.php
     │   ├── Http/Requests/Publico/ReservarCitaRequest.php
     │   ├── Mail/{CorreoDePrueba, NuevaCitaReservada}.php
     │   ├── View/Composers/PublicoComposer.php
@@ -137,7 +140,7 @@ Spec-D-D/
     │       ├── _compartido/layouts/{landing, multipagina}.blade.php
     │       ├── _compartido/parciales/{seo, datos-estructurados, cabecera, menu-movil, pie,
     │       │                              boton-flotante, portada-pagina, aviso-vista-previa}.blade.php
-    │       ├── _compartido/paginas/servicio.blade.php
+    │       ├── _compartido/paginas/{servicio, blog, blog-articulo}.blade.php
     │       ├── _compartido/parciales/modal-reserva.blade.php
     │       ├── _compartido/secciones/   12 secciones (hero, sobre-mi, servicios, especialidades, pasos,
     │       │                            estadisticas, planes, blog, faq, reservas, contacto, cta)
@@ -148,7 +151,7 @@ Spec-D-D/
     │   │              disponibilidad, citas, calendario, blog, editor, pacientes,
     │   │              historias, documentos, faqs, web, temas, imagenes, apariencia, secciones,
     │   │              frases, redes, email, perfil, buscador, ayuda}.css
-    │   ├── css/publico/{base, secciones, reservas}.css
+    │   ├── css/publico/{base, secciones, reservas, blog}.css
     │   ├── js/instalacion/{paso1,paso2,paso3,paso4,paso5}.js
     │   ├── js/acceso.js
     │   ├── js/panel/{preferencias-iniciales, sesion-navegador, sidebar, modales, toasts, confirmar, interfaz, subida-imagen,
@@ -301,7 +304,11 @@ Coinciden con `plan-implementacion.md` §2. Detalles relevantes implementados:
 | PATCH | `/panel-psicologa/api/calendario/citas/{cita}/mover` | `panel.api.calendario.mover` | `instalado`, `auth` (`fecha`, `hora_inicio` → JSON; 422 con el motivo si el hueco no vale) |
 | GET | `/` | `publico.inicio` | `instalado` (portada: landing completa o inicio de multipágina) |
 | GET | `/sobre-mi` · `/servicios` · `/especialidades` · `/planes` · `/blog` · `/preguntas-frecuentes` · `/pedir-cita` · `/contacto` | `publico.{pagina}` | `instalado` + `seccion:` donde aplica. **En modo landing redirigen 301 a `/#ancla`** |
-| GET | `/servicios/{slug}` | `publico.servicio` | `instalado`, `seccion:servicios` |
+| GET | `/servicios/{slug}` | `publico.servicio` | `instalado`, `seccion:servicios` (existe en los dos modos) |
+| GET | `/especialidades/{slug}` | `publico.especialidad` | `instalado`, `seccion:especialidades` (404 si no tiene contenido) |
+| GET | `/blog` | `publico.blog` | `instalado`, `seccion:blog` (9 por página) |
+| GET | `/blog/categoria/{slug}` | `publico.blog.categoria` | `instalado`, `seccion:blog` |
+| GET | `/blog/{slug}` | `publico.articulo` | `instalado`, `seccion:blog` (404 si no está publicado) |
 | GET | `/api/disponibilidad/mes` | `publico.api.mes` | `instalado`, `seccion:reservas`, `throttle:60,1` |
 | GET | `/api/disponibilidad/dia` | `publico.api.dia` | `instalado`, `seccion:reservas`, `throttle:60,1` |
 | POST | `/pedir-cita` | `publico.reservar` | `instalado`, `seccion:reservas`, `throttle:5,1` (JSON) |
@@ -395,6 +402,19 @@ Alias de middleware registrados en `bootstrap/app.php`: `instalado` → `Verific
 | 39 | Campo oculto `volver=calendario` | Crear, editar y eliminar desde el calendario regresan a él, en el día de la cita (`CitaController::volver()`). Sin ese campo, todo redirige igual que en la F4 |
 | 40 | Sombreado «fuera de horario» = unión de los huecos marcados online y presencial | `DisponibilidadService::franjasSemanales()` fusiona los tramos [inicio, inicio + duración] de ambas modalidades por día y se pasan a `businessHours` de FullCalendar. Las vacaciones (modo vacaciones vigente y periodos) llegan como eventos de fondo rayados desde `tramosDeVacaciones()` |
 | 41 | Horas visibles en Semana/Día = franja configurada más amplia ± 1 h, ampliada con la primera y la última cita existentes | Ninguna cita puede quedar fuera de la vista aunque se haya cambiado el horario después |
+| 125 | En modo «una sola página» los enlaces de sección llevan **la dirección delante del ancla** (`/#reservas`, no `#reservas`) | Un ancla suelta busca la sección en la página en la que estás. Desde la página de una especialidad o un servicio, el botón de pedir cita y todo el menú superior no hacían nada. Lo detectó la usuaria |
+| 126 | La columna de datos de «Pedir cita» arranca arriba y acompaña al scroll | Estaba centrada contra un formulario mucho más alto, y sobraba el mismo hueco arriba que abajo. Se añade además un hueco de imagen propio (`reservas_foto`), administrable como los demás |
+| 127 | `.reservas__foto` necesita `max-width: none` | El reset global `img { max-width: 100% }` la recortaba justo por la derecha, que era el sobrante que se veía. Queda comentado en el CSS para que nadie lo quite |
+| 122 | Una especialidad solo tiene página **cuando se le ha escrito contenido** (`tiene_pagina`) | Mismo criterio que con el blog: nada de páginas vacías ni enlaces que no llevan a nada. Se pueden ir rellenando de una en una |
+| 123 | Las páginas de detalle existen **también en modo «una sola página»** | Antes `/servicios/{slug}` mostraba la portada en ese modo. La web puede ser una sola página larga y aun así tener páginas propias para lo que necesita espacio; es además lo que más ayuda en buscadores |
+| 124 | El `sitemap.xml` lista los detalles también en landing | En ese modo las secciones no tienen URL propia (redirigen a su ancla), pero los servicios, las especialidades y los artículos sí |
+| 119 | **Font Awesome pasa de la 6.1.2 a la 6.7.2** | El logo de X no existía antes de la 6.4.2 y el círculo salía en blanco. Comprobado antes de cambiarla: de los 134 iconos que usa el proyecto, la 6.7.2 los tiene todos; el único que desaparece respecto a la anterior (`fa-arrow-turn-right`) no se usa. Mismo peso en disco |
+| 120 | `fa-hands-holding-heart` se sustituye por `fa-hand-holding-heart` en el selector de iconos | El primero es de la versión de pago: salía en blanco en las dos versiones. Se detectó al comparar los iconos usados contra el catálogo real |
+| 121 | El botón de copiar enlace tiene respaldo por selección (`execCommand`) | El portapapeles moderno solo funciona en sitios seguros; sin él, el botón se quedaba mudo. Ahora copia igual y, si tampoco puede, lo dice en pantalla |
+| 115 | El filtro de categorías solo ofrece las que tienen artículos publicados | Un chip que lleva a una página vacía es una promesa rota. La URL directa sigue funcionando y muestra su empty state |
+| 116 | Paginación de anterior/siguiente en vez de lista de números | Con 9 por página y el blog de una sola persona, la lista de números añade ruido y se rompe en el móvil |
+| 117 | El contador de visitas suma **una por persona y sesión**, con `incrementQuietly` | Recargar no infla la cifra, y al no tocar `updated_at` el `lastmod` del sitemap sigue reflejando cuándo se editó el artículo de verdad |
+| 118 | `.etiqueta-pequena` y `.seccion--alterna` pasan a la hoja común | La sección de blog de la portada las usaba desde la F12 sin que existieran: la etiqueta de categoría se veía como texto suelto |
 | 110 | La reserva pública **reutiliza `CitaService::guardar()`** (*el plan lo pedía*) | Es donde viven la transacción con `lockForUpdate`, la revalidación del hueco y el alta del paciente. Escribir una segunda versión para la web era la forma segura de acabar permitiendo dobles reservas |
 | 111 | El rechazo por hueco ocupado **no repite el mensaje del panel** | Ese mensaje nombra a la otra persona («se solapa con la cita de …»). Cualquiera podría haber sondeado huecos para sacar nombres de pacientes. En la web se responde en genérico y el detalle va al log |
 | 112 | Los días bloqueados se traducen a lenguaje de paciente | «No tienes horario online los lunes, añádelo en Disponibilidad» está escrito para la psicóloga; el visitante lee «No paso consulta el lunes 28» |
@@ -1294,6 +1314,102 @@ guardada**. Mientras el correo no esté configurado, simplemente no se envía.
 **No se ha enviado ningún correo** (el envío sigue sin configurar, por decisión de la usuaria).
 
 **Validada manualmente por la usuaria el 2026-09-24.**
+
+---
+
+## FASE 18 — Blog público y redes (completada y validada)
+
+**`/blog`**: rejilla de artículos publicados, 9 por página, cada uno con su imagen, su categoría, la fecha y
+el extracto. Arriba, los chips de categorías con su contador y la activa destacada; abajo, paginación de
+anterior/siguiente. Si no hay nada publicado (o la categoría está vacía), sale un empty state con su icono y
+un botón para volver a todos los artículos.
+
+**`/blog/categoria/{slug}`**: el mismo listado filtrado.
+
+**`/blog/{slug}`**: el artículo completo, con miga de pan, fecha, categoría enlazada, **tiempo estimado de
+lectura**, imagen destacada, el contenido, los botones de compartir (WhatsApp, X, LinkedIn y copiar enlace)
+y tres artículos relacionados —de su misma categoría y, si no llegan a tres, completados con los más
+recientes—. Cierra con la llamada a pedir cita. Cada visita suma una vez por persona y sesión.
+
+**SEO**: un solo `h1`, `title` y `description` propios (los del artículo si se rellenaron), `og:type`
+`article` y JSON-LD `BlogPosting` enlazado a la ficha `Person` de la psicóloga.
+
+**Se cierran los dos cabos sueltos** que quedaban: las tarjetas del blog de la portada **vuelven a enlazar**
+y el `sitemap.xml` **ya lista los artículos**, porque ambos comprobaban si existía la ruta `publico.articulo`.
+
+**Redes en el pie**: ya estaban desde la F15; se comprueba que se pintan solo las rellenas, con
+`rel="noopener noreferrer"` y `aria-label`.
+
+### Comprobado en este estado (sin tocar datos reales)
+
+- `php -l` limpio, `node --check` limpio y las **175 vistas compiladas** pasan `php -l`.
+- `/blog` 200 · los dos artículos publicados 200 · un slug inventado 404 · `/blog/categoria/ansiedad-y-estres`
+  200 · una categoría inventada 404.
+- El artículo sale con **un solo `h1`**, su `title` propio y el JSON-LD con `Person`, `MedicalBusiness` y
+  `BlogPosting`.
+- **El interruptor de Blog manda**, comprobado apagándolo y volviéndolo a encender: `/blog` y el artículo
+  pasan de 200 a **404**, el enlace desaparece del menú y el sitemap pasa de 3 URLs de blog a 0.
+- Las tarjetas del blog de la portada vuelven a enlazar (6 enlaces en modo «una sola página»).
+- El pie pinta la red con `rel="noopener noreferrer"` y `aria-label` (probado con una red y **deshecho**).
+- El contador de visitas sube de una en una al abrir un artículo.
+- Render de los 5 temas × 2 modos: **10/10**.
+- Auditoría de `CLAUDE.md`: sin `innerHTML`, `var`, `alert/confirm/prompt` ni colores fuera de los temas.
+
+### Corregido tras la primera revisión de la usuaria
+
+- **El icono de X salía en blanco**: `fa-x-twitter` no existe en Font Awesome 6.1.2 (llegó en la 6.4.2).
+  Se actualiza la librería a la **6.7.2**, comprobando antes que los 134 iconos que usa el proyecto siguen
+  estando. De paso, `fa-hands-holding-heart` (de la versión de pago) se cambia por `fa-hand-holding-heart`
+  en el selector de iconos del panel, donde también salía vacío.
+- **El botón de copiar enlace no hacía nada**: el bloque que marca el enlace de la sección activa terminaba
+  con un `return` cuando no hay enlaces de ancla (es decir, en toda la web en modo «varias páginas»), así
+  que el código de copiar, que venía detrás, nunca llegaba a ejecutarse. Ahora ese bloque es condicional y
+  el botón, además, tiene respaldo por selección para navegadores sin portapapeles.
+
+**Validada manualmente por la usuaria el 2026-09-24**, que detectó el icono de X en blanco y el botón de
+copiar mudo (ambos resueltos).
+
+---
+
+## M1 — Página propia por especialidad (mejora posterior, completada y validada)
+
+Acordada con la usuaria tras ver el proyecto terminado. De las dos opciones que planteó, la descripción
+breve bajo cada especialidad **ya estaba construida** desde la F11 (el campo existe en el panel y la web lo
+pinta; simplemente estaba sin rellenar), así que se implementa la otra: **cada especialidad puede tener su
+propia página**.
+
+**Datos**: `especialidades` gana `slug`, `contenido`, `meta_titulo` y `meta_descripcion`. Las ocho que ya
+existían recibieron su dirección (`/especialidades/terapia-de-ansiedad`…) sin tocar nada más.
+
+**Panel**: al editar una especialidad, el formulario pasa a ocupar el ancho de la pantalla y aparece el
+editor de su página, con la dirección que tendrá y, si ya tiene contenido, un enlace para verla.
+
+**Web**: `/especialidades/{slug}` con el icono, el nombre como `h1`, la descripción como entradilla, el
+contenido y una llamada a pedir cita; debajo, el resto de especialidades que ya tengan página. La tarjeta de
+la sección **solo enlaza cuando hay contenido escrito**.
+
+**Arreglos que salieron al validarla**: en modo «una sola página», el botón de pedir cita y el menú
+superior no funcionaban desde estas páginas nuevas, porque los enlaces eran anclas sueltas; ahora llevan la
+dirección delante. Y en «Pedir cita», la columna de los datos se centraba contra un formulario mucho más
+alto: ahora arranca arriba, acompaña al scroll y estrena una foto propia administrable desde el panel.
+
+**Corrección de la F16 que salió aquí**: `/servicios/{slug}` mostraba la portada cuando la web está en modo
+«una sola página». Ahora las páginas de detalle existen en los dos modos y el `sitemap.xml` las lista también
+en landing.
+
+### Comprobado en este estado (sin tocar datos reales)
+
+- `php -l` limpio y las **176 vistas compiladas** pasan `php -l`.
+- **Con la web en su modo real («una sola página»)**: sin contenido, `/especialidades/terapia-de-ansiedad`
+  da **404** y la tarjeta no enlaza; al escribirle contenido (dentro de una transacción que se deshace),
+  la página responde **200** con un solo `h1` y su título, la tarjeta pasa a enlazar, la descripción aparece
+  en la portada y la URL entra en el `sitemap.xml`. Al terminar, la especialidad volvió a quedar vacía.
+- Portada, `/servicios/terapia-individual`, `/blog` y el panel siguen respondiendo; `/pedir-cita` responde
+  301 hacia su ancla, que es lo correcto en este modo.
+- Render de los 5 temas × 2 modos: **10/10**.
+
+**Validada manualmente por la usuaria el 2026-09-24.** Escribió las ocho páginas y renombró las
+especialidades para separarlas de los servicios.
 
 ---
 

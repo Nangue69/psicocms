@@ -154,6 +154,12 @@
         </div>
 
         <aside class="reservas__datos">
+            @if ($web->imagen('reservas_foto'))
+                <img class="reservas__foto" src="{{ $web->imagen('reservas_foto') }}"
+                     alt="{{ $web->alt('reservas_foto', 'Consulta de '.$nombre) }}"
+                     width="560" height="420" loading="lazy">
+            @endif
+
             <h3 class="reservas__titulo">¿Dónde estamos?</h3>
 
             <ul class="reservas__lista">

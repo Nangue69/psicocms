@@ -683,6 +683,12 @@
     gap: 4rem;
 }
 
+/* El formulario de reserva es mucho mas alto que sus datos: si la columna se centra,
+   quedan huecos arriba y abajo. Arranca arriba y acompaña al scroll. */
+.reservas__interior {
+    align-items: start;
+}
+
 .reservas {
     background: var(--tema-superficie-alterna);
 }
@@ -699,6 +705,24 @@
     border-radius: var(--tema-radio);
     background: var(--tema-superficie);
     box-shadow: var(--tema-sombra);
+}
+
+.reservas__foto {
+    /* Sale de la tarjeta por los dos lados. El max-width hace falta porque el reset de
+       imagenes las limita al ancho del contenido y la dejaba corta por la derecha. */
+    width: calc(100% + 6.4rem);
+    max-width: none;
+    height: 22rem;
+    margin: -3.2rem -3.2rem 2.4rem;
+    border-radius: var(--tema-radio) var(--tema-radio) 0 0;
+    object-fit: cover;
+}
+
+@media (min-width: 992px) {
+    .reservas__datos {
+        position: sticky;
+        top: 10rem;
+    }
 }
 
 .reservas__titulo {
@@ -1105,4 +1129,52 @@
     .servicio-detalle__imagen {
         order: -1;
     }
+}
+
+/* --- Etiqueta de categoria y seccion con fondo alterno (las usa el blog) -------------- */
+
+.etiqueta-pequena {
+    display: inline-block;
+    padding: 0.3rem 1rem;
+    border-radius: 99rem;
+    background: var(--tema-primario-suave);
+    color: var(--tema-primario);
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: 0.02rem;
+}
+
+a.etiqueta-pequena:hover {
+    background: var(--tema-primario);
+    color: var(--tema-sobre-primario);
+}
+
+.seccion--alterna {
+    background: var(--tema-superficie-alterna);
+}
+
+/* --- Especialidad con pagina propia --------------------------------------------------- */
+
+.especialidad--con-pagina .especialidad__nombre a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: inherit;
+}
+
+.especialidad--con-pagina .especialidad__nombre a:hover {
+    color: var(--tema-primario);
+}
+
+.especialidad__flecha {
+    font-size: 1.2rem;
+    opacity: 0;
+    transform: translateX(-0.4rem);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.especialidad--con-pagina:hover .especialidad__flecha,
+.especialidad--con-pagina .especialidad__nombre a:focus-visible .especialidad__flecha {
+    opacity: 1;
+    transform: translateX(0);
 }

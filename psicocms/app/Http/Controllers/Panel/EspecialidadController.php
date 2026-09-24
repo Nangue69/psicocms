@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Panel\GuardarEspecialidadRequest;
 use App\Http\Requests\Panel\OrdenarRequest;
 use App\Models\Especialidad;
+use App\Support\Slug;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -29,6 +30,7 @@ class EspecialidadController extends Controller
     public function guardar(GuardarEspecialidadRequest $peticion): RedirectResponse
     {
         $especialidad = Especialidad::create($peticion->validated() + [
+            'slug' => Slug::unico($peticion->validated('nombre'), Especialidad::class, null, 'especialidad'),
             'activa' => $peticion->boolean('activa'),
             'orden' => (int) Especialidad::max('orden') + 1,
         ]);
@@ -40,7 +42,10 @@ class EspecialidadController extends Controller
 
     public function actualizar(GuardarEspecialidadRequest $peticion, Especialidad $especialidad): RedirectResponse
     {
-        $especialidad->update($peticion->validated() + ['activa' => $peticion->boolean('activa')]);
+        $especialidad->update($peticion->validated() + [
+            'slug' => Slug::unico($peticion->validated('nombre'), Especialidad::class, $especialidad->id, 'especialidad'),
+            'activa' => $peticion->boolean('activa'),
+        ]);
 
         return redirect()
             ->route('panel.web.especialidades')

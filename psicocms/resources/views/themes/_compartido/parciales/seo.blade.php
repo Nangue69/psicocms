@@ -58,6 +58,14 @@
     <link rel="stylesheet" href="{{ asset_v('css/publico/reservas.css') }}">
 @endif
 
+@if (($pagina ?? null) === 'blog')
+    <link rel="stylesheet" href="{{ asset_v('css/publico/blog.css') }}">
+@endif
+
+@if (! empty($especialidad))
+    <link rel="stylesheet" href="{{ asset_v('css/publico/especialidad.css') }}">
+@endif
+
 <link rel="stylesheet" href="{{ $temas->urlCss($tema) }}">
 
 @unless ($esVistaPrevia ?? false)

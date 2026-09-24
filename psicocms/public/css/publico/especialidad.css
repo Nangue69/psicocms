@@ -1,0 +1,76 @@
+/* ==========================================================================
+   Pagina propia de una especialidad
+   ========================================================================== */
+
+.especialidad-detalle {
+    padding: var(--tema-espacio-seccion) 0;
+}
+
+.especialidad-detalle__interior {
+    max-width: 78rem;
+}
+
+.especialidad-detalle__cabecera {
+    margin: 2rem 0 3.2rem;
+}
+
+.especialidad-detalle__icono {
+    display: grid;
+    place-items: center;
+    width: 6.4rem;
+    height: 6.4rem;
+    margin-bottom: 2rem;
+    border-radius: var(--tema-radio-icono);
+    background: var(--tema-primario-suave);
+    color: var(--tema-primario);
+    font-size: 2.4rem;
+}
+
+.especialidad-detalle__titulo {
+    font-family: var(--tema-fuente-titulos);
+    font-size: clamp(3rem, 5vw, 4.2rem);
+    line-height: 1.2;
+    color: var(--tema-titulo);
+}
+
+.especialidad-detalle__entradilla {
+    margin-top: 1.6rem;
+    color: var(--tema-texto);
+    font-size: 1.9rem;
+    line-height: 1.6;
+}
+
+.especialidad-detalle__cuerpo {
+    font-size: 1.7rem;
+    line-height: 1.8;
+}
+
+.especialidad-detalle__accion {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    margin-top: 4rem;
+    padding: 2.8rem;
+    border-radius: var(--tema-radio);
+    background: var(--tema-primario-suave);
+}
+
+.especialidad-detalle__llamada {
+    max-width: 40rem;
+    color: var(--tema-titulo);
+    font-family: var(--tema-fuente-titulos);
+    font-size: 2rem;
+    line-height: 1.4;
+}
+
+@media (max-width: 575.98px) {
+    .especialidad-detalle__accion {
+        padding: 2rem;
+    }
+
+    .especialidad-detalle__accion .boton {
+        width: 100%;
+    }
+}

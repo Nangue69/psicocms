@@ -7,7 +7,7 @@
     $sugerencias = $iconos ?? [
         'fa-solid fa-heart' => 'Corazón',
         'fa-solid fa-brain' => 'Mente',
-        'fa-solid fa-hands-holding-heart' => 'Acompañar',
+        'fa-solid fa-hand-holding-heart' => 'Acompañar',
         'fa-solid fa-comments' => 'Hablar',
         'fa-solid fa-couch' => 'Consulta',
         'fa-solid fa-video' => 'Online',

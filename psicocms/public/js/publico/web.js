@@ -1,6 +1,6 @@
 /*
- * Web publica: menu del movil y marcado del enlace de la seccion que se esta viendo.
- * Nada mas: el resto es HTML y CSS.
+ * Web publica: menu del movil, marcado del enlace de la seccion que se esta viendo
+ * y el boton de copiar el enlace de un articulo. Nada mas: el resto es HTML y CSS.
  */
 document.addEventListener('DOMContentLoaded', () => {
     /* --- Menu del movil ------------------------------------------------------- */
@@ -39,26 +39,90 @@ document.addEventListener('DOMContentLoaded', () => {
 
     /* --- Enlace de la seccion visible (solo en la web de una sola pagina) ------- */
 
-    const enlaces = [...document.querySelectorAll('.navegacion__enlace[href^="#"]')];
+    const enlaces = [...document.querySelectorAll('.navegacion__enlace')]
+        .filter((enlace) => {
+            const destino = new URL(enlace.href, window.location.href);
 
-    if (!enlaces.length || !('IntersectionObserver' in window)) {
-        return;
+            return destino.hash && destino.pathname === window.location.pathname;
+        });
+
+    if (enlaces.length && 'IntersectionObserver' in window) {
+        const porAncla = new Map(enlaces.map((enlace) => [new URL(enlace.href).hash.slice(1), enlace]));
+        const secciones = [...porAncla.keys()]
+            .map((id) => document.getElementById(id))
+            .filter(Boolean);
+
+        const observador = new IntersectionObserver((entradas) => {
+            entradas.forEach((entrada) => {
+                const enlace = porAncla.get(entrada.target.id);
+
+                if (enlace) {
+                    enlace.classList.toggle('navegacion__enlace--activo', entrada.isIntersecting);
+                }
+            });
+        }, { rootMargin: '-45% 0px -50% 0px' });
+
+        secciones.forEach((seccion) => observador.observe(seccion));
     }
 
-    const porAncla = new Map(enlaces.map((enlace) => [enlace.getAttribute('href').slice(1), enlace]));
-    const secciones = [...porAncla.keys()]
-        .map((id) => document.getElementById(id))
-        .filter(Boolean);
+    /* --- Copiar el enlace del articulo ----------------------------------------- */
 
-    const observador = new IntersectionObserver((entradas) => {
-        entradas.forEach((entrada) => {
-            const enlace = porAncla.get(entrada.target.id);
+    const copiar = document.querySelector('[data-copiar-enlace]');
+    const avisoCopiado = document.querySelector('[data-copiado]');
 
-            if (enlace) {
-                enlace.classList.toggle('navegacion__enlace--activo', entrada.isIntersecting);
+    const avisar = (texto) => {
+        if (!avisoCopiado) {
+            return;
+        }
+
+        avisoCopiado.textContent = texto;
+        avisoCopiado.hidden = false;
+        setTimeout(() => {
+            avisoCopiado.hidden = true;
+        }, 3000);
+    };
+
+    /* El portapapeles moderno solo existe en sitios seguros; si no, se copia por seleccion */
+    const copiarAlPortapapeles = async (texto) => {
+        try {
+            await navigator.clipboard.writeText(texto);
+
+            return true;
+        } catch (error) {
+            const campo = document.createElement('textarea');
+
+            campo.value = texto;
+            campo.setAttribute('readonly', '');
+            campo.style.position = 'fixed';
+            campo.style.opacity = '0';
+            document.body.appendChild(campo);
+            campo.select();
+
+            let copiado = false;
+
+            try {
+                copiado = document.execCommand('copy');
+            } catch (fallo) {
+                copiado = false;
             }
-        });
-    }, { rootMargin: '-45% 0px -50% 0px' });
 
-    secciones.forEach((seccion) => observador.observe(seccion));
+            document.body.removeChild(campo);
+
+            return copiado;
+        }
+    };
+
+    if (copiar) {
+        copiar.addEventListener('click', async (evento) => {
+            evento.preventDefault();
+
+            if (!(await copiarAlPortapapeles(copiar.dataset.enlace))) {
+                avisar('No hemos podido copiarlo. Copia el enlace de la barra del navegador.');
+
+                return;
+            }
+
+            avisar('Enlace copiado');
+        });
+    }
 });

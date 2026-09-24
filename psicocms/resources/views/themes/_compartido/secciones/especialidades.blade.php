@@ -8,10 +8,21 @@
 
             <ul class="especialidades__lista">
                 @foreach ($especialidades as $especialidad)
-                    <li class="especialidad">
+                    {{-- Solo enlaza si le has escrito su pagina: si no, se queda como etiqueta --}}
+                    <li @class(['especialidad', 'especialidad--con-pagina' => $especialidad->tiene_pagina])>
                         <span class="especialidad__icono"><i class="{{ $especialidad->icono }}" aria-hidden="true"></i></span>
                         <div>
-                            <h3 class="especialidad__nombre">{{ $especialidad->nombre }}</h3>
+                            <h3 class="especialidad__nombre">
+                                @if ($especialidad->tiene_pagina)
+                                    <a href="{{ route('publico.especialidad', $especialidad->slug) }}">
+                                        {{ $especialidad->nombre }}
+                                        <i class="especialidad__flecha fa-solid fa-arrow-right" aria-hidden="true"></i>
+                                    </a>
+                                @else
+                                    {{ $especialidad->nombre }}
+                                @endif
+                            </h3>
+
                             @if ($especialidad->descripcion)
                                 <p class="especialidad__texto">{{ $especialidad->descripcion }}</p>
                             @endif

@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Auth\AccesoController;
 use App\Http\Controllers\Instalacion\InstaladorController;
+use App\Http\Controllers\Publico\BlogController;
 use App\Http\Controllers\Publico\PublicoController;
 use App\Http\Controllers\Publico\ReservaController;
 use App\Http\Controllers\Publico\SitemapController;
@@ -257,6 +258,10 @@ Route::middleware('instalado')->group(function () {
     // Una ruta por pagina: las que dependen de un interruptor del panel dan 404 si esta apagado.
     // En modo landing todas redirigen (301) a su ancla de la portada.
     foreach (App\Support\PaginasPublicas::conUri() as $clave => $pagina) {
+        if ($clave === 'blog') {
+            continue;
+        }
+
         $ruta = Route::get($pagina['uri'], [PublicoController::class, 'pagina'])
             ->defaults('pagina', $clave)
             ->name('publico.'.$clave);
@@ -268,6 +273,21 @@ Route::middleware('instalado')->group(function () {
 
     Route::get('servicios/{servicio:slug}', [PublicoController::class, 'servicio'])
         ->middleware('seccion:servicios')->name('publico.servicio');
+
+    Route::get('especialidades/{especialidad:slug}', [PublicoController::class, 'especialidad'])
+        ->middleware('seccion:especialidades')->name('publico.especialidad');
+
+    /*
+    | Blog publico (FASE 18). El listado, el filtro por categoria y cada articulo.
+    */
+    Route::middleware('seccion:blog')->group(function () {
+        Route::get('blog', [BlogController::class, 'index'])->name('publico.blog');
+
+        Route::get('blog/categoria/{categoria:slug}', [BlogController::class, 'categoria'])
+            ->name('publico.blog.categoria');
+
+        Route::get('blog/{articulo:slug}', [BlogController::class, 'articulo'])->name('publico.articulo');
+    });
 
     /*
     | Reservas publicas (FASE 17). Solo existen si la psicologa tiene las reservas encendidas.

@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Publico;
 
 use App\Http\Controllers\Controller;
 use App\Models\Articulo;
+use App\Models\Especialidad;
 use App\Models\Servicio;
 use App\Services\AjustesService;
 use App\Services\ContenidoWebService;
@@ -64,18 +65,18 @@ class SitemapController extends Controller
 
         $urls = [['url' => url('/'), 'fecha' => null, 'prioridad' => '1.0']];
 
-        if ($this->temas->modoActivo() === 'landing') {
-            return $urls;
-        }
-
         $activa = fn (string $seccion) => $this->contenido->seccionActiva($seccion);
 
-        foreach (PaginasPublicas::visibles($activa) as $clave => $pagina) {
-            if ($clave === 'inicio') {
-                continue;
-            }
+        // En «una sola pagina» las secciones no tienen URL propia (redirigen a su ancla),
+        // pero las paginas de detalle si existen y deben salir en el sitemap igualmente.
+        if ($this->temas->modoActivo() !== 'landing') {
+            foreach (PaginasPublicas::visibles($activa) as $clave => $pagina) {
+                if ($clave === 'inicio') {
+                    continue;
+                }
 
-            $urls[] = ['url' => url($pagina['uri']), 'fecha' => null, 'prioridad' => '0.8'];
+                $urls[] = ['url' => url($pagina['uri']), 'fecha' => null, 'prioridad' => '0.8'];
+            }
         }
 
         if ($activa('servicios')) {
@@ -83,6 +84,16 @@ class SitemapController extends Controller
                 $urls[] = [
                     'url' => url('servicios/'.$servicio->slug),
                     'fecha' => $servicio->updated_at?->toAtomString(),
+                    'prioridad' => '0.6',
+                ];
+            }
+        }
+
+        if ($activa('especialidades')) {
+            foreach (Especialidad::conPagina()->get(['slug', 'updated_at']) as $especialidad) {
+                $urls[] = [
+                    'url' => url('especialidades/'.$especialidad->slug),
+                    'fecha' => $especialidad->updated_at?->toAtomString(),
                     'prioridad' => '0.6',
                 ];
             }

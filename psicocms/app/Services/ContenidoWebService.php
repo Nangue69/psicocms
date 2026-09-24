@@ -159,6 +159,9 @@ class ContenidoWebService
             return url(PaginasPublicas::existe($seccion) ? PaginasPublicas::PAGINAS[$seccion]['uri'] : '/');
         }
 
-        return $seccion === 'inicio' ? '#inicio' : '#'.$seccion;
+        // En «una sola pagina» las secciones son anclas de la portada, pero el ancla tiene que ir
+        // con la direccion delante: desde la pagina de un servicio o una especialidad, un «#reservas»
+        // a secas buscaria esa seccion en esa misma pagina, donde no esta.
+        return $seccion === 'inicio' ? url('/') : url('/').'#'.$seccion;
     }
 }

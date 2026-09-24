@@ -759,3 +759,100 @@ Bien!! vamos con el commit
 ```
 
 **Resultado:** FASE 17 validada y guardada en git.
+
+---
+
+## Prompt 55 — 2026-09-24
+
+```
+Procede a hacer la FASE 18
+(+ bloque de contexto, jerarquía de conflicto, reglas de ejecución, reglas SDD, control de consistencia,
+alcance y salida esperada; mismo bloque que en las fases anteriores)
+```
+
+**Resultado:** FASE 18 implementada: blog público con listado paginado, filtro por categorías y página de
+artículo (relacionados, compartir, visitas y `BlogPosting`). Con ella vuelven a enlazar las tarjetas del
+blog y el sitemap pasa a listar los artículos. **Las 18 fases del proyecto quedan implementadas.**
+Pendiente de validación manual.
+
+---
+
+## Prompt 56 — 2026-09-24
+
+```
+hay dos cosas que no me cuadran: Uno, en el círculo donde deberia aparecer el simbolo de X aparece en
+blanco, aunque si pinchas te lleva a la página de X. Y por otro lado, si pinchas para copiar la pagina
+el boton para copiar el link, este no está muerto, no copia ni hace nada
+```
+
+**Resultado:** las dos eran fallos reales. El icono de X no existía en Font Awesome 6.1.2 (se actualiza a
+la 6.7.2 tras comprobar que no falta ninguno de los 134 iconos del proyecto) y el botón de copiar nunca se
+enganchaba, porque un `return` anterior cortaba el script en modo «varias páginas».
+
+---
+
+## Prompt 57 — 2026-09-24
+
+```
+Sé que este era mi idea inicial para este proyecto pero hay algunas cosas que viendolo ya casi terminado
+pienso que podriamos hacer algunas mejoras secillas para agregarle valor. Por ejemplo: En mis
+especialidades podriamos hacer dos cosas: ó, convertir cada especialidad en una especie de tarjeta en la
+que si pinchas te lleve a un enlace describiendo brevemente en qué consiste esta terapia y la hoja de ruta
+a seguir en mi tratamiento. Ó, otra opción seria hacer algo parecido a lo que tenemos abajo en Así vamos a
+comenzar [...] Que te parece mejor y que hariamos
+```
+
+**Resultado:** la segunda opción ya estaba construida (el campo descripción existía y la web lo pintaba;
+solo estaba vacío), así que se implementa la primera: **M1, página propia por especialidad**, con su editor
+en el panel, su URL, su SEO y el enlace solo cuando hay contenido. De paso se corrige que las páginas de
+detalle no existieran en modo «una sola página».
+
+---
+
+## Prompt 58 — 2026-09-24
+
+```
+he rellenado cada una de mis especialidades y ha quedado bien pero hay un problema, cuando pinchas en
+cualquiera de ellas te lleva a la pagina que la describe y ahi está el problema, cuado pinchas para pedir
+cita, ya sea en el encabezado o sea en el botón al final de la descripción, ninguna de las dos opciones te
+llevan al apartado de citas, por ahora esos botones están muertos
+```
+
+**Resultado:** en modo «una sola página» los enlaces de sección eran anclas sueltas (`#reservas`), que solo
+funcionan estando en la portada. Ahora el ancla lleva la dirección delante, así que funcionan desde
+cualquier página. Afectaba también a todo el menú superior en esas páginas.
+
+---
+
+## Prompt 59 — 2026-09-24
+
+```
+En la parte de pedir cita, al lado está el mapa de localización. Queda un espacio vacio tanto arriba como
+abajo. Podriamos por ejemplo, bajar un poco el mapa y meter en ese espacio una imágen de relleno
+```
+
+**Resultado:** el hueco venía de que la columna estaba centrada verticalmente contra un formulario mucho
+más alto. Se añade un hueco de imagen nuevo y administrable («Foto junto al formulario de citas»), la
+columna arranca arriba y la tarjeta acompaña al scroll en pantallas grandes.
+
+---
+
+## Prompt 60 — 2026-09-24
+
+```
+podrias hacer que esa foto abarque todo el ancho del recuadro del mapa. No me gusta ese espacio sobrante a
+la derecha de la foto
+```
+
+**Resultado:** el reset global `img { max-width: 100% }` recortaba la foto justo por la derecha. Resuelto
+con `max-width: none` en esa imagen.
+
+---
+
+## Prompt 61 — 2026-09-24
+
+```
+Mucho mejor. Ahora creo que ya podemos hacer el respectivo commit
+```
+
+**Resultado:** FASE 18 y mejora M1 validadas y guardadas en git.

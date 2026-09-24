@@ -3,7 +3,7 @@
 Estado de cada subtarea del `plan-implementacion.md`.
 Leyenda: `[ ]` pendiente · `[~]` en curso · `[x]` completada · `[!]` bloqueada
 
-**Fases completadas: 0 a 17. Siguiente: FASE 18, la última.**
+**Las 18 fases del proyecto están completadas y validadas.**
 
 ---
 
@@ -302,14 +302,27 @@ Leyenda: `[ ]` pendiente · `[~]` en curso · `[x]` completada · `[!]` bloquead
 - [x] Throttle (5/min) y honeypot antispam
 - [x] Validación manual del usuario
 
-## FASE 18 — Blog público y redes
+## FASE 18 — Blog público y redes ✅
 
-- [ ] Listado paginado de artículos
-- [ ] Filtrado por categoría
-- [ ] Detalle del artículo con relacionados y compartir
-- [ ] JSON-LD `BlogPosting` y contador de visitas
-- [ ] Respeto del toggle de blog
-- [ ] Iconos de redes en el footer
+- [x] Listado paginado de artículos (9 por página) con imagen, categoría, fecha, extracto y tiempo de lectura
+- [x] Filtrado por categoría (solo se ofrecen las que tienen algo publicado)
+- [x] Detalle del artículo con relacionados, compartir y copiar enlace
+- [x] JSON-LD `BlogPosting` y contador de visitas (una por persona y sesión)
+- [x] Respeto del toggle de blog: 404, fuera del menú y fuera del sitemap
+- [x] Iconos de redes en el footer, con `rel="noopener noreferrer"` y `aria-label`
+- [x] Validación manual del usuario
+
+## Mejoras posteriores a las 18 fases
+
+### M1 — Página propia por especialidad ✅
+
+- [x] `slug`, `contenido` y SEO propios en `especialidades` (migración)
+- [x] Editor de la página en el panel, con su dirección a la vista y enlace para verla
+- [x] `/especialidades/{slug}` con su `h1`, su SEO y el botón de pedir cita
+- [x] La tarjeta solo enlaza cuando hay contenido escrito
+- [x] Las páginas de detalle (servicios y especialidades) existen también en modo «una sola página»
+- [x] Las especialidades con página entran en el `sitemap.xml`
+- [x] Validación manual del usuario
 
 ---
 

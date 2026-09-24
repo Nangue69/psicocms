@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Publico;
 
 use App\Http\Controllers\Controller;
+use App\Models\Especialidad;
 use App\Models\Servicio;
 use App\Services\ContenidoWebService;
 use App\Services\TemaService;
@@ -45,10 +46,8 @@ class PublicoController extends Controller
     {
         abort_unless($servicio->activo, 404);
 
-        if ($this->modo() === 'landing') {
-            return $this->pintarLanding();
-        }
-
+        // Las paginas de detalle existen tambien en modo «una sola pagina»: la portada sigue
+        // siendo una sola pagina larga, pero cada servicio o especialidad merece su sitio propio.
         return view('themes._compartido.paginas.servicio', [
             'servicio' => $servicio,
             'otros' => Servicio::activos()->where('id', '!=', $servicio->id)->limit(3)->get(),
@@ -57,6 +56,22 @@ class PublicoController extends Controller
                 'titulo' => $servicio->titulo,
                 'descripcion' => $servicio->descripcion_corta,
                 'h1' => $servicio->titulo,
+            ],
+        ]);
+    }
+
+    public function especialidad(Especialidad $especialidad): View
+    {
+        abort_unless($especialidad->tiene_pagina, 404);
+
+        return view('themes._compartido.paginas.especialidad', [
+            'especialidad' => $especialidad,
+            'otras' => Especialidad::conPagina()->where('id', '!=', $especialidad->id)->limit(6)->get(),
+            'pagina' => 'especialidades',
+            'datosPagina' => PaginasPublicas::datos('especialidades'),
+            'seo' => [
+                'titulo' => $especialidad->meta_titulo ?: $especialidad->nombre,
+                'descripcion' => $especialidad->meta_descripcion ?: $especialidad->descripcion,
             ],
         ]);
     }

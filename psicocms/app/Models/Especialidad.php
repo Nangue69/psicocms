@@ -9,7 +9,10 @@ class Especialidad extends Model
 {
     protected $table = 'especialidades';
 
-    protected $fillable = ['nombre', 'icono', 'descripcion', 'orden', 'activa'];
+    protected $fillable = [
+        'nombre', 'slug', 'icono', 'descripcion', 'contenido',
+        'meta_titulo', 'meta_descripcion', 'orden', 'activa',
+    ];
 
     protected function casts(): array
     {
@@ -19,5 +22,19 @@ class Especialidad extends Model
     public function scopeActivas(Builder $consulta): Builder
     {
         return $consulta->where('activa', true)->orderBy('orden');
+    }
+
+    /**
+     * Solo tiene pagina propia cuando hay algo que contar: mientras no lo haya,
+     * la tarjeta de la web no enlaza a ninguna parte.
+     */
+    public function getTienePaginaAttribute(): bool
+    {
+        return $this->activa && $this->slug && trim(strip_tags((string) $this->contenido)) !== '';
+    }
+
+    public function scopeConPagina(Builder $consulta): Builder
+    {
+        return $consulta->activas()->whereNotNull('slug')->whereNotNull('contenido');
     }
 }

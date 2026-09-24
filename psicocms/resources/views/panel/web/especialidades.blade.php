@@ -15,7 +15,8 @@
     <x-panel.cabecera-pagina titulo="Especialidades"
         subtitulo="Los temas en los que trabajas: ansiedad, duelo, autoestima… Se muestran como una lista de etiquetas." />
 
-    <div class="web__columnas">
+    {{-- Al editar, el formulario se lleva el ancho: es donde esta el editor de la pagina --}}
+    <div @class(['web__columnas', 'web__columnas--editando' => $editando])>
         <x-panel.tarjeta titulo="Tus especialidades" icono="fa-solid fa-star" sin-relleno
             subtitulo="Arrastra desde el asa o usa las flechas para ordenarlas.">
             @if ($especialidades->isEmpty())
@@ -70,7 +71,7 @@
         </x-panel.tarjeta>
 
         <x-panel.tarjeta :titulo="$editando ? 'Editar especialidad' : 'Nueva especialidad'"
-            :icono="$editando ? 'fa-solid fa-pen' : 'fa-solid fa-plus'" class="web__lateral-pegajoso">
+            :icono="$editando ? 'fa-solid fa-pen' : 'fa-solid fa-plus'" :class="$editando ? '' : 'web__lateral-pegajoso'">
             <form method="POST" novalidate class="formulario__pila"
                   action="{{ $editando ? route('panel.web.especialidades.actualizar', $editando) : route('panel.web.especialidades.guardar') }}">
                 @csrf
@@ -89,6 +90,12 @@
 
                 <x-panel.toggle name="activa" etiqueta="Mostrar en mi web" :marcado="(bool) ($editando?->activa ?? true)" />
 
+                @unless ($editando)
+                    <x-panel.aviso tipo="info">
+                        Cuando la crees podrás escribirle una página propia contando en qué consiste y cómo la trabajas.
+                    </x-panel.aviso>
+                @endunless
+
                 <div class="formulario__acciones">
                     @if ($editando)
                         <x-panel.boton variante="fantasma" :href="route('panel.web.especialidades')">Cancelar</x-panel.boton>
@@ -97,6 +104,38 @@
                         {{ $editando ? 'Guardar cambios' : 'Crear especialidad' }}
                     </x-panel.boton>
                 </div>
+
+                @if ($editando)
+                    {{-- El editor va aqui dentro para que se guarde con el resto del formulario,
+                         pero se pinta abajo del todo, a lo ancho, donde se escribe a gusto --}}
+                    <x-panel.tarjeta titulo="Su página propia" icono="fa-regular fa-file-lines" class="especialidad-pagina"
+                        subtitulo="Cuenta en qué consiste y cómo la trabajas. Si lo dejas en blanco, la especialidad se sigue viendo en la lista, pero sin enlace.">
+                        <x-slot:acciones>
+                            @if ($editando->tiene_pagina)
+                                <x-panel.boton variante="fantasma" target="_blank" rel="noopener"
+                                    icono="fa-solid fa-arrow-up-right-from-square"
+                                    :href="route('publico.especialidad', $editando->slug)">Ver la página</x-panel.boton>
+                            @endif
+                        </x-slot:acciones>
+
+                        <x-panel.editor name="contenido" :value="$editando->contenido" />
+
+                        <div class="especialidad-pagina__seo">
+                            <x-panel.campo name="meta_titulo" etiqueta="Título para Google (opcional)"
+                                :valor="$editando->meta_titulo" maxlength="70"
+                                :placeholder="$editando->nombre" />
+
+                            <x-panel.campo name="meta_descripcion" etiqueta="Descripción para Google (opcional)"
+                                type="textarea" rows="2" :valor="$editando->meta_descripcion" maxlength="160"
+                                :placeholder="$editando->descripcion" />
+                        </div>
+
+                        <p class="especialidad-pagina__direccion">
+                            <i class="fa-solid fa-link" aria-hidden="true"></i>
+                            Su dirección será <strong>/especialidades/{{ $editando->slug }}</strong>
+                        </p>
+                    </x-panel.tarjeta>
+                @endif
             </form>
         </x-panel.tarjeta>
     </div>
