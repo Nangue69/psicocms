@@ -1,0 +1,537 @@
+/* ==========================================================================
+   Reserva de cita en tres pasos, su calendario y sus ventanas (FASE 17)
+   Se carga solo en las paginas donde se pinta la seccion de reservas.
+   ========================================================================== */
+
+.reserva {
+    margin-top: 2.4rem;
+}
+
+.reserva__pasos {
+    display: flex;
+    flex-direction: column;
+    gap: 2.4rem;
+    padding: 0;
+    list-style: none;
+}
+
+.paso {
+    padding: 2.4rem;
+    border: 0.1rem solid var(--tema-borde);
+    border-radius: var(--tema-radio);
+    background: var(--tema-superficie);
+    transition: opacity 0.25s ease;
+}
+
+.paso--bloqueado {
+    opacity: 0.45;
+    pointer-events: none;
+}
+
+.paso__titulo {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    margin-bottom: 2rem;
+    font-family: var(--tema-fuente-titulos);
+    font-size: 2rem;
+    color: var(--tema-titulo);
+}
+
+.paso__numero {
+    display: grid;
+    place-items: center;
+    width: 3.2rem;
+    height: 3.2rem;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--tema-primario);
+    color: var(--tema-sobre-primario);
+    font-family: var(--tema-fuente);
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+/* --- Paso 1: modalidad --------------------------------------------------------------- */
+
+.modalidades {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr));
+    gap: 1.6rem;
+}
+
+.modalidad {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 2rem;
+    border: 0.2rem solid var(--tema-borde);
+    border-radius: var(--tema-radio);
+    cursor: pointer;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.modalidad:hover {
+    border-color: var(--tema-primario-claro);
+    transform: translateY(-0.2rem);
+}
+
+.modalidad:has(input:checked) {
+    border-color: var(--tema-primario);
+    background: var(--tema-primario-suave);
+}
+
+.modalidad:has(input:focus-visible) {
+    outline: 0.2rem solid var(--tema-primario);
+    outline-offset: 0.3rem;
+}
+
+.modalidad__icono {
+    display: grid;
+    place-items: center;
+    width: 4.8rem;
+    height: 4.8rem;
+    margin-bottom: 0.8rem;
+    border-radius: var(--tema-radio-icono);
+    background: var(--tema-primario);
+    color: var(--tema-sobre-primario);
+    font-size: 1.8rem;
+}
+
+.modalidad__nombre {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: var(--tema-titulo);
+}
+
+.modalidad__texto {
+    color: var(--tema-texto-suave);
+    font-size: 1.5rem;
+}
+
+.modalidad__duracion {
+    margin-top: 0.8rem;
+    color: var(--tema-primario);
+    font-size: 1.4rem;
+    font-weight: 600;
+}
+
+/* --- Paso 2: calendario y huecos ----------------------------------------------------- */
+
+.calendario {
+    max-width: 42rem;
+}
+
+.calendario__barra {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.2rem;
+    margin-bottom: 1.6rem;
+}
+
+.calendario__mes {
+    font-size: 1.7rem;
+    font-weight: 600;
+    color: var(--tema-titulo);
+}
+
+.calendario__mover {
+    display: grid;
+    place-items: center;
+    width: 3.6rem;
+    height: 3.6rem;
+    border: 0.1rem solid var(--tema-borde);
+    border-radius: 50%;
+    background: var(--tema-superficie);
+    color: var(--tema-texto);
+    cursor: pointer;
+    transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.calendario__mover:hover:not(:disabled) {
+    border-color: var(--tema-primario);
+    color: var(--tema-primario);
+}
+
+.calendario__mover:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
+.calendario__semana,
+.calendario__dias {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 0.6rem;
+}
+
+.calendario__semana {
+    margin-bottom: 0.8rem;
+    color: var(--tema-texto-suave);
+    font-size: 1.3rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+.calendario__dias--cargando {
+    opacity: 0.5;
+}
+
+.dia {
+    aspect-ratio: 1;
+    border: 0.1rem solid transparent;
+    border-radius: var(--tema-radio-pequeno);
+    background: var(--tema-superficie-alterna);
+    color: var(--tema-texto);
+    font-family: inherit;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.dia:hover:not(:disabled) {
+    background: var(--tema-primario-suave);
+    color: var(--tema-primario);
+}
+
+.dia--hoy {
+    border-color: var(--tema-primario-claro);
+    font-weight: 700;
+}
+
+.dia--bloqueado {
+    background: transparent;
+    color: var(--tema-texto-suave);
+    opacity: 0.4;
+    cursor: not-allowed;
+    text-decoration: line-through;
+}
+
+.dia--elegido,
+.dia--elegido:hover {
+    background: var(--tema-primario);
+    color: var(--tema-sobre-primario);
+    font-weight: 600;
+}
+
+.horas {
+    margin-top: 2.4rem;
+    padding-top: 2.4rem;
+    border-top: 0.1rem solid var(--tema-borde);
+}
+
+.horas__titulo {
+    margin-bottom: 1.2rem;
+    color: var(--tema-texto-suave);
+    font-size: 1.5rem;
+}
+
+.horas__lista {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+}
+
+.hora {
+    padding: 1rem 1.6rem;
+    border: 0.1rem solid var(--tema-borde);
+    border-radius: var(--tema-radio-boton);
+    background: var(--tema-superficie);
+    color: var(--tema-texto);
+    font-family: inherit;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.hora:hover:not(:disabled) {
+    border-color: var(--tema-primario);
+    color: var(--tema-primario);
+}
+
+.hora--ocupada {
+    opacity: 0.35;
+    cursor: not-allowed;
+    text-decoration: line-through;
+}
+
+.hora--elegida,
+.hora--elegida:hover {
+    border-color: var(--tema-primario);
+    background: var(--tema-primario);
+    color: var(--tema-sobre-primario);
+    font-weight: 600;
+}
+
+/* --- Paso 3: datos ------------------------------------------------------------------- */
+
+.reserva__campos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.6rem;
+}
+
+.campo-web {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.campo-web--ancho {
+    grid-column: 1 / -1;
+}
+
+.campo-web > label {
+    color: var(--tema-titulo);
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.campo-web input[type="text"],
+.campo-web input[type="tel"],
+.campo-web textarea {
+    width: 100%;
+    padding: 1.2rem 1.4rem;
+    border: 0.1rem solid var(--tema-borde-fuerte);
+    border-radius: var(--tema-radio-pequeno);
+    background: var(--tema-superficie);
+    color: var(--tema-texto);
+    font-family: inherit;
+    font-size: 1.6rem;
+}
+
+.campo-web input:focus-visible,
+.campo-web textarea:focus-visible {
+    outline: 0.2rem solid var(--tema-primario);
+    outline-offset: 0.1rem;
+}
+
+.campo-web__control--error {
+    border-color: var(--tema-primario);
+    box-shadow: 0 0 0 0.2rem var(--tema-primario-suave);
+}
+
+.campo-web__ayuda {
+    color: var(--tema-texto-suave);
+    font-size: 1.35rem;
+}
+
+.campo-web__error {
+    display: block;
+    color: var(--tema-primario-oscuro);
+    font-size: 1.35rem;
+    font-weight: 600;
+}
+
+.privacidad {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    color: var(--tema-texto-suave);
+    font-size: 1.45rem;
+    font-weight: 400;
+    cursor: pointer;
+}
+
+.privacidad input {
+    width: 1.8rem;
+    height: 1.8rem;
+    margin-top: 0.3rem;
+    flex-shrink: 0;
+    accent-color: var(--tema-primario);
+}
+
+.enlace-boton {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--tema-primario);
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+/* El señuelo antispam no se ve, pero lo rellenan los formularios automaticos */
+.senuelo {
+    position: absolute;
+    left: -9999px;
+    width: 0.1rem;
+    height: 0.1rem;
+    overflow: hidden;
+}
+
+.reserva__resumen {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-top: 2rem;
+    padding: 1.4rem 1.6rem;
+    border-radius: var(--tema-radio-pequeno);
+    background: var(--tema-primario-suave);
+    color: var(--tema-primario);
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.reserva__aviso {
+    margin-top: 1.6rem;
+    padding: 1.4rem 1.6rem;
+    border-left: 0.3rem solid var(--tema-primario);
+    border-radius: 0 var(--tema-radio-pequeno) var(--tema-radio-pequeno) 0;
+    background: var(--tema-superficie-alterna);
+    font-size: 1.5rem;
+}
+
+.reserva [data-enviar] {
+    margin-top: 2rem;
+}
+
+.reserva [data-enviar]:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+/* --- Mapa de la consulta ------------------------------------------------------------- */
+
+.reservas__mapa {
+    margin: 2rem 0;
+    overflow: hidden;
+    border-radius: var(--tema-radio);
+}
+
+.reservas__mapa iframe {
+    display: block;
+    width: 100%;
+    height: 24rem;
+    border: 0;
+}
+
+/* --- Ventanas ------------------------------------------------------------------------ */
+
+.ventana {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: grid;
+    place-items: center;
+    padding: 2rem;
+}
+
+.ventana[hidden] {
+    display: none;
+}
+
+.ventana__fondo {
+    position: absolute;
+    inset: 0;
+    background: var(--tema-velo);
+}
+
+.ventana__caja {
+    position: relative;
+    width: min(52rem, 100%);
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 3.2rem;
+    border-radius: var(--tema-radio);
+    background: var(--tema-superficie);
+    box-shadow: var(--tema-sombra);
+    text-align: center;
+}
+
+.ventana__caja--texto {
+    text-align: left;
+}
+
+.ventana__cerrar {
+    position: absolute;
+    top: 1.2rem;
+    right: 1.2rem;
+    display: grid;
+    place-items: center;
+    width: 3.6rem;
+    height: 3.6rem;
+    border: 0;
+    border-radius: 50%;
+    background: var(--tema-superficie-alterna);
+    color: var(--tema-texto);
+    cursor: pointer;
+}
+
+.ventana__marca {
+    display: grid;
+    place-items: center;
+    width: 6.4rem;
+    height: 6.4rem;
+    margin: 0 auto 2rem;
+    border-radius: 50%;
+    background: var(--tema-primario);
+    color: var(--tema-sobre-primario);
+    font-size: 2.4rem;
+}
+
+.ventana__titulo {
+    margin-bottom: 1.2rem;
+    font-family: var(--tema-fuente-titulos);
+    font-size: 2.6rem;
+    color: var(--tema-titulo);
+}
+
+.ventana__texto,
+.ventana__cuerpo {
+    color: var(--tema-texto-suave);
+    font-size: 1.6rem;
+    line-height: 1.6;
+}
+
+.ventana__resumen {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin: 2.4rem 0;
+    padding: 1.8rem;
+    border-radius: var(--tema-radio-pequeno);
+    background: var(--tema-superficie-alterna);
+    list-style: none;
+    text-align: left;
+    font-size: 1.55rem;
+}
+
+.ventana__resumen i {
+    width: 2rem;
+    margin-right: 0.6rem;
+    color: var(--tema-primario);
+    text-align: center;
+}
+
+.ventana__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.2rem;
+}
+
+.ventana__hecho {
+    margin-top: 1.6rem;
+}
+
+/* --- Responsive ---------------------------------------------------------------------- */
+
+@media (max-width: 767.98px) {
+    .paso {
+        padding: 1.8rem;
+    }
+
+    .reserva__campos {
+        grid-template-columns: 1fr;
+    }
+
+    .ventana__caja {
+        padding: 2.4rem 1.8rem;
+    }
+
+    .ventana__acciones .boton {
+        width: 100%;
+    }
+}

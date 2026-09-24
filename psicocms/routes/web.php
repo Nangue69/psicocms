@@ -3,6 +3,7 @@
 use App\Http\Controllers\Auth\AccesoController;
 use App\Http\Controllers\Instalacion\InstaladorController;
 use App\Http\Controllers\Publico\PublicoController;
+use App\Http\Controllers\Publico\ReservaController;
 use App\Http\Controllers\Publico\SitemapController;
 use App\Http\Controllers\VistaPreviaController;
 use App\Http\Controllers\Panel\Api\DisponibilidadApiController;
@@ -267,4 +268,21 @@ Route::middleware('instalado')->group(function () {
 
     Route::get('servicios/{servicio:slug}', [PublicoController::class, 'servicio'])
         ->middleware('seccion:servicios')->name('publico.servicio');
+
+    /*
+    | Reservas publicas (FASE 17). Solo existen si la psicologa tiene las reservas encendidas.
+    */
+    Route::middleware('seccion:reservas')->group(function () {
+        Route::get('api/disponibilidad/mes', [ReservaController::class, 'mes'])
+            ->middleware('throttle:60,1')->name('publico.api.mes');
+
+        Route::get('api/disponibilidad/dia', [ReservaController::class, 'dia'])
+            ->middleware('throttle:60,1')->name('publico.api.dia');
+
+        Route::post('pedir-cita', [ReservaController::class, 'reservar'])
+            ->middleware('throttle:5,1')->name('publico.reservar');
+
+        Route::get('cita/{cita}/calendario.ics', [ReservaController::class, 'ics'])
+            ->middleware('signed')->whereNumber('cita')->name('publico.cita.ics');
+    });
 });

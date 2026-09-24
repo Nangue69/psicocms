@@ -3,7 +3,7 @@
 Estado de cada subtarea del `plan-implementacion.md`.
 Leyenda: `[ ]` pendiente · `[~]` en curso · `[x]` completada · `[!]` bloqueada
 
-**Fases completadas: 0 a 16. Siguiente: FASE 17.**
+**Fases completadas: 0 a 17. Siguiente: FASE 18, la última.**
 
 ---
 
@@ -287,19 +287,20 @@ Leyenda: `[ ]` pendiente · `[~]` en curso · `[x]` completada · `[!]` bloquead
 - [x] Optimización de carga (preload de fuente y CSS, WebP de las imágenes de ejemplo, lazy salvo el hero)
 - [x] Validación manual del usuario
 
-## FASE 17 — Reservas públicas
+## FASE 17 — Reservas públicas ✅
 
-- [ ] Paso 1 — selector de modalidad
-- [ ] Paso 2 — calendario propio en JS nativo
-- [ ] Endpoints públicos de disponibilidad (mes y día)
-- [ ] Paso 3 — datos del paciente con validación
-- [ ] Transacción con bloqueo contra dobles reservas
-- [ ] `firstOrCreate` de paciente por teléfono normalizado
-- [ ] Modal de confirmación
-- [ ] Botón Google Calendar y descarga `.ics`
-- [ ] Email `NuevaCitaReservada` tolerante a fallos
-- [ ] Bloque "¿Dónde estamos?" con mapa
-- [ ] Throttle y honeypot antispam
+- [x] Paso 1 — selector de modalidad (solo las que tienen horario configurado)
+- [x] Paso 2 — calendario propio en JS nativo, sin librerías
+- [x] Endpoints públicos de disponibilidad (mes y día)
+- [x] Paso 3 — datos del paciente con validación en cliente y servidor
+- [x] Transacción con bloqueo contra dobles reservas (la de `CitaService`, la misma del panel)
+- [x] `firstOrCreate` de paciente por teléfono normalizado
+- [x] Modal de confirmación (y otro con el detalle del tratamiento de datos)
+- [x] Botón Google Calendar y descarga `.ics` por enlace firmado
+- [x] Email `NuevaCitaReservada` tolerante a fallos
+- [x] Bloque «¿Dónde estamos?» con mapa incrustado
+- [x] Throttle (5/min) y honeypot antispam
+- [x] Validación manual del usuario
 
 ## FASE 18 — Blog público y redes
 

@@ -54,6 +54,10 @@
 <link rel="stylesheet" href="{{ asset_v('vendor/fontawesome/css/all.min.css') }}">
 <link rel="stylesheet" href="{{ asset_v('css/publico/base.css') }}">
 <link rel="stylesheet" href="{{ asset_v('css/publico/secciones.css') }}">
+@if (in_array('reservas', $secciones ?? [], true))
+    <link rel="stylesheet" href="{{ asset_v('css/publico/reservas.css') }}">
+@endif
+
 <link rel="stylesheet" href="{{ $temas->urlCss($tema) }}">
 
 @unless ($esVistaPrevia ?? false)

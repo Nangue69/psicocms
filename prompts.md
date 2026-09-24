@@ -734,3 +734,28 @@ ok. vamos por por commit
 ```
 
 **Resultado:** FASE 16 validada y guardada en git.
+
+---
+
+## Prompt 53 — 2026-09-24
+
+```
+Procede a hacer la FASE 17
+(+ bloque de contexto, jerarquía de conflicto, reglas de ejecución, reglas SDD, control de consistencia,
+alcance y salida esperada; mismo bloque que en las fases anteriores)
+```
+
+**Resultado:** FASE 17 implementada: reserva pública en tres pasos con calendario propio, bloqueo contra
+dobles reservas reutilizando `CitaService`, alta automática del paciente por teléfono, ventana de
+confirmación con Google Calendar y `.ics` firmado, aviso por correo tolerante a fallos, mapa, throttle y
+honeypot. Pendiente de validación manual.
+
+---
+
+## Prompt 54 — 2026-09-24
+
+```
+Bien!! vamos con el commit
+```
+
+**Resultado:** FASE 17 validada y guardada en git.

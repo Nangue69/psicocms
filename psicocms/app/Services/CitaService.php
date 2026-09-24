@@ -17,9 +17,9 @@ class CitaService
      * Crea o actualiza una cita. Si cambia el hueco, lo revalida dentro de una transaccion con las
      * citas de ese dia bloqueadas, para que dos altas simultaneas no puedan ocupar el mismo hueco.
      */
-    public function guardar(array $datos, ?Cita $cita = null): Cita
+    public function guardar(array $datos, ?Cita $cita = null, string $origen = 'manual'): Cita
     {
-        return DB::transaction(function () use ($datos, $cita) {
+        return DB::transaction(function () use ($datos, $cita, $origen) {
             $cambiaHueco = $this->cambiaHueco($datos, $cita);
 
             if ($cambiaHueco) {
@@ -27,7 +27,7 @@ class CitaService
             }
 
             $paciente = $this->resolverPaciente($datos);
-            $cita ??= new Cita(['origen' => 'manual']);
+            $cita ??= new Cita(['origen' => $origen]);
 
             $cita->fill([
                 'paciente_id' => $paciente->id,

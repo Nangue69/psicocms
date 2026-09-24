@@ -618,7 +618,20 @@ public/themes/{tema}/preview.jpg
 
 ---
 
-## FASE 17 — Reservas públicas
+## FASE 17 — Reservas públicas — ✅ COMPLETADA
+
+> **Desviaciones aplicadas:** 1) la reserva **reutiliza `CitaService::guardar()`**, que ya hacía la
+> transacción con `lockForUpdate` y el alta del paciente por teléfono normalizado; solo se le añade el
+> parámetro `$origen`. Duplicar esa lógica en el lado público era justo el error que el plan quería evitar.
+> 2) **El motivo del rechazo nunca se copia tal cual**: el mensaje del panel nombra a la otra persona
+> («se solapa con la cita de …»), así que en la web se responde con un texto genérico y el detalle se queda
+> en el log. 3) Lo mismo con los días bloqueados: los textos de `DisponibilidadService` están escritos para
+> la psicóloga («añádelo en Disponibilidad») y aquí se traducen a lenguaje de paciente. 4) El enlace al
+> `.ics` es una **URL firmada de dos horas**, para que nadie pueda descargar la cita de otra persona
+> cambiando el número. 5) El enlace de la política de privacidad abre una **ventana con el resumen del
+> tratamiento de datos** (responsable, finalidad, qué se guarda y derechos) en vez de una página aparte:
+> no existe esa página y el consentimiento completo se firma al empezar terapia. 6) Si la psicóloga no tiene
+> ningún horario configurado, el formulario se sustituye por los botones de teléfono y WhatsApp.
 
 `/pedir-cita` en dos columnas (apiladas en móvil): a la izquierda el flujo de reserva, a la derecha, con menos peso visual, "¿Dónde estamos?" con dirección, mapa de Google embebido (iframe con `loading="lazy"`), teléfono y datos de contacto.
 

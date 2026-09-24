@@ -27,5 +27,9 @@
     @include('themes._compartido.parciales.boton-flotante')
 
     <script src="{{ asset_v('js/publico/web.js') }}" defer></script>
+
+    @if (in_array('reservas', $secciones ?? [], true))
+        <script src="{{ asset_v('js/publico/reservas.js') }}" defer></script>
+    @endif
 </body>
 </html>

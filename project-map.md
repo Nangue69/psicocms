@@ -5,8 +5,8 @@ actualiza tras cada cambio relevante. Si hay discrepancia entre el código y est
 código y el mapa se corrige.
 
 **Última actualización:** 2026-09-23
-**Fases completadas:** FASE 0 (andamiaje) · FASE 1 (asistente de instalación) · FASE 2 (autenticación) · FASE 3 (layout y menú) · FASE 4 (inicio, disponibilidad y citas) · FASE 5 (calendario) · FASE 6 (blog y editor WYSIWYG) · FASE 7 (pacientes) · FASE 8 (historias clínicas) · FASE 9 (documentos de protección de datos) · FASE 10 (preguntas frecuentes) · FASE 11 (información pública) · FASE 12 (sistema de temas) · FASE 13 (gestión de imágenes) · FASE 14 (tema del panel y secciones activables) · FASE 15 (configuración avanzada y utilidades) · FASE 16 (web pública)
-**Siguiente fase:** FASE 17 (reservas públicas)
+**Fases completadas:** FASE 0 (andamiaje) · FASE 1 (asistente de instalación) · FASE 2 (autenticación) · FASE 3 (layout y menú) · FASE 4 (inicio, disponibilidad y citas) · FASE 5 (calendario) · FASE 6 (blog y editor WYSIWYG) · FASE 7 (pacientes) · FASE 8 (historias clínicas) · FASE 9 (documentos de protección de datos) · FASE 10 (preguntas frecuentes) · FASE 11 (información pública) · FASE 12 (sistema de temas) · FASE 13 (gestión de imágenes) · FASE 14 (tema del panel y secciones activables) · FASE 15 (configuración avanzada y utilidades) · FASE 16 (web pública) · FASE 17 (reservas públicas)
+**Siguiente fase:** FASE 18 (blog público y redes)
 
 ---
 
@@ -34,7 +34,8 @@ código y el mapa se corrige.
 | Imágenes (FASE 13) | ✅ Los huecos de imagen de la web se administran desde el panel: subir la propia, volver a la de ejemplo y editar su texto alternativo |
 | Configuración avanzada (FASE 15) | ✅ Frases públicas, redes sociales, email y notificaciones, Mi perfil, buscador general y Ayuda. **El panel queda completo: ninguna sección del menú está ya «en construcción»** |
 | Apariencia y secciones (FASE 14) | ✅ Panel en claro u oscuro con 8 colores principales, guardado en la cuenta; 10 interruptores que encienden y apagan partes de la web |
-| Web pública (FASE 16) | ✅ La web está publicada en sus URLs reales, en los dos modos, con SEO completo, `sitemap.xml` y `robots.txt`. Falta el formulario de reservas (F17) y el blog paginado (F18) |
+| Web pública (FASE 16) | ✅ Publicada en sus URLs reales, en los dos modos, con SEO completo, `sitemap.xml` y `robots.txt` |
+| Reservas públicas (FASE 17) | ✅ Flujo de tres pasos en `/pedir-cita` con calendario propio, bloqueo contra dobles reservas, alta automática del paciente, confirmación con Google Calendar y `.ics`, y aviso por correo |
 | Temas (FASE 12) | ✅ Motor de temas, plantillas compartidas de las 12 secciones, 5 temas con su CSS, pantalla de elección y vista previa con datos reales |
 
 ---
@@ -78,7 +79,9 @@ Spec-D-D/
     │   │                          SeccionesController, FraseController, RedController, EmailController,
     │   │                          PerfilController, BuscadorController, AyudaController}
     │   ├── Http/Controllers/VistaPreviaController.php
-    │   ├── Http/Controllers/Publico/{PublicoController, SitemapController}.php
+    │   ├── Http/Controllers/Publico/{PublicoController, SitemapController, ReservaController}.php
+    │   ├── Http/Requests/Publico/ReservarCitaRequest.php
+    │   ├── Mail/{CorreoDePrueba, NuevaCitaReservada}.php
     │   ├── View/Composers/PublicoComposer.php
     │   ├── Http/Controllers/Panel/Api/{DisponibilidadApiController, SubirImagenController}.php
     │   ├── Http/Middleware/{VerificarInstalacion, BloquearSiInstalado, RedirigirSiAutenticada,
@@ -128,13 +131,14 @@ Spec-D-D/
     │   ├── panel/config/{secciones, email}.blade.php
     │   ├── panel/web/{frases, redes}.blade.php
     │   ├── panel/{perfil, buscador, ayuda}/index.blade.php
-    │   ├── correos/{_base, prueba}.blade.php
+    │   ├── correos/{_base, prueba, nueva-cita}.blade.php
     │   ├── panel/parciales/modal-apariencia.blade.php
     │   └── themes/
     │       ├── _compartido/layouts/{landing, multipagina}.blade.php
     │       ├── _compartido/parciales/{seo, datos-estructurados, cabecera, menu-movil, pie,
     │       │                              boton-flotante, portada-pagina, aviso-vista-previa}.blade.php
     │       ├── _compartido/paginas/servicio.blade.php
+    │       ├── _compartido/parciales/modal-reserva.blade.php
     │       ├── _compartido/secciones/   12 secciones (hero, sobre-mi, servicios, especialidades, pasos,
     │       │                            estadisticas, planes, blog, faq, reservas, contacto, cta)
     │       └── {serenidad,calma,aurora,natura,lumen}/theme.json
@@ -144,14 +148,14 @@ Spec-D-D/
     │   │              disponibilidad, citas, calendario, blog, editor, pacientes,
     │   │              historias, documentos, faqs, web, temas, imagenes, apariencia, secciones,
     │   │              frases, redes, email, perfil, buscador, ayuda}.css
-    │   ├── css/publico/{base, secciones}.css
+    │   ├── css/publico/{base, secciones, reservas}.css
     │   ├── js/instalacion/{paso1,paso2,paso3,paso4,paso5}.js
     │   ├── js/acceso.js
     │   ├── js/panel/{preferencias-iniciales, sesion-navegador, sidebar, modales, toasts, confirmar, interfaz, subida-imagen,
     │   │             disponibilidad, citas-formulario, citas-listado, calendario, editor, blog-articulo, blog-categorias,
     │   │             historias, documentos, faqs, ordenable, formulario-ajax, web, temas, apariencia,
     │   │             frases, ayuda}.js
-    │   ├── js/publico/web.js
+    │   ├── js/publico/{web, reservas}.js
     │   ├── fonts/           7 WOFF2 (lexend 300-700, castoro regular+italic)
     │   ├── img/             34 imágenes de stock optimizadas
     │   ├── themes/<tema>/{css/theme.css, preview.jpg}
@@ -298,6 +302,10 @@ Coinciden con `plan-implementacion.md` §2. Detalles relevantes implementados:
 | GET | `/` | `publico.inicio` | `instalado` (portada: landing completa o inicio de multipágina) |
 | GET | `/sobre-mi` · `/servicios` · `/especialidades` · `/planes` · `/blog` · `/preguntas-frecuentes` · `/pedir-cita` · `/contacto` | `publico.{pagina}` | `instalado` + `seccion:` donde aplica. **En modo landing redirigen 301 a `/#ancla`** |
 | GET | `/servicios/{slug}` | `publico.servicio` | `instalado`, `seccion:servicios` |
+| GET | `/api/disponibilidad/mes` | `publico.api.mes` | `instalado`, `seccion:reservas`, `throttle:60,1` |
+| GET | `/api/disponibilidad/dia` | `publico.api.dia` | `instalado`, `seccion:reservas`, `throttle:60,1` |
+| POST | `/pedir-cita` | `publico.reservar` | `instalado`, `seccion:reservas`, `throttle:5,1` (JSON) |
+| GET | `/cita/{cita}/calendario.ics` | `publico.cita.ics` | `instalado`, `seccion:reservas`, **`signed`** (2 h) |
 | GET | `/sitemap.xml` | `publico.sitemap` | `instalado` (solo lo activo y publicado) |
 | GET | `/robots.txt` | `publico.robots` | `instalado` (según «salir en buscadores») |
 
@@ -387,6 +395,11 @@ Alias de middleware registrados en `bootstrap/app.php`: `instalado` → `Verific
 | 39 | Campo oculto `volver=calendario` | Crear, editar y eliminar desde el calendario regresan a él, en el día de la cita (`CitaController::volver()`). Sin ese campo, todo redirige igual que en la F4 |
 | 40 | Sombreado «fuera de horario» = unión de los huecos marcados online y presencial | `DisponibilidadService::franjasSemanales()` fusiona los tramos [inicio, inicio + duración] de ambas modalidades por día y se pasan a `businessHours` de FullCalendar. Las vacaciones (modo vacaciones vigente y periodos) llegan como eventos de fondo rayados desde `tramosDeVacaciones()` |
 | 41 | Horas visibles en Semana/Día = franja configurada más amplia ± 1 h, ampliada con la primera y la última cita existentes | Ninguna cita puede quedar fuera de la vista aunque se haya cambiado el horario después |
+| 110 | La reserva pública **reutiliza `CitaService::guardar()`** (*el plan lo pedía*) | Es donde viven la transacción con `lockForUpdate`, la revalidación del hueco y el alta del paciente. Escribir una segunda versión para la web era la forma segura de acabar permitiendo dobles reservas |
+| 111 | El rechazo por hueco ocupado **no repite el mensaje del panel** | Ese mensaje nombra a la otra persona («se solapa con la cita de …»). Cualquiera podría haber sondeado huecos para sacar nombres de pacientes. En la web se responde en genérico y el detalle va al log |
+| 112 | Los días bloqueados se traducen a lenguaje de paciente | «No tienes horario online los lunes, añádelo en Disponibilidad» está escrito para la psicóloga; el visitante lee «No paso consulta el lunes 28» |
+| 113 | El `.ics` se sirve por **URL firmada de dos horas** | Con una URL normal bastaba cambiar el número para descargar la cita de otra persona: fecha, hora y motivo |
+| 114 | La política de privacidad es una ventana, no una página | Recoge lo que exige el RGPD para este formulario (responsable, finalidad, datos y derechos) sin inventar una página legal; el consentimiento completo se firma al empezar terapia (F9) |
 | 102 | Una sola fuente para las URL públicas: `PaginasPublicas` | Rutas, menú, sitemap y enlaces internos leen lo mismo. Un cambio de URL no puede dejar enlaces rotos por detrás |
 | 103 | En landing, las URL de sección redirigen **301 a la portada con su ancla**, en absoluto | Con un destino relativo (`#ancla`) el navegador se quedaba en la misma dirección y la redirección se repetía. Se detectó comprobando las cabeceras, no el navegador |
 | 104 | El `h1` único de las páginas interiores lo pone `portada-pagina`, no las secciones | Las doce secciones siguen con su `h2` y sirven igual en landing (donde el `h1` es el de la portada) y en multipágina |
@@ -1230,6 +1243,57 @@ exista (F18); en cuanto se cree la ruta `publico.articulo` vuelven a enlazar sin
 
 **Validada manualmente por la usuaria el 2026-09-24**, que detectó el 404 de las tarjetas del blog
 (resuelto) y la confusión de la vista previa entre los dos modos (aclarada en su aviso).
+
+---
+
+## FASE 17 — Reservas públicas (completada y validada)
+
+**El flujo**, dentro de la sección de reservas (en `/pedir-cita` y también en la portada si la web está en
+modo «una sola página»):
+
+1. **Modalidad**: dos tarjetas, online y en consulta, con la duración de la sesión. Solo aparecen las que
+   tienen horario configurado; si no hay ninguno, el formulario se sustituye por los botones de teléfono y
+   WhatsApp.
+2. **Día y hora**: calendario mensual pintado en JavaScript nativo (`document.createElement`, sin
+   librerías). Los días bloqueados llegan de `GET /api/disponibilidad/mes` ya tachados, con su motivo, y al
+   elegir día `GET /api/disponibilidad/dia` devuelve los huecos; los ocupados salen deshabilitados.
+   Se puede navegar hasta cuatro meses vista.
+3. **Datos**: nombre, teléfono (solo números, normalizado), motivo opcional y casilla de tratamiento de
+   datos, con un enlace que abre la ventana explicándolo. Hay un campo señuelo invisible contra robots.
+
+**Al enviar** (`POST /pedir-cita`, 5 intentos por minuto): `CitaService::guardar()` revalida el hueco dentro
+de una transacción con bloqueo, crea o recupera la ficha del paciente por su teléfono normalizado y guarda
+la cita con `origen = publica` y `estado = pendiente`. Si alguien se adelantó, responde 409, se refrescan
+los huecos del día y se ve el aviso sin perder lo escrito.
+
+**Confirmación**: ventana con el resumen (día, hora, modalidad y lugar), botón para **añadir a Google
+Calendar** y descarga **.ics** para Apple Calendar y Outlook, por enlace firmado de dos horas.
+
+**Aviso por correo**: `NuevaCitaReservada` con los datos del paciente y enlace directo a la cita en el
+panel. Va envuelto en try/catch y con registro en el log: **un fallo de correo nunca tumba una reserva ya
+guardada**. Mientras el correo no esté configurado, simplemente no se envía.
+
+**«¿Dónde estamos?»**, al lado del formulario: dirección, horario, teléfono, email y el mapa incrustado
+(que respeta el interruptor «Mapa de la consulta» y se carga en diferido).
+
+### Comprobado en este estado (sin tocar datos reales)
+
+- `php -l` limpio, `node --check` limpio y las **173 vistas compiladas** pasan `php -l`.
+- `/pedir-cita` responde 200 y trae los tres pasos, el calendario, el señuelo y las ventanas.
+- Los dos endpoints responden y devuelven los días bloqueados con su motivo y los huecos del día.
+- **Validación del formulario**, caso a caso: datos correctos aceptados; sin aceptar la privacidad, sin
+  teléfono, con fecha pasada y con el señuelo relleno, rechazados.
+- **Doble reserva comprobada de verdad dentro de una transacción que se deshace al terminar**: la primera
+  cita se guarda (`origen publica`, 09:00–09:50), la segunda del mismo hueco se rechaza, y el mismo teléfono
+  escrito como `+34 600 99 88 77` resuelve a la **misma** ficha que `600998877`. Al terminar no quedó ni una
+  cita ni un paciente de prueba.
+- Render de los 5 temas × 2 modos: **10/10**.
+- Auditoría de `CLAUDE.md`: sin `innerHTML`, `var`, `alert/confirm/prompt`; el color del velo de las
+  ventanas pasa a ser una variable de cada tema, así que el CSS público no tiene ni un color suelto.
+
+**No se ha enviado ningún correo** (el envío sigue sin configurar, por decisión de la usuaria).
+
+**Validada manualmente por la usuaria el 2026-09-24.**
 
 ---
 
