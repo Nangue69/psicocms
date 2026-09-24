@@ -1,17 +1,3 @@
-@php
-    $navegacion = collect($secciones)
-        ->filter(fn ($seccion) => in_array($seccion, ['sobre-mi', 'servicios', 'especialidades', 'planes', 'blog', 'faq', 'contacto'], true))
-        ->mapWithKeys(fn ($seccion) => [$seccion => [
-            'sobre-mi' => 'Sobre mí',
-            'servicios' => 'Servicios',
-            'especialidades' => 'Especialidades',
-            'planes' => 'Precios',
-            'blog' => 'Blog',
-            'faq' => 'Preguntas',
-            'contacto' => 'Contacto',
-        ][$seccion]]);
-@endphp
-
 <header class="cabecera" data-cabecera>
     <div class="contenedor cabecera__interior">
         <a class="marca" href="{{ $web->enlace('inicio', $modo) }}">
@@ -24,7 +10,11 @@
         <nav class="navegacion" aria-label="Menú principal">
             <ul class="navegacion__lista">
                 @foreach ($navegacion as $seccion => $texto)
-                    <li><a class="navegacion__enlace" href="{{ $web->enlace($seccion, $modo) }}">{{ $texto }}</a></li>
+                    <li>
+                        <a @class(['navegacion__enlace', 'navegacion__enlace--activo' => ($pagina ?? null) === $seccion])
+                           href="{{ $web->enlace($seccion, $modo) }}"
+                           @if (($pagina ?? null) === $seccion) aria-current="page" @endif>{{ $texto }}</a>
+                    </li>
                 @endforeach
             </ul>
         </nav>

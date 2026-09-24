@@ -7,6 +7,7 @@ use App\Models\Especialidad;
 use App\Models\Faq;
 use App\Models\Plan;
 use App\Models\Servicio;
+use App\Support\PaginasPublicas;
 use App\Support\SeccionesWeb;
 use App\Support\Telefono;
 
@@ -154,20 +155,8 @@ class ContenidoWebService
      */
     public function enlace(string $seccion, string $modo): string
     {
-        $rutas = [
-            'inicio' => '/',
-            'sobre-mi' => '/sobre-mi',
-            'servicios' => '/servicios',
-            'especialidades' => '/especialidades',
-            'planes' => '/planes',
-            'blog' => '/blog',
-            'faq' => '/preguntas-frecuentes',
-            'reservas' => '/pedir-cita',
-            'contacto' => '/contacto',
-        ];
-
         if ($modo === 'multipagina') {
-            return url($rutas[$seccion] ?? '/');
+            return url(PaginasPublicas::existe($seccion) ? PaginasPublicas::PAGINAS[$seccion]['uri'] : '/');
         }
 
         return $seccion === 'inicio' ? '#inicio' : '#'.$seccion;

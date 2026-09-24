@@ -5,8 +5,8 @@ actualiza tras cada cambio relevante. Si hay discrepancia entre el código y est
 código y el mapa se corrige.
 
 **Última actualización:** 2026-09-23
-**Fases completadas:** FASE 0 (andamiaje) · FASE 1 (asistente de instalación) · FASE 2 (autenticación) · FASE 3 (layout y menú) · FASE 4 (inicio, disponibilidad y citas) · FASE 5 (calendario) · FASE 6 (blog y editor WYSIWYG) · FASE 7 (pacientes) · FASE 8 (historias clínicas) · FASE 9 (documentos de protección de datos) · FASE 10 (preguntas frecuentes) · FASE 11 (información pública) · FASE 12 (sistema de temas) · FASE 13 (gestión de imágenes) · FASE 14 (tema del panel y secciones activables) · FASE 15 (configuración avanzada y utilidades)
-**Siguiente fase:** FASE 16 (web pública)
+**Fases completadas:** FASE 0 (andamiaje) · FASE 1 (asistente de instalación) · FASE 2 (autenticación) · FASE 3 (layout y menú) · FASE 4 (inicio, disponibilidad y citas) · FASE 5 (calendario) · FASE 6 (blog y editor WYSIWYG) · FASE 7 (pacientes) · FASE 8 (historias clínicas) · FASE 9 (documentos de protección de datos) · FASE 10 (preguntas frecuentes) · FASE 11 (información pública) · FASE 12 (sistema de temas) · FASE 13 (gestión de imágenes) · FASE 14 (tema del panel y secciones activables) · FASE 15 (configuración avanzada y utilidades) · FASE 16 (web pública)
+**Siguiente fase:** FASE 17 (reservas públicas)
 
 ---
 
@@ -34,7 +34,7 @@ código y el mapa se corrige.
 | Imágenes (FASE 13) | ✅ Los huecos de imagen de la web se administran desde el panel: subir la propia, volver a la de ejemplo y editar su texto alternativo |
 | Configuración avanzada (FASE 15) | ✅ Frases públicas, redes sociales, email y notificaciones, Mi perfil, buscador general y Ayuda. **El panel queda completo: ninguna sección del menú está ya «en construcción»** |
 | Apariencia y secciones (FASE 14) | ✅ Panel en claro u oscuro con 8 colores principales, guardado en la cuenta; 10 interruptores que encienden y apagan partes de la web |
-| Web pública | ⚙️ Las plantillas ya existen y se ven en la vista previa; las URLs públicas, el SEO y el rendimiento son de la FASE 16 |
+| Web pública (FASE 16) | ✅ La web está publicada en sus URLs reales, en los dos modos, con SEO completo, `sitemap.xml` y `robots.txt`. Falta el formulario de reservas (F17) y el blog paginado (F18) |
 | Temas (FASE 12) | ✅ Motor de temas, plantillas compartidas de las 12 secciones, 5 temas con su CSS, pantalla de elección y vista previa con datos reales |
 
 ---
@@ -78,6 +78,8 @@ Spec-D-D/
     │   │                          SeccionesController, FraseController, RedController, EmailController,
     │   │                          PerfilController, BuscadorController, AyudaController}
     │   ├── Http/Controllers/VistaPreviaController.php
+    │   ├── Http/Controllers/Publico/{PublicoController, SitemapController}.php
+    │   ├── View/Composers/PublicoComposer.php
     │   ├── Http/Controllers/Panel/Api/{DisponibilidadApiController, SubirImagenController}.php
     │   ├── Http/Middleware/{VerificarInstalacion, BloquearSiInstalado, RedirigirSiAutenticada,
     │   │                     SeccionActiva}
@@ -98,7 +100,7 @@ Spec-D-D/
     │   ├── Services/{AjustesService, InstalacionService, TemaService, DisponibilidadService, CitaService, BlogService,
     │   │                 HistoriaService, PdfService, DocumentoService, ContenidoWebService, ImagenService,
     │   │                 CorreoService, BuscadorService}
-    │   ├── Support/{Telefono, MenuPanel, HtmlSeguro, Imagenes, Slug}.php
+    │   ├── Support/{PaginasPublicas, Telefono, MenuPanel, HtmlSeguro, Imagenes, Slug}.php
     │   └── helpers.php      asset_v() · ajuste() · ajuste_activo()
     ├── database/migrations/ 17 + cache + jobs
     ├── database/seeders/{DatabaseSeeder, AjustesSeeder, CatalogosSeeder}
@@ -130,7 +132,9 @@ Spec-D-D/
     │   ├── panel/parciales/modal-apariencia.blade.php
     │   └── themes/
     │       ├── _compartido/layouts/{landing, multipagina}.blade.php
-    │       ├── _compartido/parciales/{seo, cabecera, menu-movil, pie, boton-flotante, aviso-vista-previa}.blade.php
+    │       ├── _compartido/parciales/{seo, datos-estructurados, cabecera, menu-movil, pie,
+    │       │                              boton-flotante, portada-pagina, aviso-vista-previa}.blade.php
+    │       ├── _compartido/paginas/servicio.blade.php
     │       ├── _compartido/secciones/   12 secciones (hero, sobre-mi, servicios, especialidades, pasos,
     │       │                            estadisticas, planes, blog, faq, reservas, contacto, cta)
     │       └── {serenidad,calma,aurora,natura,lumen}/theme.json
@@ -291,7 +295,11 @@ Coinciden con `plan-implementacion.md` §2. Detalles relevantes implementados:
 | GET | `/panel-psicologa/api/calendario/citas` | `panel.api.calendario.citas` | `instalado`, `auth` (`?desde=&hasta=` exclusivo, máx. 100 días → eventos de FullCalendar) |
 | GET | `/panel-psicologa/api/calendario/bloqueos` | `panel.api.calendario.bloqueos` | `instalado`, `auth` (`?desde=&hasta=` → tramos de vacaciones como eventos de fondo) |
 | PATCH | `/panel-psicologa/api/calendario/citas/{cita}/mover` | `panel.api.calendario.mover` | `instalado`, `auth` (`fecha`, `hora_inicio` → JSON; 422 con el motivo si el hueco no vale) |
-| GET | `/` | `publico.inicio` | `instalado` (vista provisional) |
+| GET | `/` | `publico.inicio` | `instalado` (portada: landing completa o inicio de multipágina) |
+| GET | `/sobre-mi` · `/servicios` · `/especialidades` · `/planes` · `/blog` · `/preguntas-frecuentes` · `/pedir-cita` · `/contacto` | `publico.{pagina}` | `instalado` + `seccion:` donde aplica. **En modo landing redirigen 301 a `/#ancla`** |
+| GET | `/servicios/{slug}` | `publico.servicio` | `instalado`, `seccion:servicios` |
+| GET | `/sitemap.xml` | `publico.sitemap` | `instalado` (solo lo activo y publicado) |
+| GET | `/robots.txt` | `publico.robots` | `instalado` (según «salir en buscadores») |
 
 Alias de middleware registrados en `bootstrap/app.php`: `instalado` → `VerificarInstalacion`,
 `sin.instalar` → `BloquearSiInstalado`, `invitada` → `RedirigirSiAutenticada`.
@@ -324,6 +332,8 @@ Alias de middleware registrados en `bootstrap/app.php`: `instalado` → `Verific
 | `ContenidoWebService` | ✅ | Lo que necesitan las plantillas públicas: ajustes, servicios, especialidades, planes, FAQ, últimos artículos, datos de contacto listos para enlazar, estadísticas reales, imágenes (subida o de stock) y el enlace de cada sección según el modo |
 | `AparienciaPanel` (Support) | ✅ | Los dos temas del panel y los 8 colores con su nombre y su muestra; resuelve la preferencia de la psicóloga con su valor por defecto |
 | `SeccionesWeb` (Support) | ✅ | Las 10 partes de la web que se pueden apagar, agrupadas, con su descripción y su consecuencia; traduce el nombre corto de plantilla a su clave de `ajustes`. Lo leen la pantalla, el middleware `SeccionActiva`, `TemaService` y `ContenidoWebService` |
+| `PaginasPublicas` (Support) | ✅ | Las 9 páginas de la web: URL, nombre de menú, `h1`, descripción para Google, interruptor del que dependen y qué secciones del tema pintan. De aquí leen las rutas, el menú, el sitemap y los enlaces |
+| `PublicoComposer` (View) | ✅ | Inyecta en toda vista `themes.*` los ajustes, el contenido, el tema, el modo y la navegación. Lo que el controlador ya pasó manda, para que la vista previa de temas siga mostrando el tema elegido |
 | `ImagenService` | ✅ | Los huecos de imagen de la web: catálogo (nombre, sección, tamaño ideal, forma del recorte), qué se ve en cada uno (la subida o la de ejemplo), texto alternativo, subida, restauración y caché propia |
 | `CorreoService` | ✅ | Configura el mailer en marcha con los datos del panel, cifra y descifra la contraseña de aplicación, sabe si el envío está listo y a dónde van los avisos. `enviar()` nunca deja que un fallo de SMTP rompa la acción en curso; `enviarComprobando()` devuelve el motivo para el botón de prueba |
 | `BuscadorService` | ✅ | Busca a la vez en pacientes (incluido el teléfono normalizado), citas, anotaciones de sesión, artículos, FAQ y servicios; 5 por tipo, cada uno con su enlace directo |
@@ -377,6 +387,14 @@ Alias de middleware registrados en `bootstrap/app.php`: `instalado` → `Verific
 | 39 | Campo oculto `volver=calendario` | Crear, editar y eliminar desde el calendario regresan a él, en el día de la cita (`CitaController::volver()`). Sin ese campo, todo redirige igual que en la F4 |
 | 40 | Sombreado «fuera de horario» = unión de los huecos marcados online y presencial | `DisponibilidadService::franjasSemanales()` fusiona los tramos [inicio, inicio + duración] de ambas modalidades por día y se pasan a `businessHours` de FullCalendar. Las vacaciones (modo vacaciones vigente y periodos) llegan como eventos de fondo rayados desde `tramosDeVacaciones()` |
 | 41 | Horas visibles en Semana/Día = franja configurada más amplia ± 1 h, ampliada con la primera y la última cita existentes | Ninguna cita puede quedar fuera de la vista aunque se haya cambiado el horario después |
+| 102 | Una sola fuente para las URL públicas: `PaginasPublicas` | Rutas, menú, sitemap y enlaces internos leen lo mismo. Un cambio de URL no puede dejar enlaces rotos por detrás |
+| 103 | En landing, las URL de sección redirigen **301 a la portada con su ancla**, en absoluto | Con un destino relativo (`#ancla`) el navegador se quedaba en la misma dirección y la redirección se repetía. Se detectó comprobando las cabeceras, no el navegador |
+| 104 | El `h1` único de las páginas interiores lo pone `portada-pagina`, no las secciones | Las doce secciones siguen con su `h2` y sirven igual en landing (donde el `h1` es el de la portada) y en multipágina |
+| 105 | Sin CSS crítico en línea (*desviación §F16*) | Las hojas públicas son pequeñas; partirlas añadiría parpadeo y mantenimiento. Se precargan la fuente principal y la hoja de secciones, que es lo que de verdad retrasa el primer pintado |
+| 106 | WebP por sustitución, no con `<picture>` (*desviación §F16*) | `psicocms:optimizar-imagenes` deja la copia `.webp` al lado y el servicio la sirve si existe: una etiqueta por imagen, la original sigue ahí como respaldo. Unos 280 KB menos; las cinco imágenes en las que la WebP salía más grande se quedan como estaban |
+| 108 | Las tarjetas del blog **no enlazan a nada** mientras no exista la página del artículo (F18) | La usuaria se topó con un 404 al pulsar una tarjeta. Igual que en el sitemap, se comprueba `Route::has('publico.articulo')`: cuando la F18 cree la ruta, las tarjetas vuelven a enlazar solas |
+| 109 | La vista previa de temas enseña **todas las secciones seguidas también en modo «varias páginas»** | Sirve para juzgar el diseño completo del tema, no el reparto en páginas. El aviso de la vista previa lo dice ahora explícitamente, porque se prestaba a confusión: la diferencia entre los dos modos se ve en la web real |
+| 107 | El `sitemap.xml` solo lista artículos si existe la ruta del artículo | Mientras el blog público no esté (F18), publicar esas URL sería mandar a Google a páginas que dan 404 |
 | 96 | El texto original de cada frase vive en `FrasesPublicas`, no en el seeder | El seeder siembra desde ahí y «Restaurar original» vuelve a lo mismo: no pueden separarse con el tiempo |
 | 97 | La contraseña de correo se guarda **cifrada** (`Crypt`) y solo se descifra al enviar | Es una credencial de la cuenta de Google de la psicóloga. En la pantalla nunca se devuelve: se deja en blanco para conservarla |
 | 98 | Los errores de SMTP se traducen a lenguaje llano | «535-5.7.8 Username and Password not accepted» no le dice nada a nadie; «Gmail no ha aceptado la contraseña, revisa que sea de aplicación» sí |
@@ -1167,6 +1185,51 @@ secciones «En construcción»: se retiran `MenuPanel::pendientes()`, su control
 
 **Validada manualmente por la usuaria el 2026-09-24.** El envío de correo queda configurado pero sin
 activar: la usuaria prefiere generar su contraseña de aplicación de Google más adelante.
+
+---
+
+## FASE 16 — Web pública (completada y validada)
+
+**Las URLs**: `/` y, en modo multipágina, `/sobre-mi`, `/servicios`, `/servicios/{slug}`, `/especialidades`,
+`/planes`, `/blog`, `/preguntas-frecuentes`, `/pedir-cita` y `/contacto`. Cada una pinta las secciones del
+tema que le tocan y se salta las que estén apagadas. Las que dependen de un interruptor llevan el middleware
+`seccion:` y dan **404** cuando está apagado.
+
+**En modo landing** la portada las muestra todas seguidas con scroll suave, y esas mismas URLs redirigen con
+un **301 a `/#ancla`**, de modo que un enlace antiguo nunca se pierde.
+
+**`PublicoComposer`** pone en todas las vistas del tema los ajustes, el contenido, el tema, el modo y la
+navegación, sin pisar lo que el controlador ya haya pasado: por eso la vista previa de temas del panel
+sigue mostrando el tema que se está previsualizando y no el activo.
+
+**SEO**: `title` y `description` propios por página, canonical, Open Graph con imagen y locale, Twitter
+Card, favicon, `h1` único (el de la cabecera de página, con su miga de pan), `alt` en todas las imágenes,
+`loading="lazy"` salvo en el retrato de la portada, y JSON-LD con `Person` + `MedicalBusiness` (y `FAQPage`
+donde se pintan las preguntas). `sitemap.xml` lista solo lo activo y publicado; `robots.txt` bloquea el
+panel, el acceso y el instalador, o la web entera si está marcada como «no salir en buscadores».
+
+**Carga**: precarga de la tipografía principal y de la hoja de secciones, y `psicocms:optimizar-imagenes`
+genera la copia WebP de las imágenes de ejemplo (**28 de 33, unos 280 KB menos**) y descarta las que
+saldrían más grandes; `ImagenService` sirve la WebP cuando existe y, si no, la original.
+
+**Enlaces del blog**: las tarjetas de artículo no enlazan a ninguna parte mientras la página del artículo no
+exista (F18); en cuanto se cree la ruta `publico.articulo` vuelven a enlazar sin tocar la plantilla.
+
+### Comprobado en este estado (solo estático, sin pruebas funcionales por indicación de la usuaria)
+
+- `php -l` limpio, `node --check` limpio y las **172 vistas compiladas** pasan `php -l`.
+- Las 11 URLs públicas responden 200, `/servicios/{slug}` responde 200 y un slug inventado da 404.
+- **Modo landing comprobado en aislado y devolviendo el modo a como estaba**: las URLs de sección
+  responden 301 hacia `/#ancla` en absoluto.
+- Modo multipágina: **un solo `h1` por página** y su `title` propio, en las siete páginas comprobadas.
+- JSON-LD de la portada: `Person` y `MedicalBusiness` con datos reales; `FAQPage` en preguntas frecuentes.
+- `sitemap.xml` con 13 URLs (sin artículos, porque su ruta aún no existe) y `robots.txt` correcto tras
+  retirar el fichero estático que traía Laravel y tapaba la ruta.
+- La vista previa de temas del panel sigue funcionando con su propio tema y su aviso.
+- Render de los 5 temas × 2 modos: **10/10**.
+
+**Validada manualmente por la usuaria el 2026-09-24**, que detectó el 404 de las tarjetas del blog
+(resuelto) y la confusión de la vista previa entre los dos modos (aclarada en su aviso).
 
 ---
 

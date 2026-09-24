@@ -3,7 +3,7 @@
 Estado de cada subtarea del `plan-implementacion.md`.
 Leyenda: `[ ]` pendiente · `[~]` en curso · `[x]` completada · `[!]` bloqueada
 
-**Fases completadas: 0 a 15. Siguiente: FASE 16.**
+**Fases completadas: 0 a 16. Siguiente: FASE 17.**
 
 ---
 
@@ -275,16 +275,17 @@ Leyenda: `[ ]` pendiente · `[~]` en curso · `[x]` completada · `[!]` bloquead
 - [x] Botón "Ver mi web" en el sidebar (ya existía desde la FASE 3)
 - [x] Validación manual del usuario
 
-## FASE 16 — Web pública
+## FASE 16 — Web pública ✅
 
-- [ ] `PublicoController` y ViewComposer global
-- [ ] Modo landing con anclas y scroll suave
-- [ ] Modo multipágina con sus rutas
-- [ ] Botones Pedir cita / Llamar / WhatsApp / Email
-- [ ] Barra flotante de acciones en móvil
-- [ ] SEO: metas, canonical, Open Graph, JSON-LD
-- [ ] `sitemap.xml` dinámico y `robots.txt`
-- [ ] Optimización de carga (CSS crítico, preload, WebP)
+- [x] `PublicoController` y ViewComposer global
+- [x] Modo landing con anclas y scroll suave (las URL de sección redirigen 301 a su ancla)
+- [x] Modo multipágina con sus rutas, cada una con su `h1` y su `title`
+- [x] Botones Pedir cita / Llamar / WhatsApp / Email
+- [x] Barra flotante de acciones en móvil (ya existía desde la FASE 12)
+- [x] SEO: metas, canonical, Open Graph, Twitter Card, JSON-LD (Person, MedicalBusiness, FAQPage)
+- [x] `sitemap.xml` dinámico y `robots.txt`
+- [x] Optimización de carga (preload de fuente y CSS, WebP de las imágenes de ejemplo, lazy salvo el hero)
+- [x] Validación manual del usuario
 
 ## FASE 17 — Reservas públicas
 

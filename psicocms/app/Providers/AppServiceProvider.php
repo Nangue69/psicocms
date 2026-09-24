@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Services\AjustesService;
 use App\Services\DisponibilidadService;
+use App\View\Composers\PublicoComposer;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\URL;
@@ -26,6 +27,8 @@ class AppServiceProvider extends ServiceProvider
         if ($this->app->environment('production')) {
             URL::forceScheme('https');
         }
+
+        View::composer('themes.*', PublicoComposer::class);
 
         View::composer('instalacion.*', function ($vista) {
             $vista->with('listaPasos', [

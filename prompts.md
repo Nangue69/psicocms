@@ -692,3 +692,45 @@ prefiro no configurarlo ahora. Vamos con ese commit
 
 **Resultado:** FASE 15 validada y guardada en git. La configuración de correo queda pendiente de que la
 usuaria genere su contraseña de aplicación de Google cuando le convenga.
+
+---
+
+## Prompt 50 — 2026-09-24
+
+```
+Procede a hacer la FASE 16
+(+ bloque de contexto, jerarquía de conflicto, reglas de ejecución, reglas SDD, control de consistencia,
+alcance y salida esperada; mismo bloque que en las fases anteriores)
+```
+
+**Resultado:** FASE 16 implementada: la web pública ya vive en sus URLs reales en los dos modos (con
+redirección 301 de las secciones en landing), con `PublicoComposer`, SEO completo por página, JSON-LD,
+`sitemap.xml`, `robots.txt` y las imágenes de ejemplo en WebP. Pendiente de validación manual.
+
+---
+
+## Prompt 51 — 2026-09-24
+
+```
+Dos cosas: La primera: En temas tengo para escoger Una sola pagina y varias paginas. Me paro en ambas y
+la vista previa es exactamente la misma, no veo diferencia entre una y otra, veo una sola pagina en la
+que se hace scroll hasta abajo y hacia arriba. Lo segundo: He apagado la seccion de Blog y veo que
+desaparece, lo activo y vuelve a parecer en la pagina, lo cual, hasta ahi bien, el problema que veo es
+que estando activo blog, y quiero ver el articulo, pincho sobre la foto o quiero ver mas y me lleva a
+una pagina de error 404. Eso lo arreglaras mas adelante o es que hay algo que no esta yendo bien?
+```
+
+**Resultado:** 1) la vista previa siempre enseña las secciones seguidas a propósito (sirve para juzgar el
+tema, no el reparto en páginas); su aviso ahora lo explica. 2) Las tarjetas del blog ya no enlazan a la
+página del artículo mientras esa ruta no exista, así que se acabó el 404; volverán a enlazar solas en la
+FASE 18.
+
+---
+
+## Prompt 52 — 2026-09-24
+
+```
+ok. vamos por por commit
+```
+
+**Resultado:** FASE 16 validada y guardada en git.

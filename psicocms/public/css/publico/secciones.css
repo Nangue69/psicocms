@@ -1014,3 +1014,95 @@
         right: 1.2rem;
     }
 }
+
+/* ==========================================================================
+   Paginas interiores (modo multipagina)
+   ========================================================================== */
+
+.portada-pagina {
+    padding: calc(var(--tema-espacio-seccion) * 0.6) 0 calc(var(--tema-espacio-seccion) * 0.4);
+    background: var(--tema-superficie-alterna);
+    border-bottom: 0.1rem solid var(--tema-borde);
+}
+
+.portada-pagina__titulo {
+    margin-top: 0.8rem;
+    font-family: var(--tema-fuente-titulos);
+    font-size: clamp(3.2rem, 5vw, 4.4rem);
+    line-height: 1.15;
+    color: var(--tema-titulo);
+}
+
+.portada-pagina__texto {
+    max-width: 62rem;
+    margin-top: 1.2rem;
+    color: var(--tema-texto-suave);
+    font-size: 1.7rem;
+}
+
+.miga {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.8rem;
+    color: var(--tema-texto-suave);
+    font-size: 1.4rem;
+}
+
+.miga a:hover {
+    color: var(--tema-primario);
+    text-decoration: underline;
+}
+
+/* --- Detalle de un servicio ---------------------------------------------------------- */
+
+.servicio-detalle {
+    padding: var(--tema-espacio-seccion) 0;
+}
+
+.servicio-detalle__interior {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    align-items: center;
+    gap: calc(var(--tema-espacio-seccion) * 0.5);
+}
+
+.servicio-detalle__icono {
+    display: inline-grid;
+    place-items: center;
+    width: 6rem;
+    height: 6rem;
+    margin-bottom: 2rem;
+    border-radius: var(--tema-radio);
+    background: var(--tema-primario-suave);
+    color: var(--tema-primario);
+    font-size: 2.4rem;
+}
+
+.servicio-detalle__entradilla {
+    margin-bottom: 1.6rem;
+    color: var(--tema-titulo);
+    font-size: 2rem;
+    line-height: 1.5;
+}
+
+.servicio-detalle__texto .boton {
+    margin-top: 2.4rem;
+}
+
+.servicio-detalle__imagen img {
+    width: 100%;
+    height: auto;
+    border-radius: var(--tema-radio-hero);
+    object-fit: cover;
+}
+
+@media (max-width: 767.98px) {
+    .servicio-detalle__interior {
+        grid-template-columns: 1fr;
+    }
+
+    .servicio-detalle__imagen {
+        order: -1;
+    }
+}

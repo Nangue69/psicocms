@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-pagina="inicio">
 <head>
     @include('themes._compartido.parciales.seo')
 </head>

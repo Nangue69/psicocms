@@ -113,7 +113,18 @@ class ImagenService
 
         $stock = self::CATALOGO[$clave]['stock'] ?? self::STOCK_EXTRA[$clave] ?? null;
 
-        return $stock ? asset_v($stock) : null;
+        return $stock ? asset_v(self::enWebp($stock)) : null;
+    }
+
+    /**
+     * Si existe la version WebP de una imagen de ejemplo, se sirve esa: pesa bastante menos.
+     * Si no, se queda la original (`php artisan psicocms:optimizar-imagenes` las genera).
+     */
+    private static function enWebp(string $ruta): string
+    {
+        $webp = preg_replace('/\.[^.]+$/', '.webp', $ruta);
+
+        return is_file(public_path($webp)) ? $webp : $ruta;
     }
 
     /**

@@ -17,7 +17,7 @@
         </ul>
 
         <div class="menu-movil__acciones">
-            @if (in_array('reservas', $secciones, true))
+            @if ($web->seccionActiva('reservas'))
                 <a class="boton boton--primario boton--bloque" href="{{ $web->enlace('reservas', $modo) }}">
                     {{ $ajustes['frase_boton_pedir_cita'] ?? 'Pedir cita' }}
                 </a>

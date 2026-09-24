@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-pagina="{{ $pagina ?? 'inicio' }}">
 <head>
     @include('themes._compartido.parciales.seo')
 </head>
@@ -11,11 +11,16 @@
     @include('themes._compartido.parciales.cabecera')
 
     <main id="contenido">
-        {{-- En modo multipagina cada seccion vive en su propia URL (FASE 16). Mientras tanto, la vista
-             previa las muestra seguidas para que se vea el diseño completo del tema. --}}
-        @foreach ($secciones as $seccion)
-            @include($temas->vista($seccion, $tema), ['seccion' => $seccion])
-        @endforeach
+        {{-- Cada pagina trae solo sus secciones; la vista previa del panel las muestra todas seguidas --}}
+        @includeWhen(! empty($seo['h1']), 'themes._compartido.parciales.portada-pagina')
+
+        @hasSection('contenido')
+            @yield('contenido')
+        @else
+            @foreach ($secciones as $seccion)
+                @include($temas->vista($seccion, $tema), ['seccion' => $seccion])
+            @endforeach
+        @endif
     </main>
 
     @include('themes._compartido.parciales.pie')

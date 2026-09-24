@@ -26,7 +26,13 @@
                             </p>
                         @endif
 
-                        @if (in_array('reservas', $secciones, true))
+                        {{-- En multipagina cada servicio tiene su propia pagina; en landing se va a reservar --}}
+                        @if ($modo === 'multipagina')
+                            <a class="enlace-flecha" href="{{ route('publico.servicio', $servicio->slug) }}">
+                                {{ $ajustes['frase_boton_ver_mas'] ?? 'Ver más' }}
+                                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                            </a>
+                        @elseif ($web->seccionActiva('reservas'))
                             <a class="enlace-flecha" href="{{ $web->enlace('reservas', $modo) }}">
                                 {{ $ajustes['frase_boton_pedir_cita'] ?? 'Pedir cita' }}
                                 <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>

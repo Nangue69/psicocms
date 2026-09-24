@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\Auth\AccesoController;
 use App\Http\Controllers\Instalacion\InstaladorController;
+use App\Http\Controllers\Publico\PublicoController;
+use App\Http\Controllers\Publico\SitemapController;
 use App\Http\Controllers\VistaPreviaController;
 use App\Http\Controllers\Panel\Api\DisponibilidadApiController;
 use App\Http\Controllers\Panel\Api\SubirImagenController;
@@ -246,5 +248,23 @@ Route::middleware('instalado')->group(function () {
     Route::get('/vista-previa/{tema}', VistaPreviaController::class)
         ->middleware('auth')->where('tema', '[a-z0-9_-]+')->name('vista.previa');
 
-    Route::get('/', fn () => view('publico.provisional'))->name('publico.inicio');
+    Route::get('/', [PublicoController::class, 'inicio'])->name('publico.inicio');
+
+    Route::get('sitemap.xml', [SitemapController::class, 'sitemap'])->name('publico.sitemap');
+    Route::get('robots.txt', [SitemapController::class, 'robots'])->name('publico.robots');
+
+    // Una ruta por pagina: las que dependen de un interruptor del panel dan 404 si esta apagado.
+    // En modo landing todas redirigen (301) a su ancla de la portada.
+    foreach (App\Support\PaginasPublicas::conUri() as $clave => $pagina) {
+        $ruta = Route::get($pagina['uri'], [PublicoController::class, 'pagina'])
+            ->defaults('pagina', $clave)
+            ->name('publico.'.$clave);
+
+        if ($pagina['seccion']) {
+            $ruta->middleware('seccion:'.$pagina['seccion']);
+        }
+    }
+
+    Route::get('servicios/{servicio:slug}', [PublicoController::class, 'servicio'])
+        ->middleware('seccion:servicios')->name('publico.servicio');
 });

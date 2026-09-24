@@ -594,7 +594,19 @@ public/themes/{tema}/preview.jpg
 
 ---
 
-## FASE 16 — Web pública: estructura y secciones
+## FASE 16 — Web pública: estructura y secciones — ✅ COMPLETADA
+
+> **Desviaciones aplicadas:** 1) **no se inserta CSS crítico en línea**: las tres hojas públicas suman muy
+> poco y partirlas añadiría complejidad y riesgo de parpadeo; en su lugar se precargan la tipografía
+> principal y la hoja de secciones. 2) **WebP sin `<picture>`**: `psicocms:optimizar-imagenes` genera una
+> copia WebP de cada imagen de ejemplo e `ImagenService` la sirve cuando existe, dejando la original como
+> respaldo. Una etiqueta por imagen en vez de dos, y las subidas ya se guardaban en WebP. 3) `/blog` y
+> `/pedir-cita` existen ya como páginas, pero de momento pintan la sección del tema: el listado paginado es
+> de la F18 y el formulario de reserva, de la F17. El `sitemap.xml` solo lista los artículos **cuando exista
+> su ruta**, para no publicar enlaces rotos mientras tanto. 4) El `h1` único de cada página interior lo pone
+> una cabecera propia (`portada-pagina`) con su miga de pan, en vez de tocar el encabezado de las doce
+> secciones. 5) Las URL de las páginas salen de `App\Support\PaginasPublicas`, que es también de donde leen
+> el menú, el sitemap y `ContenidoWebService::enlace()`.
 
 - `PublicoController` + `TemaService`. Un `ViewComposer` inyecta en todas las vistas públicas: ajustes, servicios, especialidades, planes, redes, imágenes y secciones activas.
 - **Modo landing**: `/` renderiza `_compartido/layouts/landing.blade.php` con todas las secciones activas en orden y anclas (`#sobre-mi`, `#servicios`…). Scroll suave por CSS (`scroll-behavior: smooth`, ya presente en el reset del tema base). Las rutas de sección redirigen 301 a `/#ancla`.

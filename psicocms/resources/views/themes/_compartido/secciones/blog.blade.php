@@ -1,3 +1,10 @@
+@php
+    // La pagina de cada articulo llega en la FASE 18: hasta entonces las tarjetas no enlazan a ninguna parte
+    $verArticulo = fn ($articulo) => Illuminate\Support\Facades\Route::has('publico.articulo')
+        ? route('publico.articulo', $articulo->slug)
+        : null;
+@endphp
+
 @if ($articulos->isNotEmpty())
     <section class="seccion blog" id="blog">
         <div class="contenedor">
@@ -9,14 +16,16 @@
             <div class="rejilla rejilla--tres">
                 @foreach ($articulos as $articulo)
                     <article class="tarjeta-articulo">
-                        <a class="tarjeta-articulo__imagen" href="{{ url('/blog/'.$articulo->slug) }}">
+                        @php $enlace = $verArticulo($articulo); @endphp
+
+                        <{{ $enlace ? 'a' : 'div' }} class="tarjeta-articulo__imagen" @if ($enlace) href="{{ $enlace }}" @endif>
                             @if ($articulo->imagen_url)
                                 <img src="{{ $articulo->imagen_url }}" alt="{{ $articulo->titulo }}"
                                      width="400" height="225" loading="lazy">
                             @else
                                 <span class="tarjeta-articulo__vacia"><i class="fa-regular fa-newspaper" aria-hidden="true"></i></span>
                             @endif
-                        </a>
+                        </{{ $enlace ? 'a' : 'div' }}>
 
                         <div class="tarjeta-articulo__cuerpo">
                             <p class="tarjeta-articulo__meta">
@@ -27,17 +36,23 @@
                             </p>
 
                             <h3 class="tarjeta-articulo__titulo">
-                                <a href="{{ url('/blog/'.$articulo->slug) }}">{{ $articulo->titulo }}</a>
+                                @if ($enlace)
+                                    <a href="{{ $enlace }}">{{ $articulo->titulo }}</a>
+                                @else
+                                    {{ $articulo->titulo }}
+                                @endif
                             </h3>
 
                             @if ($articulo->extracto)
                                 <p class="tarjeta-articulo__texto">{{ \Illuminate\Support\Str::limit($articulo->extracto, 120) }}</p>
                             @endif
 
-                            <a class="enlace-flecha" href="{{ url('/blog/'.$articulo->slug) }}">
-                                {{ $ajustes['frase_boton_ver_mas'] ?? 'Ver más' }}
-                                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-                            </a>
+                            @if ($enlace)
+                                <a class="enlace-flecha" href="{{ $enlace }}">
+                                    {{ $ajustes['frase_boton_ver_mas'] ?? 'Ver más' }}
+                                    <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                                </a>
+                            @endif
                         </div>
                     </article>
                 @endforeach
