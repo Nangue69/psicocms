@@ -680,3 +680,11 @@
         width: auto;
     }
 }
+
+/* El menu rapido de Ayuda se abre al pasar por encima o al llegar con el teclado */
+.desplegable--hover:hover .desplegable__panel,
+.desplegable--hover:focus-within .desplegable__panel {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}

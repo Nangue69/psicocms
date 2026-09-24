@@ -3,12 +3,17 @@
     En la pagina de Disponibilidad el aviso de reconfiguracion se pinta alli, con su boton.
 --}}
 @inject('disponibilidad', 'App\Services\DisponibilidadService')
+@inject('correo', 'App\Services\CorreoService')
+@inject('ajustesPanel', 'App\Services\AjustesService')
 
 @php
     $enDisponibilidad = request()->routeIs('panel.disponibilidad');
     $porReconfigurar = $enDisponibilidad ? [] : $disponibilidad->modalidadesPorReconfigurar();
     $modoVacaciones = $disponibilidad->modoVacaciones();
     $vueltaTexto = $modoVacaciones ? $disponibilidad->vueltaDeVacaciones()?->translatedFormat('l j \d\e F') : null;
+    $sinCorreo = $ajustesPanel->booleano('seccion_reservas', true)
+        && ! $correo->activo()
+        && ! request()->routeIs('panel.config.email');
 @endphp
 
 <div class="avisos-globales">
@@ -19,6 +24,13 @@
             <a href="{{ route('panel.disponibilidad') }}">Cambiarlo</a>
         @endunless
     </x-panel.aviso>
+
+    @if ($sinCorreo)
+        <x-panel.aviso tipo="info" icono="fa-regular fa-envelope" titulo="Aún no recibes avisos por correo">
+            Las reservas se guardan igual en tu panel, pero no te llega ningún email cuando alguien pide cita.
+            <a href="{{ route('panel.config.email') }}">Configúralo en un minuto</a>.
+        </x-panel.aviso>
+    @endif
 
     @foreach ($porReconfigurar as $modalidad)
         <x-panel.aviso tipo="atencion" titulo="Revisa tus huecos {{ $modalidad }}">

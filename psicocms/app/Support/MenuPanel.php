@@ -5,9 +5,7 @@ namespace App\Support;
 use Illuminate\Support\Facades\Route;
 
 /**
- * Unica definicion del menu lateral del panel y de las secciones que aun no estan construidas.
- * Cuando una fase construye una seccion, se borra de pendientes() y se crea su ruta real
- * con el MISMO nombre: el menu no hay que tocarlo.
+ * Unica definicion del menu lateral del panel: de aqui salen el menu y sus enlaces.
  */
 class MenuPanel
 {
@@ -92,42 +90,6 @@ class MenuPanel
     /**
      * Secciones con enlace en el panel que llegan en fases posteriores.
      */
-    public static function pendientes(): array
-    {
-        return [
-            'frases' => [
-                'uri' => 'web/frases', 'ruta' => 'panel.web.frases',
-                'titulo' => 'Frases públicas', 'icono' => 'fa-solid fa-quote-left',
-                'descripcion' => 'Cambia cualquier texto que aparece por defecto en tu web para que suene como tú.',
-            ],
-            'redes' => [
-                'uri' => 'web/redes', 'ruta' => 'panel.web.redes',
-                'titulo' => 'Redes sociales', 'icono' => 'fa-solid fa-share-nodes',
-                'descripcion' => 'Los enlaces a tus redes para que aparezcan en tu web.',
-            ],
-            'email' => [
-                'uri' => 'config/email', 'ruta' => 'panel.config.email',
-                'titulo' => 'Email y notificaciones', 'icono' => 'fa-regular fa-envelope',
-                'descripcion' => 'Recibe un email cada vez que alguien reserve una cita desde tu web.',
-            ],
-            'perfil' => [
-                'uri' => 'perfil', 'ruta' => 'panel.perfil',
-                'titulo' => 'Mi perfil', 'icono' => 'fa-regular fa-user',
-                'descripcion' => 'Tus datos de acceso, tu contraseña y tu foto de perfil.',
-            ],
-            'buscar' => [
-                'uri' => 'buscar', 'ruta' => 'panel.buscar',
-                'titulo' => 'Buscador', 'icono' => 'fa-solid fa-magnifying-glass',
-                'descripcion' => 'Encuentra de una vez pacientes, citas, notas de sesiones y artículos.',
-            ],
-            'ayuda' => [
-                'uri' => 'ayuda', 'ruta' => 'panel.ayuda',
-                'titulo' => 'Ayuda', 'icono' => 'fa-regular fa-life-ring',
-                'descripcion' => 'Una guía sencilla, paso a paso, de todo lo que puedes hacer en tu panel.',
-            ],
-        ];
-    }
-
     /**
      * Arbol del menu con los estados "activo" y "abierto" ya calculados para la peticion actual.
      */

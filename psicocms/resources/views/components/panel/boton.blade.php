@@ -7,6 +7,7 @@
     'tipo' => 'button',
     'bloque' => false,
     'soloIcono' => false,
+    'desactivado' => false,
 ])
 
 @php
@@ -26,7 +27,7 @@
         @if ($iconoDerecha)<i class="{{ $iconoDerecha }}" aria-hidden="true"></i>@endif
     </a>
 @else
-    <button type="{{ $tipo }}" {{ $attributes->merge(['class' => $clases]) }}>
+    <button type="{{ $tipo }}" @disabled($desactivado) {{ $attributes->merge(['class' => $clases]) }}>
         @if ($icono)<i class="{{ $icono }}" aria-hidden="true"></i>@endif
         @if (! $slot->isEmpty())<span>{{ $slot }}</span>@endif
         @if ($iconoDerecha)<i class="{{ $iconoDerecha }}" aria-hidden="true"></i>@endif

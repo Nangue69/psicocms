@@ -1,0 +1,88 @@
+/* ==========================================================================
+   Redes sociales: un enlace por red
+   ========================================================================== */
+
+.redes__aviso {
+    margin-bottom: 2.4rem;
+}
+
+.redes {
+    display: flex;
+    flex-direction: column;
+    gap: 2.4rem;
+}
+
+.redes__lista {
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+    list-style: none;
+}
+
+.red {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.6rem;
+}
+
+.red__icono {
+    display: grid;
+    place-items: center;
+    width: 4.4rem;
+    height: 4.4rem;
+    flex-shrink: 0;
+    margin-top: 2.4rem;
+    border-radius: var(--panel-radio-pequeno);
+    background: var(--panel-superficie-hover);
+    color: var(--panel-texto-suave);
+    font-size: 1.8rem;
+    cursor: pointer;
+    transition: background var(--panel-transicion), color var(--panel-transicion);
+}
+
+.red:focus-within .red__icono {
+    background: var(--panel-primario-suave);
+    color: var(--panel-primario);
+}
+
+.red__campo {
+    flex: 1;
+    min-width: 0;
+}
+
+.red__probar {
+    display: grid;
+    place-items: center;
+    width: 4.4rem;
+    height: 4.4rem;
+    flex-shrink: 0;
+    margin-top: 2.4rem;
+    border-radius: var(--panel-radio-pequeno);
+    color: var(--panel-texto-suave);
+}
+
+.red__probar:hover {
+    background: var(--panel-superficie-hover);
+    color: var(--panel-primario);
+}
+
+.redes__acciones {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.redes__nota {
+    margin-top: 2.4rem;
+}
+
+/* --- Responsive ---------------------------------------------------------------------- */
+
+@media (max-width: 575.98px) {
+    .red__icono {
+        display: none;
+    }
+
+    .redes__acciones .boton {
+        width: 100%;
+    }
+}

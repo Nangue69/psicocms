@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\Ajuste;
+use App\Support\FrasesPublicas;
 use Illuminate\Database\Seeder;
 
 class AjustesSeeder extends Seeder
@@ -90,30 +91,7 @@ class AjustesSeeder extends Seeder
                 'seo_google_verificacion' => '',
                 'seo_robots' => 'indexar',
             ],
-            'frases' => [
-                'frase_hero_badge' => '100% resultados positivos',
-                'frase_hero_boton' => 'Pide tu cita',
-                'frase_sobre_mi_subtitulo' => 'Bienvenido a la consulta',
-                'frase_sobre_mi_titulo' => 'Brindando terapias psicológicas de la mejor calidad',
-                'frase_servicios_subtitulo' => 'Servicios que ofrezco',
-                'frase_servicios_titulo' => 'Acompañamiento para las personas que necesitan ayuda',
-                'frase_especialidades_subtitulo' => 'En qué puedo ayudarte',
-                'frase_especialidades_titulo' => 'Mis especialidades',
-                'frase_pasos_titulo' => 'Así vamos a comenzar',
-                'frase_planes_subtitulo' => 'Planes y precios',
-                'frase_planes_titulo' => 'Elige la modalidad que mejor se adapte a ti',
-                'frase_blog_subtitulo' => 'Desde el blog',
-                'frase_blog_titulo' => 'Últimas publicaciones y artículos',
-                'frase_faq_subtitulo' => 'Resolvemos tus dudas',
-                'frase_faq_titulo' => 'Preguntas frecuentes',
-                'frase_cta_titulo' => 'Abramos juntas la historia de tu corazón, te escucharé',
-                'frase_cta_boton' => 'Pedir una cita',
-                'frase_footer_descripcion' => 'Psicología y asesoramiento para ayudarte a comprender lo que te pasa.',
-                'frase_footer_horario' => 'Horario de consulta:',
-                'frase_footer_redes' => 'Sígueme en:',
-                'frase_boton_ver_mas' => 'Ver más',
-                'frase_boton_pedir_cita' => 'Pedir cita',
-            ],
+            'frases' => FrasesPublicas::originales(),
         ];
     }
 }

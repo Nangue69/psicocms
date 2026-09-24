@@ -8,25 +8,29 @@ use App\Http\Controllers\Panel\Api\SubirImagenController;
 use App\Http\Controllers\Panel\ArticuloController;
 use App\Http\Controllers\Panel\CalendarioController;
 use App\Http\Controllers\Panel\CategoriaBlogController;
+use App\Http\Controllers\Panel\BuscadorController;
 use App\Http\Controllers\Panel\CitaController;
 use App\Http\Controllers\Panel\DisponibilidadController;
 use App\Http\Controllers\Panel\DocumentoController;
 use App\Http\Controllers\Panel\FaqController;
+use App\Http\Controllers\Panel\RedController;
 use App\Http\Controllers\Panel\SeccionesController;
 use App\Http\Controllers\Panel\ServicioController;
 use App\Http\Controllers\Panel\TemaController;
+use App\Http\Controllers\Panel\PerfilController;
 use App\Http\Controllers\Panel\PlanController;
+use App\Http\Controllers\Panel\AyudaController;
 use App\Http\Controllers\Panel\AparienciaController;
 use App\Http\Controllers\Panel\ImagenWebController;
 use App\Http\Controllers\Panel\InformacionController;
+use App\Http\Controllers\Panel\EmailController;
 use App\Http\Controllers\Panel\EspecialidadController;
 use App\Http\Controllers\Panel\GuiaComponentesController;
+use App\Http\Controllers\Panel\FraseController;
 use App\Http\Controllers\Panel\HistoriaController;
 use App\Http\Controllers\Panel\InicioController;
 use App\Http\Controllers\Panel\PacienteController;
 use App\Http\Controllers\Panel\PeriodoVacacionesController;
-use App\Http\Controllers\Panel\SeccionPendienteController;
-use App\Support\MenuPanel;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -113,6 +117,24 @@ Route::middleware('instalado')->group(function () {
         Route::delete('pacientes/{paciente}', [PacienteController::class, 'eliminar'])->whereNumber('paciente')->name('pacientes.eliminar');
         Route::post('pacientes/{paciente}/restaurar', [PacienteController::class, 'restaurar'])->whereNumber('paciente')->name('pacientes.restaurar');
         Route::get('api/pacientes/buscar', [PacienteController::class, 'buscar'])->name('api.pacientes.buscar');
+
+        // FASE 15 — Configuracion avanzada y utilidades
+        Route::get('web/frases', [FraseController::class, 'index'])->name('web.frases');
+        Route::put('web/frases', [FraseController::class, 'guardar'])->name('web.frases.guardar');
+
+        Route::get('web/redes', [RedController::class, 'index'])->name('web.redes');
+        Route::put('web/redes', [RedController::class, 'guardar'])->name('web.redes.guardar');
+
+        Route::get('config/email', [EmailController::class, 'index'])->name('config.email');
+        Route::put('config/email', [EmailController::class, 'guardar'])->name('config.email.guardar');
+        Route::post('config/email/probar', [EmailController::class, 'probar'])->name('config.email.probar');
+
+        Route::get('perfil', [PerfilController::class, 'index'])->name('perfil');
+        Route::put('perfil', [PerfilController::class, 'guardar'])->name('perfil.guardar');
+        Route::put('perfil/password', [PerfilController::class, 'cambiarPassword'])->name('perfil.password');
+
+        Route::get('buscar', BuscadorController::class)->name('buscar');
+        Route::get('ayuda', AyudaController::class)->name('ayuda');
 
         // FASE 14 — Apariencia del panel y secciones activas
         Route::post('api/apariencia', [AparienciaController::class, 'guardar'])->name('apariencia.guardar');
@@ -213,13 +235,6 @@ Route::middleware('instalado')->group(function () {
         Route::get('api/disponibilidad', DisponibilidadApiController::class)->name('api.disponibilidad');
         Route::get('api/pacientes/por-telefono', [CitaController::class, 'pacientePorTelefono'])->name('api.pacientes.telefono');
 
-        // Secciones que se construyen en fases posteriores: cada fase sustituye la suya
-        // por su ruta real con el mismo nombre (ver App\Support\MenuPanel::pendientes()).
-        foreach (MenuPanel::pendientes() as $clave => $seccion) {
-            Route::get($seccion['uri'], SeccionPendienteController::class)
-                ->defaults('seccion', $clave)
-                ->name(str_replace('panel.', '', $seccion['ruta']));
-        }
     });
 
     /*

@@ -3,7 +3,7 @@
 Estado de cada subtarea del `plan-implementacion.md`.
 Leyenda: `[ ]` pendiente · `[~]` en curso · `[x]` completada · `[!]` bloqueada
 
-**Fases completadas: 0 a 14. Siguiente: FASE 15.**
+**Fases completadas: 0 a 15. Siguiente: FASE 16.**
 
 ---
 
@@ -263,16 +263,17 @@ Leyenda: `[ ]` pendiente · `[~]` en curso · `[x]` completada · `[!]` bloquead
 - [x] Ocultado en la web: menú, secciones, redes del pie y botón «Pedir cita» con respaldo
 - [x] Validación manual del usuario
 
-## FASE 15 — Configuración avanzada y utilidades
+## FASE 15 — Configuración avanzada y utilidades ✅
 
-- [ ] Frases públicas con restaurar original
-- [ ] Redes sociales
-- [ ] Email y notificaciones + tutorial de Gmail + email de prueba
-- [ ] `CorreoService` con configuración dinámica y contraseña cifrada
-- [ ] Mi perfil (datos privados, avatar, cambio de contraseña)
-- [ ] `BuscadorService` y página de resultados agrupados
-- [ ] Página de Ayuda con manual completo
-- [ ] Botón "Ver mi web" en el sidebar
+- [x] Frases públicas con restaurar original (22 textos agrupados por sección)
+- [x] Redes sociales
+- [x] Email y notificaciones + tutorial de Gmail + email de prueba
+- [x] `CorreoService` con configuración dinámica y contraseña cifrada
+- [x] Mi perfil (datos privados, avatar, cambio de contraseña)
+- [x] `BuscadorService` y página de resultados agrupados
+- [x] Página de Ayuda con manual completo
+- [x] Botón "Ver mi web" en el sidebar (ya existía desde la FASE 3)
+- [x] Validación manual del usuario
 
 ## FASE 16 — Web pública
 

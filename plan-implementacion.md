@@ -570,7 +570,19 @@ public/themes/{tema}/preview.jpg
 
 ---
 
-## FASE 15 — Configuración avanzada y utilidades del panel
+## FASE 15 — Configuración avanzada y utilidades del panel — ✅ COMPLETADA
+
+> **Desviaciones aplicadas:** 1) el inventario de frases son las **22 que las plantillas usan de verdad**,
+> no un listado teórico: viven en `App\Support\FrasesPublicas`, de donde leen a la vez el seeder (valores por
+> defecto) y el botón «Restaurar original». 2) **WhatsApp no está en Redes sociales**: ya se configuraba en
+> Información pública › Contacto, porque además del icono alimenta los botones de «Escríbeme»; la pantalla lo
+> dice y enlaza allí. Tampoco hay un interruptor por red: una red sin enlace sencillamente no se pinta.
+> 3) El envío de prueba **traduce los errores de SMTP** a lenguaje llano (contraseña rechazada, no se puede
+> conectar, certificado), porque el mensaje original es incomprensible. 4) El buscador muestra **5 resultados
+> por tipo** con filtro para ver solo uno; resalta las coincidencias partiendo el texto y escapando cada
+> trozo, nunca insertando HTML. 5) Al quedarse el menú sin secciones pendientes, se retiran
+> `MenuPanel::pendientes()`, `SeccionPendienteController` y la vista «En construcción». 6) Se añade el aviso
+> global «aún no recibes avisos por correo» que preveía la F4 y que hasta ahora no tenía dónde enlazar.
 
 - **Frases públicas** (`/panel-psicologa/web/frases`): todos los textos por defecto de los temas, agrupados por sección, con el valor original visible y un botón "Restaurar original" por campo. El inventario exacto está en la sección *Textos candidatos* del análisis de `tema-visual-base` (hero, about, servicios, cómo empezar, precios, estadísticas, blog, CTA, footer y los micro-copys "Ver más", "Pedir cita", etc.).
 - **Redes sociales**: Instagram, Facebook, X/Twitter, LinkedIn, TikTok, YouTube, WhatsApp. URL + toggle por red; solo se pintan las rellenas.

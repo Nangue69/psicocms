@@ -666,3 +666,29 @@ Listo!! hagamos el commit
 ```
 
 **Resultado:** FASE 14 validada y guardada en git.
+
+---
+
+## Prompt 48 — 2026-09-24
+
+```
+Procede a hacer la FASE 15.
+(+ bloque de contexto, jerarquía de conflicto, reglas de ejecución, reglas SDD, control de consistencia,
+alcance y salida esperada; mismo bloque que en las fases anteriores)
+```
+
+**Resultado:** FASE 15 implementada: frases públicas con restaurar original, redes sociales, email y
+notificaciones con tutorial de Gmail y envío de prueba (`CorreoService`, contraseña cifrada), Mi perfil,
+buscador general (`BuscadorService`) y la Ayuda completa. El panel se queda sin secciones «En construcción».
+Pendiente de validación manual.
+
+---
+
+## Prompt 49 — 2026-09-24
+
+```
+prefiro no configurarlo ahora. Vamos con ese commit
+```
+
+**Resultado:** FASE 15 validada y guardada en git. La configuración de correo queda pendiente de que la
+usuaria genere su contraseña de aplicación de Google cuando le convenga.

@@ -1,0 +1,88 @@
+/* ==========================================================================
+   Mi perfil: datos privados, foto y contrasena
+   ========================================================================== */
+
+.perfil {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 34rem;
+    align-items: start;
+    gap: 2.4rem;
+}
+
+.perfil__formulario,
+.perfil__lateral {
+    display: flex;
+    flex-direction: column;
+    gap: 2.4rem;
+}
+
+.perfil__campos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.6rem;
+}
+
+.perfil__aviso {
+    margin: 2rem 0;
+}
+
+.perfil__quitar {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    color: var(--panel-texto-suave);
+    font-size: 1.35rem;
+    cursor: pointer;
+}
+
+.perfil__acciones {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.perfil__password {
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+}
+
+.perfil__datos {
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+    list-style: none;
+}
+
+.perfil__datos li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.perfil__datos span {
+    color: var(--panel-texto-suave);
+    font-size: 1.3rem;
+}
+
+.perfil__datos strong {
+    font-size: 1.4rem;
+    font-weight: 500;
+}
+
+/* --- Responsive ---------------------------------------------------------------------- */
+
+@media (max-width: 1199.98px) {
+    .perfil {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .perfil__campos {
+        grid-template-columns: 1fr;
+    }
+
+    .perfil__acciones .boton {
+        width: 100%;
+    }
+}

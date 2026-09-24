@@ -1,0 +1,191 @@
+/* ==========================================================================
+   Ayuda: manual del panel con indice lateral
+   ========================================================================== */
+
+.ayuda {
+    display: grid;
+    grid-template-columns: 26rem minmax(0, 1fr);
+    align-items: start;
+    gap: 3.2rem;
+}
+
+.ayuda__indice {
+    position: sticky;
+    top: calc(var(--panel-alto-cabecera) + 2.4rem);
+    padding: 2rem;
+    border: 0.1rem solid var(--panel-borde);
+    border-radius: var(--panel-radio);
+    background: var(--panel-superficie);
+}
+
+.ayuda__indice-titulo {
+    margin-bottom: 1.2rem;
+    color: var(--panel-texto-tenue);
+    font-size: 1.2rem;
+    font-weight: 600;
+    letter-spacing: 0.08rem;
+    text-transform: uppercase;
+}
+
+.ayuda__indice ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    list-style: none;
+}
+
+.ayuda__indice a {
+    display: block;
+    padding: 0.6rem 1rem;
+    border-radius: var(--panel-radio-pequeno);
+    color: var(--panel-texto-suave);
+    font-size: 1.35rem;
+    transition: background var(--panel-transicion), color var(--panel-transicion);
+}
+
+.ayuda__indice a:hover {
+    background: var(--panel-superficie-hover);
+    color: var(--panel-texto);
+}
+
+.ayuda__indice--activo {
+    background: var(--panel-primario-suave);
+    color: var(--panel-primario);
+    font-weight: 500;
+}
+
+.ayuda__contenido {
+    display: flex;
+    flex-direction: column;
+    gap: 2.4rem;
+}
+
+.ayuda__bloque {
+    scroll-margin-top: calc(var(--panel-alto-cabecera) + 2.4rem);
+    padding: 2.8rem;
+    border: 0.1rem solid var(--panel-borde);
+    border-radius: var(--panel-radio);
+    background: var(--panel-superficie);
+    box-shadow: var(--panel-sombra-suave);
+}
+
+.ayuda__bloque h2 {
+    margin-bottom: 1.6rem;
+    font-size: 2rem;
+    font-weight: 500;
+}
+
+.ayuda__bloque p,
+.ayuda__bloque li {
+    color: var(--panel-texto-suave);
+    font-size: 1.5rem;
+    line-height: 1.7;
+}
+
+.ayuda__bloque p + p,
+.ayuda__bloque ul,
+.ayuda__bloque ol {
+    margin-top: 1.2rem;
+}
+
+.ayuda__bloque ul,
+.ayuda__bloque ol {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    padding-left: 2rem;
+}
+
+.ayuda__bloque li::marker {
+    color: var(--panel-primario);
+}
+
+.ayuda__bloque strong {
+    color: var(--panel-texto);
+    font-weight: 600;
+}
+
+.ayuda__consejo {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-top: 1.6rem;
+    padding: 1.4rem 1.6rem;
+    border-left: 0.3rem solid var(--panel-primario);
+    border-radius: 0 var(--panel-radio-pequeno) var(--panel-radio-pequeno) 0;
+    background: var(--panel-primario-suave);
+}
+
+.ayuda__consejo i {
+    margin-top: 0.3rem;
+    color: var(--panel-primario);
+}
+
+/* --- Dudas desplegables -------------------------------------------------------------- */
+
+.duda {
+    padding: 1.4rem 0;
+    border-bottom: 0.1rem solid var(--panel-borde);
+}
+
+.duda:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+}
+
+.duda summary {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: var(--panel-texto);
+    font-size: 1.5rem;
+    font-weight: 500;
+    cursor: pointer;
+    list-style: none;
+}
+
+.duda summary::-webkit-details-marker {
+    display: none;
+}
+
+.duda summary::before {
+    content: "\f054";
+    flex-shrink: 0;
+    color: var(--panel-primario);
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    font-size: 1.1rem;
+    transition: transform var(--panel-transicion);
+}
+
+.duda[open] summary::before {
+    transform: rotate(90deg);
+}
+
+.duda p {
+    margin-top: 0.8rem;
+    padding-left: 2.1rem;
+}
+
+/* --- Responsive ---------------------------------------------------------------------- */
+
+@media (max-width: 991.98px) {
+    .ayuda {
+        grid-template-columns: 1fr;
+    }
+
+    .ayuda__indice {
+        position: static;
+    }
+
+    .ayuda__indice ul {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .ayuda__bloque {
+        padding: 2rem;
+    }
+}

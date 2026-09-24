@@ -45,10 +45,37 @@
             <i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i>
         </button>
 
-        <a class="barra-superior__boton" href="{{ route('panel.ayuda') }}"
-           aria-label="Ayuda" title="Ayuda: aprende a usar tu panel paso a paso">
-            <i class="fa-regular fa-circle-question" aria-hidden="true"></i>
-        </a>
+        <div class="desplegable desplegable--hover">
+            <a class="barra-superior__boton" href="{{ route('panel.ayuda') }}"
+               aria-label="Ayuda" title="Ayuda: aprende a usar tu panel paso a paso">
+                <i class="fa-regular fa-circle-question" aria-hidden="true"></i>
+            </a>
+
+            <div class="desplegable__panel">
+                <div class="desplegable__cabecera">
+                    <p class="desplegable__titulo">¿Te echo una mano?</p>
+                    <p class="desplegable__subtitulo">Lo que más se consulta</p>
+                </div>
+
+                @foreach ([
+                    'disponibilidad' => ['Configurar mi disponibilidad', 'fa-regular fa-clock'],
+                    'citas' => ['Gestionar mis citas', 'fa-regular fa-calendar-check'],
+                    'historias' => ['Historias clínicas', 'fa-regular fa-file-lines'],
+                    'correo' => ['Avisos por correo', 'fa-regular fa-envelope'],
+                    'dudas' => ['Dudas frecuentes', 'fa-regular fa-circle-question'],
+                ] as $ancla => [$texto, $icono])
+                    <a class="desplegable__opcion" href="{{ route('panel.ayuda') }}#{{ $ancla }}">
+                        <i class="{{ $icono }}" aria-hidden="true"></i> {{ $texto }}
+                    </a>
+                @endforeach
+
+                <div class="desplegable__separador"></div>
+
+                <a class="desplegable__opcion" href="{{ route('panel.ayuda') }}">
+                    <i class="fa-regular fa-life-ring" aria-hidden="true"></i> Ver toda la ayuda
+                </a>
+            </div>
+        </div>
 
         <span class="barra-superior__separador" aria-hidden="true"></span>
 

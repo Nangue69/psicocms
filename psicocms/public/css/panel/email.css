@@ -1,0 +1,126 @@
+/* ==========================================================================
+   Email y notificaciones: configuracion del envio y tutorial de Gmail
+   ========================================================================== */
+
+.email__estado {
+    margin-bottom: 2.4rem;
+}
+
+.email {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 34rem;
+    align-items: start;
+    gap: 2.4rem;
+}
+
+.email__formulario,
+.email__lateral {
+    display: flex;
+    flex-direction: column;
+    gap: 2.4rem;
+}
+
+.email__campos {
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 0.1rem solid var(--panel-borde);
+}
+
+.email__servidor {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1.4fr);
+    gap: 1.6rem;
+}
+
+.email__acciones {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.email__texto {
+    margin-bottom: 1.6rem;
+    color: var(--panel-texto-suave);
+    font-size: 1.4rem;
+}
+
+/* --- Tutorial desplegable ------------------------------------------------------------ */
+
+.tutorial {
+    border-top: 0.1rem solid var(--panel-borde);
+    padding-top: 1.6rem;
+}
+
+.tutorial__titulo {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    color: var(--panel-primario);
+    font-size: 1.4rem;
+    font-weight: 500;
+    cursor: pointer;
+    list-style: none;
+}
+
+.tutorial__titulo::-webkit-details-marker {
+    display: none;
+}
+
+.tutorial__titulo::before {
+    content: "\f054";
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    font-size: 1.1rem;
+    transition: transform var(--panel-transicion);
+}
+
+.tutorial[open] .tutorial__titulo::before {
+    transform: rotate(90deg);
+}
+
+.tutorial__pasos {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    margin: 1.6rem 0 0 1.8rem;
+    color: var(--panel-texto-suave);
+    font-size: 1.4rem;
+    line-height: 1.6;
+}
+
+.tutorial__pasos li::marker {
+    color: var(--panel-primario);
+    font-weight: 600;
+}
+
+.tutorial__nota {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+    margin-top: 1.6rem;
+    padding: 1.2rem;
+    border-radius: var(--panel-radio-pequeno);
+    background: var(--panel-superficie-hover);
+    color: var(--panel-texto-suave);
+    font-size: 1.3rem;
+}
+
+/* --- Responsive ---------------------------------------------------------------------- */
+
+@media (max-width: 1199.98px) {
+    .email {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .email__servidor {
+        grid-template-columns: 1fr;
+    }
+
+    .email__acciones .boton {
+        width: 100%;
+    }
+}

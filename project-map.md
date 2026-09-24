@@ -5,8 +5,8 @@ actualiza tras cada cambio relevante. Si hay discrepancia entre el código y est
 código y el mapa se corrige.
 
 **Última actualización:** 2026-09-23
-**Fases completadas:** FASE 0 (andamiaje) · FASE 1 (asistente de instalación) · FASE 2 (autenticación) · FASE 3 (layout y menú) · FASE 4 (inicio, disponibilidad y citas) · FASE 5 (calendario) · FASE 6 (blog y editor WYSIWYG) · FASE 7 (pacientes) · FASE 8 (historias clínicas) · FASE 9 (documentos de protección de datos) · FASE 10 (preguntas frecuentes) · FASE 11 (información pública) · FASE 12 (sistema de temas) · FASE 13 (gestión de imágenes) · FASE 14 (tema del panel y secciones activables)
-**Siguiente fase:** FASE 15 (configuración avanzada y utilidades)
+**Fases completadas:** FASE 0 (andamiaje) · FASE 1 (asistente de instalación) · FASE 2 (autenticación) · FASE 3 (layout y menú) · FASE 4 (inicio, disponibilidad y citas) · FASE 5 (calendario) · FASE 6 (blog y editor WYSIWYG) · FASE 7 (pacientes) · FASE 8 (historias clínicas) · FASE 9 (documentos de protección de datos) · FASE 10 (preguntas frecuentes) · FASE 11 (información pública) · FASE 12 (sistema de temas) · FASE 13 (gestión de imágenes) · FASE 14 (tema del panel y secciones activables) · FASE 15 (configuración avanzada y utilidades)
+**Siguiente fase:** FASE 16 (web pública)
 
 ---
 
@@ -32,6 +32,7 @@ código y el mapa se corrige.
 | Preguntas frecuentes (FASE 10) | ✅ CRUD con respuesta con formato, orden arrastrable, interruptor de visibilidad y vista previa en acordeón |
 | Información pública (FASE 11) | ✅ Identidad, contacto, sobre mí y SEO en pestañas que guardan sin recargar, más los CRUD de servicios, especialidades y planes |
 | Imágenes (FASE 13) | ✅ Los huecos de imagen de la web se administran desde el panel: subir la propia, volver a la de ejemplo y editar su texto alternativo |
+| Configuración avanzada (FASE 15) | ✅ Frases públicas, redes sociales, email y notificaciones, Mi perfil, buscador general y Ayuda. **El panel queda completo: ninguna sección del menú está ya «en construcción»** |
 | Apariencia y secciones (FASE 14) | ✅ Panel en claro u oscuro con 8 colores principales, guardado en la cuenta; 10 interruptores que encienden y apagan partes de la web |
 | Web pública | ⚙️ Las plantillas ya existen y se ven en la vista previa; las URLs públicas, el SEO y el rendimiento son de la FASE 16 |
 | Temas (FASE 12) | ✅ Motor de temas, plantillas compartidas de las 12 secciones, 5 temas con su CSS, pantalla de elección y vista previa con datos reales |
@@ -68,13 +69,14 @@ Spec-D-D/
     ├── app/
     │   ├── Http/Controllers/Instalacion/{InstaladorController, InstalacionAlmacen, InstaladorFinalizador}
     │   ├── Http/Controllers/Auth/AccesoController.php
-    │   ├── Http/Controllers/Panel/{InicioController, SeccionPendienteController, GuiaComponentesController,
+    │   ├── Http/Controllers/Panel/{InicioController, GuiaComponentesController,
     │   │                          DisponibilidadController, PeriodoVacacionesController, CitaController,
     │   │                          CalendarioController, ArticuloController, CategoriaBlogController,
     │   │                          PacienteController, HistoriaController, DocumentoController, FaqController,
     │   │                          InformacionController, ServicioController, EspecialidadController, PlanController,
     │   │                          TemaController, ImagenWebController, AparienciaController,
-    │   │                          SeccionesController}
+    │   │                          SeccionesController, FraseController, RedController, EmailController,
+    │   │                          PerfilController, BuscadorController, AyudaController}
     │   ├── Http/Controllers/VistaPreviaController.php
     │   ├── Http/Controllers/Panel/Api/{DisponibilidadApiController, SubirImagenController}.php
     │   ├── Http/Middleware/{VerificarInstalacion, BloquearSiInstalado, RedirigirSiAutenticada,
@@ -87,13 +89,15 @@ Spec-D-D/
     │   │                        SubirImagenEditor, GuardarPaciente, GuardarSesion, GuardarPlantilla, GuardarFaq,
     │   │                        OrdenarFaqs, GuardarInformacion, GuardarServicio, GuardarEspecialidad,
     │   │                        GuardarPlan, Ordenar, ActivarTema, GuardarImagenWeb,
-    │   │                        GuardarApariencia, GuardarSecciones,
+    │   │                        GuardarApariencia, GuardarSecciones, GuardarFrases, GuardarRedes,
+    │   │                        GuardarEmail, GuardarPerfil, CambiarPassword,
     │   │                        Consentimiento}Request
     │   ├── Rules/HuecoDisponible.php
     │   ├── Console/Commands/DatosPrueba.php   (psicocms:datos-prueba [--borrar])
     │   ├── Models/          17 modelos + Concerns/NormalizaTelefono.php
     │   ├── Services/{AjustesService, InstalacionService, TemaService, DisponibilidadService, CitaService, BlogService,
-    │   │                 HistoriaService, PdfService, DocumentoService, ContenidoWebService, ImagenService}
+    │   │                 HistoriaService, PdfService, DocumentoService, ContenidoWebService, ImagenService,
+    │   │                 CorreoService, BuscadorService}
     │   ├── Support/{Telefono, MenuPanel, HtmlSeguro, Imagenes, Slug}.php
     │   └── helpers.php      asset_v() · ajuste() · ajuste_activo()
     ├── database/migrations/ 17 + cache + jobs
@@ -119,7 +123,10 @@ Spec-D-D/
     │   ├── pdf/documento.blade.php   (hoja de estilos propia para DomPDF)
     │   ├── publico/provisional.blade.php
     │   ├── panel/web/{temas, imagenes}.blade.php
-    │   ├── panel/config/secciones.blade.php
+    │   ├── panel/config/{secciones, email}.blade.php
+    │   ├── panel/web/{frases, redes}.blade.php
+    │   ├── panel/{perfil, buscador, ayuda}/index.blade.php
+    │   ├── correos/{_base, prueba}.blade.php
     │   ├── panel/parciales/modal-apariencia.blade.php
     │   └── themes/
     │       ├── _compartido/layouts/{landing, multipagina}.blade.php
@@ -131,13 +138,15 @@ Spec-D-D/
     │   ├── css/{instalacion.css, fuentes.css, acceso.css}
     │   ├── css/panel/{variables, base, layout, componentes, formularios, tablas, modales, inicio, guia-componentes,
     │   │              disponibilidad, citas, calendario, blog, editor, pacientes,
-    │   │              historias, documentos, faqs, web, temas, imagenes, apariencia, secciones}.css
+    │   │              historias, documentos, faqs, web, temas, imagenes, apariencia, secciones,
+    │   │              frases, redes, email, perfil, buscador, ayuda}.css
     │   ├── css/publico/{base, secciones}.css
     │   ├── js/instalacion/{paso1,paso2,paso3,paso4,paso5}.js
     │   ├── js/acceso.js
     │   ├── js/panel/{preferencias-iniciales, sesion-navegador, sidebar, modales, toasts, confirmar, interfaz, subida-imagen,
     │   │             disponibilidad, citas-formulario, citas-listado, calendario, editor, blog-articulo, blog-categorias,
-    │   │             historias, documentos, faqs, ordenable, formulario-ajax, web, temas, apariencia}.js
+    │   │             historias, documentos, faqs, ordenable, formulario-ajax, web, temas, apariencia,
+    │   │             frases, ayuda}.js
     │   ├── js/publico/web.js
     │   ├── fonts/           7 WOFF2 (lexend 300-700, castoro regular+italic)
     │   ├── img/             34 imágenes de stock optimizadas
@@ -197,6 +206,14 @@ Coinciden con `plan-implementacion.md` §2. Detalles relevantes implementados:
 | DELETE | `/panel-psicologa/citas/{cita}` | `panel.citas.eliminar` | `instalado`, `auth` (soft delete) |
 | GET | `/panel-psicologa/api/disponibilidad` | `panel.api.disponibilidad` | `instalado`, `auth` (`?fecha=&modalidad=&cita_id=` → JSON) |
 | GET | `/panel-psicologa/api/pacientes/por-telefono` | `panel.api.pacientes.telefono` | `instalado`, `auth` (`?telefono=` → `{existe, nombre, apellidos, nombre_completo}`) |
+| GET · PUT | `/panel-psicologa/web/frases` | `panel.web.frases[.guardar]` | `instalado`, `auth` |
+| GET · PUT | `/panel-psicologa/web/redes` | `panel.web.redes[.guardar]` | `instalado`, `auth` |
+| GET · PUT | `/panel-psicologa/config/email` | `panel.config.email[.guardar]` | `instalado`, `auth` |
+| POST | `/panel-psicologa/config/email/probar` | `panel.config.email.probar` | `instalado`, `auth` |
+| GET · PUT | `/panel-psicologa/perfil` | `panel.perfil[.guardar]` | `instalado`, `auth` |
+| PUT | `/panel-psicologa/perfil/password` | `panel.perfil.password` | `instalado`, `auth` |
+| GET | `/panel-psicologa/buscar` | `panel.buscar` | `instalado`, `auth` (`?q=` y `?tipo=`) |
+| GET | `/panel-psicologa/ayuda` | `panel.ayuda` | `instalado`, `auth` |
 | POST | `/panel-psicologa/api/apariencia` | `panel.apariencia.guardar` | `instalado`, `auth` (JSON) |
 | GET | `/panel-psicologa/config/secciones` | `panel.config.secciones` | `instalado`, `auth` |
 | PUT | `/panel-psicologa/config/secciones` | `panel.config.secciones.guardar` | `instalado`, `auth` |
@@ -274,7 +291,6 @@ Coinciden con `plan-implementacion.md` §2. Detalles relevantes implementados:
 | GET | `/panel-psicologa/api/calendario/citas` | `panel.api.calendario.citas` | `instalado`, `auth` (`?desde=&hasta=` exclusivo, máx. 100 días → eventos de FullCalendar) |
 | GET | `/panel-psicologa/api/calendario/bloqueos` | `panel.api.calendario.bloqueos` | `instalado`, `auth` (`?desde=&hasta=` → tramos de vacaciones como eventos de fondo) |
 | PATCH | `/panel-psicologa/api/calendario/citas/{cita}/mover` | `panel.api.calendario.mover` | `instalado`, `auth` (`fecha`, `hora_inicio` → JSON; 422 con el motivo si el hueco no vale) |
-| GET | 6 URIs de `MenuPanel::pendientes()` | ver tabla siguiente | `instalado`, `auth` → `SeccionPendienteController` |
 | GET | `/` | `publico.inicio` | `instalado` (vista provisional) |
 
 Alias de middleware registrados en `bootstrap/app.php`: `instalado` → `VerificarInstalacion`,
@@ -282,13 +298,7 @@ Alias de middleware registrados en `bootstrap/app.php`: `instalado` → `Verific
 `redirectGuestsTo` envía a `acceso.formulario`. Todo lo que se cree bajo el grupo
 `Route::middleware('auth')->prefix('panel-psicologa')->name('panel.')` queda protegido.
 
-### Secciones pendientes (página «En construcción»)
-
-Se registran en bucle desde `App\Support\MenuPanel::pendientes()`. **Cuando una fase construye su
-sección, borra su entrada de `pendientes()` y crea la ruta real con el mismo nombre**; el menú no se toca.
-
-| URI (`/panel-psicologa/…`) | Nombre de ruta | Fase |
-|---|---|---|
+---|---|---|
 | `web/frases` · `web/redes` · `config/email` · `perfil` · `buscar` · `ayuda` | `panel.web.frases` · `panel.web.redes` · `panel.config.email` · `panel.perfil` · `panel.buscar` · `panel.ayuda` | 15 |
 
 ---
@@ -315,7 +325,10 @@ sección, borra su entrada de `pendientes()` y crea la ruta real con el mismo no
 | `AparienciaPanel` (Support) | ✅ | Los dos temas del panel y los 8 colores con su nombre y su muestra; resuelve la preferencia de la psicóloga con su valor por defecto |
 | `SeccionesWeb` (Support) | ✅ | Las 10 partes de la web que se pueden apagar, agrupadas, con su descripción y su consecuencia; traduce el nombre corto de plantilla a su clave de `ajustes`. Lo leen la pantalla, el middleware `SeccionActiva`, `TemaService` y `ContenidoWebService` |
 | `ImagenService` | ✅ | Los huecos de imagen de la web: catálogo (nombre, sección, tamaño ideal, forma del recorte), qué se ve en cada uno (la subida o la de ejemplo), texto alternativo, subida, restauración y caché propia |
-| `CorreoService` · `BuscadorService` | ⬜ | Fase 15 |
+| `CorreoService` | ✅ | Configura el mailer en marcha con los datos del panel, cifra y descifra la contraseña de aplicación, sabe si el envío está listo y a dónde van los avisos. `enviar()` nunca deja que un fallo de SMTP rompa la acción en curso; `enviarComprobando()` devuelve el motivo para el botón de prueba |
+| `BuscadorService` | ✅ | Busca a la vez en pacientes (incluido el teléfono normalizado), citas, anotaciones de sesión, artículos, FAQ y servicios; 5 por tipo, cada uno con su enlace directo |
+| `FrasesPublicas` (Support) | ✅ | Las 22 frases de los temas con su grupo, su etiqueta y su texto original. La leen el seeder y la pantalla de frases |
+| `RedesSociales` (Support) | ✅ | Las 6 redes con su icono y un ejemplo de enlace. Las leen la pantalla del panel y el pie de la web |
 
 ---
 
@@ -364,6 +377,12 @@ sección, borra su entrada de `pendientes()` y crea la ruta real con el mismo no
 | 39 | Campo oculto `volver=calendario` | Crear, editar y eliminar desde el calendario regresan a él, en el día de la cita (`CitaController::volver()`). Sin ese campo, todo redirige igual que en la F4 |
 | 40 | Sombreado «fuera de horario» = unión de los huecos marcados online y presencial | `DisponibilidadService::franjasSemanales()` fusiona los tramos [inicio, inicio + duración] de ambas modalidades por día y se pasan a `businessHours` de FullCalendar. Las vacaciones (modo vacaciones vigente y periodos) llegan como eventos de fondo rayados desde `tramosDeVacaciones()` |
 | 41 | Horas visibles en Semana/Día = franja configurada más amplia ± 1 h, ampliada con la primera y la última cita existentes | Ninguna cita puede quedar fuera de la vista aunque se haya cambiado el horario después |
+| 96 | El texto original de cada frase vive en `FrasesPublicas`, no en el seeder | El seeder siembra desde ahí y «Restaurar original» vuelve a lo mismo: no pueden separarse con el tiempo |
+| 97 | La contraseña de correo se guarda **cifrada** (`Crypt`) y solo se descifra al enviar | Es una credencial de la cuenta de Google de la psicóloga. En la pantalla nunca se devuelve: se deja en blanco para conservarla |
+| 98 | Los errores de SMTP se traducen a lenguaje llano | «535-5.7.8 Username and Password not accepted» no le dice nada a nadie; «Gmail no ha aceptado la contraseña, revisa que sea de aplicación» sí |
+| 99 | El buscador resalta partiendo el texto y escapando cada trozo (`<x-panel.resaltado>`) | Marcar coincidencias metiendo HTML sería una puerta abierta a inyectar código desde, por ejemplo, el nombre de un paciente |
+| 100 | El botón de la barra superior gana la prop `desactivado` en vez de `@disabled(...)` dentro de la etiqueta | `@disabled()` dentro de un `<x-...>` rompe el compilador de Blade y genera PHP inválido; se detectó al pasar `php -l` a las vistas compiladas |
+| 101 | Se retiran `MenuPanel::pendientes()`, `SeccionPendienteController` y la vista «En construcción» | Ya no queda ninguna sección sin construir: mantenerlos sería código muerto que invita a volver a usarlo |
 | 89 | Dos ejes independientes en el `<html>`: `data-tema` (claro/oscuro) y `data-color` (8 paletas) | Son 2 + 8 bloques CSS en vez de 16 combinaciones. El tono suave sale de `--panel-primario-rgb` con `rgba()`, así que añadir un color son cuatro líneas |
 | 90 | Los ocho colores se oscurecen respecto a los hexadecimales del plan (*desviación §F14*) | Con los tonos originales, el texto blanco sobre el botón no llegaba al contraste mínimo legible. La muestra del selector enseña el tono real que se va a aplicar |
 | 91 | En oscuro el color principal se aclara y su texto pasa a ser oscuro | Un azul oscuro sobre fondo oscuro no se lee. Es el patrón habitual de los temas oscuros |
@@ -1095,6 +1114,59 @@ la llamada final.
   `alert/confirm/prompt`.
 
 **Validada manualmente por la usuaria el 2026-09-24.**
+
+---
+
+## FASE 15 — Configuración avanzada y utilidades (completada y validada)
+
+**Frases públicas** (`/panel-psicologa/web/frases`): las 22 frases que los temas escriben por su cuenta,
+agrupadas en once bloques (Portada, Sobre mí, Servicios, Especialidades, Cómo empezar, Planes, Blog,
+Preguntas frecuentes, Llamada final, Pie y Botones sueltos). Cada una enseña su texto original debajo y
+tiene un botón **Original** que se desactiva solo cuando ya lo es. Dejar una en blanco la devuelve a su
+texto de fábrica.
+
+**Redes sociales** (`/panel-psicologa/web/redes`): Instagram, Facebook, X, LinkedIn, TikTok y YouTube, con
+un ejemplo de enlace en cada campo y un botón para abrir el perfil guardado. Avisa si la sección está
+apagada y explica dónde está WhatsApp. El pie de la web lee el mismo catálogo.
+
+**Email y notificaciones** (`/panel-psicologa/config/email`): interruptor general, dirección de Gmail,
+contraseña de aplicación (cifrada; se deja en blanco para conservarla), nombre del remitente, dirección
+alternativa para los avisos, qué notificar y los datos del servidor ya rellenos con los de Gmail. Al lado,
+**Enviar email de prueba** y un tutorial desplegable de seis pasos para sacar la contraseña de aplicación
+en Google. `CorreoService` monta el mailer en el momento del envío.
+
+**Mi perfil** (`/panel-psicologa/perfil`): nombre y apellidos, email y teléfono privados (con el recordatorio
+de que son dos de los tres datos de acceso), avatar recortado en cuadrado y, aparte, el cambio de contraseña
+pidiendo la actual.
+
+**Buscador general** (`/panel-psicologa/buscar`): busca a la vez en pacientes, citas, anotaciones de sesión,
+artículos, FAQ y servicios. Resultados agrupados por tipo con las coincidencias resaltadas y enlace directo;
+filtro para ver solo un tipo; sugerencias cuando aún no se ha buscado y empty state cuando no hay nada. El
+teléfono se normaliza, así que «600 11 22 33» encuentra al mismo paciente que «600112233». El atajo `/` ya
+existía desde la F3.
+
+**Ayuda** (`/panel-psicologa/ayuda`): manual de trece secciones escrito sin tecnicismos, con índice lateral
+pegajoso que marca por dónde se va leyendo y cinco dudas frecuentes desplegables. El botón de la barra
+superior abre al pasar por encima un menú rápido a lo más consultado.
+
+**Además**: aviso global «aún no recibes avisos por correo» (el que preveía la F4), y el panel se queda sin
+secciones «En construcción»: se retiran `MenuPanel::pendientes()`, su controlador y su vista.
+
+### Comprobado en este estado (solo estático, sin pruebas funcionales por indicación de la usuaria)
+
+- `php -l` limpio, `node --check` limpio y las **168 vistas compiladas** pasan `php -l`.
+- Las 8 rutas nuevas responden bajo `instalado` + `auth`.
+- Las 6 pantallas nuevas renderizan con sesión iniciada (200), incluida una búsqueda con resultados.
+- Buscador comprobado en aislado (solo lectura): un nombre real devuelve resultados en pacientes y citas,
+  «terapia» los devuelve en citas y servicios, y una palabra inventada devuelve cero.
+- Cifrado de la contraseña de correo comprobado en aislado: no se puede leer a simple vista y se recupera
+  idéntica. **No se ha enviado ningún correo.**
+- Render de los 5 temas × 2 modos: **10/10** tras unificar el catálogo de redes del pie.
+- Auditoría de `CLAUDE.md`: sin `innerHTML`, `var`, `alert/confirm/prompt` ni colores fuera de
+  `variables.css`.
+
+**Validada manualmente por la usuaria el 2026-09-24.** El envío de correo queda configurado pero sin
+activar: la usuaria prefiere generar su contraseña de aplicación de Google más adelante.
 
 ---
 
