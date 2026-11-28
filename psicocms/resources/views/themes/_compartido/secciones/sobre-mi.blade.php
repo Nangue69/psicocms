@@ -9,6 +9,10 @@
                 <p class="sobre-mi__sello">
                     <strong>{{ $ajustes['anios_experiencia'] }}</strong>
                     <span>años acompañando</span>
+
+                    @if (! empty($ajustes['numero_colegiado']))
+                        <span class="sobre-mi__colegiada">Colegiada nº {{ $ajustes['numero_colegiado'] }}</span>
+                    @endif
                 </p>
             @endif
         </div>

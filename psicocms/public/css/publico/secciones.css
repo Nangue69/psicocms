@@ -1178,3 +1178,57 @@ a.etiqueta-pequena:hover {
     opacity: 1;
     transform: translateX(0);
 }
+
+/* --- Acreditacion profesional junto a la foto ----------------------------------------- */
+
+.hero__imagen {
+    position: relative;
+}
+
+.colegiada {
+    position: absolute;
+    left: 0;
+    bottom: 2.4rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 0;
+    padding: 1.2rem 1.8rem;
+    border-radius: var(--tema-radio);
+    background: var(--tema-superficie);
+    box-shadow: var(--tema-sombra);
+}
+
+.colegiada i {
+    color: var(--tema-primario);
+    font-size: 2rem;
+}
+
+.colegiada strong {
+    display: block;
+    color: var(--tema-titulo);
+    font-size: 1.5rem;
+    line-height: 1.2;
+}
+
+.colegiada__pie {
+    display: block;
+    color: var(--tema-texto-suave);
+    font-size: 1.25rem;
+}
+
+.sobre-mi__colegiada {
+    display: block;
+    margin-top: 0.8rem;
+    padding-top: 0.8rem;
+    border-top: 0.1rem solid var(--tema-sobre-primario);
+    font-size: 1.2rem;
+    opacity: 0.85;
+}
+
+@media (max-width: 575.98px) {
+    .colegiada {
+        position: static;
+        margin-top: 1.6rem;
+    }
+}

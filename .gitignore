@@ -6,3 +6,7 @@
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Maqueta de referencia de terceros (c) Victor Robles Web.
+# Se conserva en local como consulta, pero no se publica: la aplicacion no la usa.
+tema-visual-base/

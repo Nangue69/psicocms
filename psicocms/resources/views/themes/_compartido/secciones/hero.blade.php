@@ -60,6 +60,17 @@
             @if ($web->imagen('hero_retrato'))
                 <img src="{{ $web->imagen('hero_retrato') }}" alt="{{ $web->alt('hero_retrato', $nombre) }}" width="560" height="700">
             @endif
+
+            {{-- La acreditacion profesional, a la vista desde el primer momento --}}
+            @if (! empty($ajustes['numero_colegiado']))
+                <p class="colegiada">
+                    <i class="fa-solid fa-certificate" aria-hidden="true"></i>
+                    <span>
+                        <strong>Colegiada nº {{ $ajustes['numero_colegiado'] }}</strong>
+                        <span class="colegiada__pie">Psicóloga acreditada</span>
+                    </span>
+                </p>
+            @endif
         </div>
     </div>
 </section>

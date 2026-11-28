@@ -37,7 +37,8 @@ class ImagenService
             'ancho_minimo' => 80,
             'ancho_recomendado' => 200,
             'alt' => false,
-            'stock' => 'img/logo.png',
+            // Sin logotipo de ejemplo: la web muestra el nombre en texto hasta que se suba uno propio
+            'stock' => null,
         ],
         'hero_retrato' => [
             'nombre' => 'Tu foto de portada',
@@ -49,7 +50,7 @@ class ImagenService
             'ancho_minimo' => 320,
             'ancho_recomendado' => 560,
             'alt' => true,
-            'stock' => 'img/psicologa.png',
+            'stock' => 'img/consulta-sillon.jpg',
         ],
         'sobre_mi_foto' => [
             'nombre' => 'Foto de «Sobre mí»',
@@ -61,7 +62,7 @@ class ImagenService
             'ancho_minimo' => 320,
             'ancho_recomendado' => 520,
             'alt' => true,
-            'stock' => 'img/psicologia.jpg',
+            'stock' => 'img/consulta-sala.jpg',
         ],
         'contacto_foto' => [
             'nombre' => 'Foto de la consulta',
@@ -73,7 +74,7 @@ class ImagenService
             'ancho_minimo' => 320,
             'ancho_recomendado' => 520,
             'alt' => true,
-            'stock' => 'img/terapia1.jpg',
+            'stock' => 'img/planta-pared.jpg',
         ],
         'reservas_foto' => [
             'nombre' => 'Foto junto al formulario de citas',
@@ -85,7 +86,7 @@ class ImagenService
             'ancho_minimo' => 320,
             'ancho_recomendado' => 560,
             'alt' => true,
-            'stock' => 'img/terapia2.jpg',
+            'stock' => 'img/te-y-cuaderno.jpg',
         ],
         'og_imagen' => [
             'nombre' => 'Imagen al compartir',
@@ -97,16 +98,8 @@ class ImagenService
             'ancho_minimo' => 600,
             'ancho_recomendado' => 1200,
             'alt' => false,
-            'stock' => 'img/psicologa.jpg',
+            'stock' => 'img/consulta-sala.jpg',
         ],
-    ];
-
-    /** Imagenes de ejemplo de huecos que hoy ningun tema pinta; se mantienen por si una seccion futura las usa. */
-    private const STOCK_EXTRA = [
-        'servicio_fondo' => 'img/bg-services.png',
-        'experiencia_foto' => 'img/exp1.jpg',
-        'terapia_1' => 'img/terapia1.jpg',
-        'terapia_3' => 'img/terapia3.jpg',
     ];
 
     private ?array $subidas = null;
@@ -122,7 +115,7 @@ class ImagenService
             return Imagenes::url($ruta);
         }
 
-        $stock = self::CATALOGO[$clave]['stock'] ?? self::STOCK_EXTRA[$clave] ?? null;
+        $stock = self::CATALOGO[$clave]['stock'] ?? null;
 
         return $stock ? asset_v(self::enWebp($stock)) : null;
     }
