@@ -1,0 +1,12 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Keep Laravel internals inaccessible from the public web
+    RewriteRule ^psicocms/(app|bootstrap|config|database|resources|routes|storage|tests|vendor)(/|$) - [F,L,NC]
+
+    # Serve the Laravel public directory from the site root
+    RewriteCond %{REQUEST_URI} !^/psicocms/public(?:/|$) [NC]
+    RewriteRule ^(.*)$ psicocms/public/$1 [L]
+</IfModule>
+
+DirectoryIndex index.php
